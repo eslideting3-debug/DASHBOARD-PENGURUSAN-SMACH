@@ -1,0 +1,6 @@
+{
+  "name": "Dashboard Pengurusan Sekolah — SM Sains Machang 2026",
+  "description": "Pusat rujukan rasmi pengurusan, pentadbiran, kurikulum, hal ehwal murid dan kokurikulum Sekolah Menengah Sains Machang (SMACH) bagi sesi 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
