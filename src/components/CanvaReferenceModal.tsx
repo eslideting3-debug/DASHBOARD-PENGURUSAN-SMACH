@@ -118,7 +118,7 @@ export const CanvaReferencePanel: React.FC<CanvaReferencePanelProps> = ({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <h3 className="font-display text-sm font-bold text-slate-900">
-              Rujukan Canva Rasmi SMACH 2026
+              Rujukan Canva Rasmi SMACH 2027
             </h3>
             <span className="text-xs font-semibold text-emerald-700">
               {config.autoSyncEnabled && config.syncIntervalMinutes > 0
@@ -268,13 +268,13 @@ export const CanvaReferencePanel: React.FC<CanvaReferencePanelProps> = ({
         {!iframeLoaded && (
           <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-slate-50/90 text-slate-600">
             <Loader2 className="h-6 w-6 animate-spin text-[#0F2547]" />
-            <p className="text-xs font-medium">Memuatkan paparan langsung Canva SMACH 2026...</p>
+            <p className="text-xs font-medium">Memuatkan paparan langsung Canva SMACH 2027...</p>
           </div>
         )}
         <iframe
           key={`${config.embedUrl}-${state.syncCount}`}
           src={liveEmbedSrc}
-          title="Rujukan Canva Rasmi SMACH 2026"
+          title="Rujukan Canva Rasmi SMACH 2027"
           onLoad={() => setIframeLoaded(true)}
           allowFullScreen
           loading="lazy"
@@ -310,7 +310,7 @@ export const CanvaReferenceModal: React.FC<CanvaReferenceModalProps> = ({ open, 
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-2 sm:p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
-      aria-label="Rujukan Canva SMACH 2026"
+      aria-label="Rujukan Canva SMACH 2027"
       onClick={onClose}
     >
       <div
@@ -324,7 +324,7 @@ export const CanvaReferenceModal: React.FC<CanvaReferenceModalProps> = ({ open, 
             </div>
             <div className="min-w-0">
               <h2 className="font-display truncate text-base font-bold text-white sm:text-lg">
-                Rujukan Canva Rasmi SMACH 2026
+                Rujukan Canva Rasmi SMACH 2027
               </h2>
               <p className="truncate font-mono text-[11px] text-slate-300">{config.sourceUrl}</p>
             </div>

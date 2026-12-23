@@ -42,7 +42,21 @@ interface HemSectionProps {
 }
 
 const DEFAULT_FOKUS_HEM = SCHOOL_INFO.fokusHem;
-const WARDEN_GROUP_OPTIONS = ['A', 'B', 'C', 'D', 'E', 'F', '-'] as const;
+const WARDEN_GROUP_OPTIONS = [
+  'A/D-L',
+  'B/E-P',
+  'C/F-L',
+  'D/A-P',
+  'E/B-L',
+  'F/C-P',
+  'A/D-P',
+  'B/E-L',
+  'C/F-P',
+  'D/A-L',
+  'E/B-P',
+  'F/C-L',
+  '-',
+] as const;
 
 export const HemSection: React.FC<HemSectionProps> = ({
   activeSubTab,
@@ -86,7 +100,7 @@ export const HemSection: React.FC<HemSectionProps> = ({
     { id: 'jawatankuasa', label: `Jawatankuasa HEM (${liveCommittees.length})` },
     { id: 'enrolmen', label: `Enrolmen Murid (${totalEnrolmen})` },
     { id: 'rumah', label: `Sistem Rumah (${rumahList.length} Rumah)` },
-    { id: 'warden', label: 'Jadual Warden 2026' },
+    { id: 'warden', label: 'Jadual Warden 2027' },
     { id: 'takwim', label: 'Takwim HEM' },
   ];
 
@@ -94,7 +108,7 @@ export const HemSection: React.FC<HemSectionProps> = ({
     ? (activeSubTab as HemTab)
     : 'jawatankuasa';
 
-  const [selectedWardenMonth, setSelectedWardenMonth] = useState<string>('Februari');
+  const [selectedWardenMonth, setSelectedWardenMonth] = useState<string>('Januari');
   const [highlightGroup, setHighlightGroup] = useState<string>('semua');
   const [selectedTingkatan, setSelectedTingkatan] = useState<string>('semua');
   const [enrolmenQuery, setEnrolmenQuery] = useState<string>('');
@@ -346,7 +360,7 @@ export const HemSection: React.FC<HemSectionProps> = ({
                 Komponen 3 · Sahsiah, Disiplin & Kesejahteraan Asrama
               </div>
               <h2 className="font-display mt-1 text-lg font-bold text-slate-900">
-                Fokus Pengurusan Hal Ehwal Murid 2026
+                Fokus Pengurusan Hal Ehwal Murid 2027
               </h2>
             </div>
             <div className="no-print flex items-center gap-2">
@@ -1696,10 +1710,10 @@ export const HemSection: React.FC<HemSectionProps> = ({
             <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-display text-base font-bold text-slate-900">
-                  Jadual Giliran Harian Warden 2026
+                  Jadual Giliran Harian Warden 2027 (3 Warden / Hari)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Jumaat & Sabtu ditanda sebagai hujung minggu (WB 24 jam)
+                  Kod pusingan 12 hari (cth: A/D-L = 2 Warden Kump. A + 1 Warden Putera Kump. D) · Jumaat & Sabtu: WOD 24 jam
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -1716,20 +1730,18 @@ export const HemSection: React.FC<HemSectionProps> = ({
                     <span>Asal</span>
                   </button>
                 )}
-                {selectedWardenMonth !== 'Januari' && (
-                  <button
-                    type="button"
-                    onClick={() => setEditingScheduleMonth((p) => !p)}
-                    className={`no-print inline-flex h-9 items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
-                      editingScheduleMonth
-                        ? 'border-[#0F2547] bg-[#0F2547] text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-[#0F2547]'
-                    }`}
-                  >
-                    <Pencil className="h-3.5 w-3.5 text-[#C89B2B]" />
-                    <span>{editingScheduleMonth ? 'Selesai Edit' : 'Edit Giliran'}</span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => setEditingScheduleMonth((p) => !p)}
+                  className={`no-print inline-flex h-9 items-center gap-1 rounded-lg border px-3 text-xs font-semibold ${
+                    editingScheduleMonth
+                      ? 'border-[#0F2547] bg-[#0F2547] text-white'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#0F2547]'
+                  }`}
+                >
+                  <Pencil className="h-3.5 w-3.5 text-[#C89B2B]" />
+                  <span>{editingScheduleMonth ? 'Selesai Edit' : 'Edit Giliran'}</span>
+                </button>
                 <select
                   value={selectedWardenMonth}
                   onChange={(e) => {
@@ -1741,7 +1753,7 @@ export const HemSection: React.FC<HemSectionProps> = ({
                 >
                   {monthlySchedules.map((m) => (
                     <option key={m.bulan} value={m.bulan}>
-                      {m.bulan} 2026
+                      {m.bulan} 2027
                     </option>
                   ))}
                 </select>
@@ -1761,86 +1773,88 @@ export const HemSection: React.FC<HemSectionProps> = ({
               </div>
             </div>
 
-            {selectedWardenMonth === 'Januari' ? (
-              <div className="p-6 text-sm text-slate-600">
-                Jadual huruf kumpulan giliran warden dalam Buku Pengurusan 2026 bermula secara rasmi pada bulan <strong>Februari 2026</strong> (Kumpulan E pada 1 Feb 2026). Sila pilih bulan Februari–Disember 2026 untuk paparan atau suntingan giliran harian A–F.
-              </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-4 md:grid-cols-7">
-                {activeMonthSchedule.days.map((d) => {
-                  const isHighlighted =
-                    highlightGroup !== 'semua' && d.kumpulan === highlightGroup;
-                  const isDimmed =
-                    highlightGroup !== 'semua' && d.kumpulan !== highlightGroup;
-                  return (
-                    <div
-                      key={d.tarikh}
-                      className={`rounded-lg border p-2.5 transition-colors ${
-                        isHighlighted
-                          ? 'border-[#0F2547] bg-[#0F2547] text-white'
-                          : d.isWeekend
-                          ? 'border-amber-200 bg-amber-50/70 text-slate-900'
-                          : 'border-slate-200 bg-white text-slate-900'
-                      } ${isDimmed ? 'opacity-40' : ''}`}
-                    >
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-mono font-bold tabular-nums">
-                          {String(d.tarikh).padStart(2, '0')}
+            <div className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-4 md:grid-cols-7">
+              {activeMonthSchedule.days.map((d) => {
+                const matchesGroup =
+                  highlightGroup !== 'semua' &&
+                  d.kumpulan !== '-' &&
+                  (d.kumpulan === highlightGroup ||
+                    d.kumpulan.startsWith(`${highlightGroup}/`) ||
+                    d.kumpulan.includes(`/${highlightGroup}-`));
+                const isHighlighted = highlightGroup !== 'semua' && matchesGroup;
+                const isDimmed = highlightGroup !== 'semua' && !matchesGroup;
+                return (
+                  <div
+                    key={d.tarikh}
+                    className={`rounded-lg border p-2.5 transition-colors ${
+                      isHighlighted
+                        ? 'border-[#0F2547] bg-[#0F2547] text-white'
+                        : d.isWeekend
+                        ? 'border-amber-200 bg-amber-50/70 text-slate-900'
+                        : 'border-slate-200 bg-white text-slate-900'
+                    } ${isDimmed ? 'opacity-40' : ''}`}
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono font-bold tabular-nums">
+                        {String(d.tarikh).padStart(2, '0')}
+                      </span>
+                      <span
+                        className={`text-[11px] ${
+                          isHighlighted ? 'text-slate-200' : 'text-slate-500'
+                        }`}
+                      >
+                        {d.hari.slice(0, 3)}
+                      </span>
+                    </div>
+
+                    {editingScheduleMonth ? (
+                      <div className="no-print mt-2 space-y-1.5">
+                        <select
+                          value={d.kumpulan}
+                          onChange={(e) => handleCycleDayGroup(d.tarikh, e.target.value)}
+                          className="h-7 w-full rounded border border-slate-300 bg-white px-1.5 font-mono text-xs font-bold text-[#0F2547]"
+                        >
+                          {WARDEN_GROUP_OPTIONS.map((g) => (
+                            <option key={g} value={g}>
+                              {g === '-' ? 'Cuti (-)' : g}
+                            </option>
+                          ))}
+                        </select>
+                        <label className="flex items-center gap-1 text-[10px] font-medium text-slate-600">
+                          <input
+                            type="checkbox"
+                            checked={d.isWeekend}
+                            onChange={() => handleToggleDayWeekend(d.tarikh)}
+                          />
+                          <span>WOD 24j</span>
+                        </label>
+                      </div>
+                    ) : (
+                      <div className="mt-2 flex items-center justify-between gap-1">
+                        <span
+                          className={`font-display text-xs font-bold tracking-tight ${
+                            isHighlighted
+                              ? 'text-[#E5C158]'
+                              : d.kumpulan === '-'
+                              ? 'text-slate-400'
+                              : 'text-[#0F2547]'
+                          }`}
+                        >
+                          {d.kumpulan === '-' ? 'Cuti' : d.kumpulan}
                         </span>
                         <span
-                          className={`text-[11px] ${
+                          className={`font-mono text-[10px] ${
                             isHighlighted ? 'text-slate-200' : 'text-slate-500'
                           }`}
                         >
-                          {d.hari.slice(0, 3)}
+                          {d.kumpulan === '-' ? '—' : d.isWeekend ? 'WOD' : 'GBM/WOD'}
                         </span>
                       </div>
-
-                      {editingScheduleMonth ? (
-                        <div className="no-print mt-2 space-y-1.5">
-                          <select
-                            value={d.kumpulan}
-                            onChange={(e) => handleCycleDayGroup(d.tarikh, e.target.value)}
-                            className="h-7 w-full rounded border border-slate-300 bg-white px-1.5 font-mono text-xs font-bold text-[#0F2547]"
-                          >
-                            {WARDEN_GROUP_OPTIONS.map((g) => (
-                              <option key={g} value={g}>
-                                Kump. {g}
-                              </option>
-                            ))}
-                          </select>
-                          <label className="flex items-center gap-1 text-[10px] font-medium text-slate-600">
-                            <input
-                              type="checkbox"
-                              checked={d.isWeekend}
-                              onChange={() => handleToggleDayWeekend(d.tarikh)}
-                            />
-                            <span>WB 24j</span>
-                          </label>
-                        </div>
-                      ) : (
-                        <div className="mt-2 flex items-center justify-between">
-                          <span
-                            className={`font-display text-sm font-bold ${
-                              isHighlighted ? 'text-[#E5C158]' : 'text-[#0F2547]'
-                            }`}
-                          >
-                            Kump. {d.kumpulan}
-                          </span>
-                          <span
-                            className={`font-mono text-[10px] ${
-                              isHighlighted ? 'text-slate-200' : 'text-slate-500'
-                            }`}
-                          >
-                            {d.isWeekend ? 'WB' : 'GB/WB'}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       )}

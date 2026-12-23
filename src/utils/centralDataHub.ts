@@ -412,7 +412,7 @@ function hydrateExamEntriesFromPayload(rawEntries: unknown): number {
       title,
       category,
       tingkatan: sanitizeCellValue(obj.tingkatan) || 'Semua Tingkatan',
-      tahun: sanitizeCellValue(obj.tahun || obj.year) || '2026',
+      tahun: sanitizeCellValue(obj.tahun || obj.year) || '2027',
       linkType: obj.linkType === 'file' ? 'file' : 'url',
       url: safeUrl,
       fileName: sanitizeCellValue(obj.fileName) || undefined,
@@ -778,7 +778,7 @@ export async function pushSliceToCentralHub(sliceKey: string, data: unknown): Pr
         key: sliceKey,
         data,
         updatedAt: new Date().toISOString(),
-        source: 'SMACH_DASHBOARD_2026',
+        source: 'SMACH_DASHBOARD_2027',
       }),
     });
 

@@ -216,7 +216,7 @@ export function printReferenceSlip(details: {
 </head>
 <body>
   <div class="header">
-    <div class="school">SM Sains Machang · Buku Pengurusan 2026</div>
+    <div class="school">SM Sains Machang · Buku Pengurusan 2027</div>
     <div class="sub">${escapeHtml(details.heading)}</div>
   </div>
   <h1>${escapeHtml(details.title)}</h1>

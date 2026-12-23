@@ -1,8 +1,7 @@
-// Auto-generated baseline snapshot from /public/assets/aistudio/MAIN_OF_Copy_of_BUKU_PENGURUSAN_2027_cdec3ee7
-// Runtime live auto-sync automatically refreshes these slices whenever the linked file changes.
-import { CoCurricularUnit, Committee, KokurikulumMeeting } from './types';
+// Baseline data extracted & verified from Buku Pengurusan SMACH 2027 (PDF Rasmi, 86 halaman)
+import type { CoCurricularUnit, Committee, KokurikulumMeeting } from "./types";
 
-export const LINKED_COMMITTEE_BASELINE_HASH = "d1bbab6f";
+export const LINKED_COMMITTEE_BASELINE_HASH = "buku_2027_pdf_061dfcd7_v1";
 
 export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   {
@@ -226,7 +225,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
           "Pn. Maslizaini Mohamad Zainudin (SU Disiplin)",
           "Pn. Wan Salawani Wan Sabri (Guru Pengawas Asrama/SU Warden)",
           "Pn. Siti Sarah Mohamed Ariffin (Kecemerlangan T2)",
-          "Pn. Asiah Mohamad (SU HIP)",
+          "Pn. Asiah Mohammad (SU HIP)",
           "Pn. Raja Nurul Syazwani Raja Ahmed (SU Sistem Rumah)",
           "Pn. Hjh. Norazila Saat (SU Kantin)",
           "En. Saimizi Othman (SU Pengurusan Bencana Sekolah/ Sukan)",
@@ -305,7 +304,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "kewangan",
-    "number": "4",
+    "number": "5",
     "title": "Jawatankuasa Kewangan Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -382,7 +381,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "skas",
-    "number": "5",
+    "number": "6",
     "title": "Jawatankuasa Standard Kualiti Pendidikan Malaysia Kualiti@sekolah (SKPM Kualiti@sekolah) SK@S",
     "pillar": "pentadbiran",
     "roles": [
@@ -448,7 +447,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "data-sekolah",
-    "number": "6",
+    "number": "7",
     "title": "Jawatankuasa Pengurusan Maklumat (Data) Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -518,7 +517,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-7-jawatankuasa-isppk",
-    "number": "7",
+    "number": "8",
     "title": "Jawatankuasa ISPPK",
     "pillar": "pentadbiran",
     "roles": [
@@ -585,7 +584,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-10-jawatankuasa-latihan-dalam-perkhidmatan-ldp",
-    "number": "10",
+    "number": "9",
     "title": "Jawatankuasa Latihan dalam Perkhidmatan (LDP)",
     "pillar": "pentadbiran",
     "roles": [
@@ -638,7 +637,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-11-jawatankuasa-tugas-tugas-khas",
-    "number": "11",
+    "number": "10",
     "title": "Jawatankuasa Tugas-Tugas Khas",
     "pillar": "pentadbiran",
     "roles": [
@@ -715,7 +714,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "buku-pengurusan",
-    "number": "13",
+    "number": "11",
     "title": "Jawatankuasa Buku Pengurusan Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -780,8 +779,8 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-14-jawatankuasa-pusat-sumber",
-    "number": "14",
-    "title": "Jawatankuasa Pusat Sumber",
+    "number": "12",
+    "title": "Jawatankuasa Pusat Sumber Sekolah (PSS)",
     "pillar": "pentadbiran",
     "roles": [
       {
@@ -866,7 +865,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-15-jawatankuasa-pendigitalan-ict-hibrid",
-    "number": "15",
+    "number": "13",
     "title": "Jawatankuasa Pendigitalan / ICT/ Hibrid",
     "pillar": "pentadbiran",
     "roles": [
@@ -932,8 +931,8 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-16-jawatankuasa-stem-timms-pisa-pklsmb",
-    "number": "16",
-    "title": "Jawatankuasa STEM, TIMMS, PISA & PKLSMB",
+    "number": "14",
+    "title": "Jawatankuasa STEM, TIMSS, PISA & PKLSMB",
     "pillar": "pentadbiran",
     "roles": [
       {
@@ -984,9 +983,9 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
           "En. Mohd Ismadi Ismail (DLP)",
           "Pn. Fatin Amira Awang (PKLSMB)",
           "Cik Nurulhasanah Abdul Rahman (PISA)",
-          "En. Muhammad Fazli Mat Zin (TIMMS)",
+          "En. Muhammad Fazli Mat Zin (TIMSS)",
           "Ketua Panitia Reka Bentuk Teknologi",
-          "Ketua Panitia Sains & Matematik (TIMMS/PISA)",
+          "Ketua Panitia Sains & Matematik (TIMSS/PISA)",
           "Ketua Panitia Bahasa (BM & BI)",
           "Penyelaras Tingkatan 1-5"
         ]
@@ -1001,7 +1000,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-17-jawatankuasa-kajian-tindakan-dan-inovasi",
-    "number": "17",
+    "number": "15",
     "title": "Jawatankuasa Kajian Tindakan dan Inovasi",
     "pillar": "pentadbiran",
     "roles": [
@@ -1060,7 +1059,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-18-jawatankuasa-dokumentasi-sekolah",
-    "number": "18",
+    "number": "16",
     "title": "Jawatankuasa Dokumentasi Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -1119,8 +1118,8 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-19-jawatankuasa-siar-raya",
-    "number": "19",
-    "title": "Jawatankuasa Siar Raya",
+    "number": "17",
+    "title": "Jawatankuasa Siar Raya (Pengawas Sumber Teknologi/ PST)",
     "pillar": "pentadbiran",
     "roles": [
       {
@@ -1182,7 +1181,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pembangunan-fizikal",
-    "number": "20",
+    "number": "18",
     "title": "Jawatankuasa Pembangunan Fizikal Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -1244,7 +1243,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-21-jawatankuasa-pengurusan-sumber-manusia",
-    "number": "21",
+    "number": "19",
     "title": "Jawatankuasa Pengurusan Sumber Manusia",
     "pillar": "pentadbiran",
     "roles": [
@@ -1292,7 +1291,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-22-jawatankuasa-aset",
-    "number": "22",
+    "number": "20",
     "title": "Jawatankuasa Aset",
     "pillar": "pentadbiran",
     "roles": [
@@ -1417,7 +1416,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-23-jawatankuasa-bilik-bilik-khas",
-    "number": "23",
+    "number": "21",
     "title": "Jawatankuasa Bilik-Bilik Khas",
     "pillar": "pentadbiran",
     "roles": [
@@ -1599,7 +1598,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-25-jawatankuasa-pengurusan-bencana-sekolah",
-    "number": "25",
+    "number": "22",
     "title": "Jawatankuasa Pengurusan Bencana Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -1655,7 +1654,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-26-jawatankuasa-kelab-smach",
-    "number": "26",
+    "number": "23",
     "title": "Jawatankuasa Kelab SMACH",
     "pillar": "pentadbiran",
     "roles": [
@@ -1745,7 +1744,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-27-jawatankuasa-masjid-ibadurrahman",
-    "number": "27",
+    "number": "24",
     "title": "Jawatankuasa Masjid Ibadurrahman",
     "pillar": "pentadbiran",
     "roles": [
@@ -1841,7 +1840,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-28-jawatankuasa-pibg",
-    "number": "28",
+    "number": "25",
     "title": "Jawatankuasa PIBG",
     "pillar": "pentadbiran",
     "roles": [
@@ -1923,7 +1922,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-29-jawatankuasa-pelibatan-ibu-bapa-komuniti-dan-swa",
-    "number": "29",
+    "number": "26",
     "title": "Jawatankuasa Pelibatan Ibu Bapa, Komuniti dan Swasta (PIBKS)",
     "pillar": "pentadbiran",
     "roles": [
@@ -1989,7 +1988,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-30-jawatankuasa-perhimpunan-rasmi-khas",
-    "number": "30",
+    "number": "27",
     "title": "Jawatankuasa Perhimpunan Rasmi/ Khas",
     "pillar": "pentadbiran",
     "roles": [
@@ -2050,7 +2049,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-31-pasukan-tindakbalas-kecemasan-pelajar-sert",
-    "number": "31",
+    "number": "28",
     "title": "Pasukan Tindakbalas Kecemasan Pelajar (SERT)",
     "pillar": "pentadbiran",
     "roles": [
@@ -2110,7 +2109,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-32-jawatankuasa-media-sosial-sekolah",
-    "number": "32",
+    "number": "29",
     "title": "Jawatankuasa Media Sosial Sekolah",
     "pillar": "pentadbiran",
     "roles": [
@@ -2167,7 +2166,7 @@ export const LINKED_PENTADBIRAN_COMMITTEES: Committee[] = [
   },
   {
     "id": "pentadbiran-33-jawatankuasa-smachian-alumni",
-    "number": "33",
+    "number": "30",
     "title": "Jawatankuasa Smachian Alumni",
     "pillar": "pentadbiran",
     "roles": [
@@ -2268,22 +2267,23 @@ export const LINKED_KURIKULUM_COMMITTEES: Committee[] = [
       {
         "role": "Pen. Setiausaha",
         "members": [
-          "Pn. Nor Atiqah Abdullah"
+          "Pn. Nor Atiqah Fatihah Abdullah"
         ]
       },
       {
         "role": "Ahli Jawatankuasa",
         "members": [
           "Semua GKMP",
-          "En. Azizan Hussain (Penyelaras T1)",
-          "En. Mohd Faisal Abdullah (KP Matematik Tambahan)",
-          "Cik Nurulhasanah Abdul Rahman (SUP - SU SPM)",
-          "Pn. Rohairani Hasan (SUP Dalaman T1-T4)",
+          "En. Azizan Hussain (Penyelaras T1 / KP Bahasa Cina Komunikasi)",
+          "Pn. Nor Sahaini Mustafa (KP Matematik)",
+          "En. Mohd Faisal Abdullah (KP Matematik Tambahan / Guru Jadual Waktu)",
+          "Cik Nurulhasanah Abdul Rahman (SUP / SU SPM)",
+          "Pn. Rohairani Hasan (SUP Dalaman T1–T4)",
           "Pn. Shafika Ameera Salleh (KP Bahasa Inggeris)",
           "Pn. Norazwar Zahari (KP Fizik)",
-          "En. Md Radzi Abdullah (KP Bahasa Melayu)",
+          "En. Md. Radzi Abdullah (KP Bahasa Melayu)",
           "En. Ahmad Ashadi Abdullah (KP Sejarah)",
-          "En. Asmawi Muhamad (KP Pendidikan Islam)",
+          "Tn. Hj. Asmawi Muhamad (KP Pendidikan Islam)",
           "Pn. Hjh. Norazila Saat (KP Kimia)",
           "Pn. Wan Nasihah Wan Ahmad (KP Biologi)",
           "Tn. Hj. Nur Hidayat Shafia (KP Pendidikan Jasmani)",
@@ -2293,14 +2293,14 @@ export const LINKED_KURIKULUM_COMMITTEES: Committee[] = [
           "Tn. Hj. Azman Ishak (KP ASK)",
           "En. Muhammad Fazli Mat Zin (KP TnD)",
           "En. Syamzulani Mat Jusoh (KP Bahasa Arab Komunikasi)",
-          "En. Azizan Hussain (KP Bahasa Cina Komunikasi)",
-          "Cik Nur Aqilah Wildani Shaidi (KP Bahasa Perancis/ Pendidikan Seni)",
+          "Cik Nur Aqilah Wildani Shaidi (KP Bahasa Perancis)",
           "Cik Nurul Najwa Abdullah Sani (KP Bahasa Korea)",
           "Pn. Wan Salawani Wan Sabri (KP Pendidikan Muzik)",
-          "En. Mohd Faisal Abdullah (Jadual Waktu)",
-          "Pn. Robiatul Adawiah bt Ripin (Pusat Sumber Sekolah)",
+          "Pn. Raja Nurul Syazwani Raja Ahmed (KP Pendidikan Seni Visual)",
+          "Pn. Asiah Mohammad (SU HIP)",
+          "Pn. Robiatul Adawiah Ripin (Guru Pusat Sumber Sekolah)",
           "Pn. Siti Zaharah Senik (Guru Bimbingan & Kaunseling)",
-          "SU Kecemerlangan (T1-T5)"
+          "SU Kecemerlangan (T1–T5)"
         ]
       }
     ],
@@ -2336,7 +2336,7 @@ export const LINKED_KURIKULUM_COMMITTEES: Committee[] = [
         "members": [
           "GKMP Bahasa",
           "SU Bidang: Pn. Nor Azdilah Ramli",
-          "Panitia Bahasa Melayu (KP: En. Md Radzi Abdullah · SU: Pn. Maslizaini Mohd Zainudin)",
+          "Panitia Bahasa Melayu (KP: En. Md. Radzi Abdullah · SU: Pn. Maslizaini Mohamad Zainudin)",
           "Panitia Bahasa Inggeris (KP: Pn. Shafika Ameera Salleh · SU: Pn. Asiah Mohammad)",
           "Panitia Bahasa Antarabangsa (KP: GKMP Bahasa · SU: En. Syamzulani Mat Jusoh (Bahasa Arab Komunikasi))"
         ]
@@ -2373,7 +2373,7 @@ export const LINKED_KURIKULUM_COMMITTEES: Committee[] = [
           "Panitia Geografi (KP: Pn. Siti Nurashiken Muhammad · SU: Pn. Raja Nurul Syazwani Raja Ahmed)",
           "Panitia Sejarah (KP: En. Ahmad Ashadi Abdullah · SU: Pn. Khadijah Che Mat @ Che Mohamed)",
           "Panitia Pendidikan Jasmani dan Kesihatan (KP: Tn. Hj. Nur Hidayat Shafia · SU: En. Saimizi Othman)",
-          "Panitia Pendidikan Seni (KP: Cik Nur Aqilah Wildani Shaidi)",
+          "Panitia Pendidikan Seni Visual (KP: Pn. Raja Nurul Syazwani Raja Ahmed)",
           "Panitia Pendidikan Muzik (KP: Pn. Wan Salawani Wan Sabri)"
         ]
       }
@@ -2879,6 +2879,68 @@ export const LINKED_KURIKULUM_COMMITTEES: Committee[] = [
       "Menyediakan dokumen yang diperlukan.",
       "Memantau dan membimbing guru baharu."
     ]
+  },
+  {
+    "id": "kurikulum-9-jawatankuasa-highly-immersive-programme-hip",
+    "number": "9",
+    "title": "Jawatankuasa Highly Immersive Programme (HIP)",
+    "pillar": "kurikulum",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "Guru Kanan Bahasa"
+        ]
+      },
+      {
+        "role": "Setiausaha",
+        "members": [
+          "Pn. Asiah Mohammad"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Semua Guru Subjek Bahasa Inggeris"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Merancang dan menyelaras pelaksanaan program HIP berdasarkan takwim dan hala tuju sekolah.",
+      "Membudayakan penggunaan bahasa Inggeris dalam kalangan warga sekolah, di dalam dan di luar bilik darjah.",
+      "Mewujudkan persekitaran sekolah yang kondusif dan imersif bagi menggalakkan penggunaan bahasa Inggeris.",
+      "Merancang dan melaksanakan aktiviti pengayaan bahasa Inggeris yang melibatkan murid, guru dan anggota kumpulan pelaksana (AKP).",
+      "Meningkatkan keyakinan, penguasaan dan kemahiran komunikasi murid dalam bahasa Inggeris.",
+      "Menyelaras program seperti English Day, English Ambassadors dan aktiviti kebahasaan yang lain.",
+      "Menjalinkan kerjasama dengan ibu bapa, komuniti dan agensi luar bagi memperkasakan pelaksanaan HIP.",
+      "Memantau dan menilai keberkesanan program serta melaksanakan tindakan penambahbaikan.",
+      "Mengurus dokumentasi, evidens, penilaian kendiri dan pelaporan pelaksanaan HIP.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
   }
 ];
 
@@ -2916,13 +2978,13 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "Pn. Nor Sahaini Mustafa"
+          "Pn. Nor Sahaini Mustafa (Penyelaras GBM)"
         ]
       },
       {
         "role": "Pen. Setiausaha",
         "members": [
-          "Pn. Fatin Amira bt Awang"
+          "Pn. Fatin Amira bt Awang (Pen. Penyelaras GBM)"
         ]
       },
       {
@@ -2930,40 +2992,48 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         "members": [
           "Semua Guru Kanan",
           "En. Azizan Hussain (Penyelaras T1)",
-          "En. Azizan Hussain (JK Pengurusan Disiplin)",
-          "Pn. Wan Salawani Wan Sabri (JK Warden)",
+          "Pn. Maslizaini Mohamad Zainudin (Lembaga Pengurusan Disiplin Murid)",
+          "En. Muhammad Fazli Mat Zin (JK Penyiasatan Salah Laku Murid)",
+          "Tn. Hj. Nur Hidayat Shafia (JK Intervensi Pencegahan Salah Laku Seksual & Buli)",
           "Pn. Siti Zaharah Senik (JK UBK / JK PRS)",
-          "En. Mohd Ismadi Ismail (JK Badan Pengawas)",
+          "En. Mohd Nor Afizi Mohamad (MPM)",
+          "En. Mohd Ismadi Ismail (JK BPP)",
           "En. Syamzulani Mat Jusoh (JK BADAR)",
-          "Pn. — (JK Guru Kelas)",
           "Pn. Nor Azdilah Ramli (JK SPBT)",
-          "Pn. Norazwar Zahari (JK 3K)",
-          "Tn. Hj. Nur Hidayat Shafia (JK Intervensi Pencegahan Salah Laku Seksual & Buli/PPDa)",
-          "Pn. Nor Hidayah Ibrahim (JK Kesihatan)",
-          "En. Mohd Nor Afizi Mohamad (JK Keselamatan)",
-          "Pn. Norazwar Zahari (JK Kebersihan & Keceriaan)",
-          "Pn. Siti Munirah Mansor (JK Projek Khas)",
-          "Pn. Raja Nurul Syazwani Raja Ahmed (JK BAP & KWAPM / Sistem Rumah)",
-          "Pn. Fatin Amira Awang (JK Pendaftaran & Orientasi)",
+          "Pn. Fatin Amira Awang (JK Pendaftaran, Pertukaran & Berhenti Sekolah)",
           "Pn. Hjh. Norazila Saat (JK Kantin)",
-          "Pn. Asiah Mohammad (JK Biasiswa & Bantuan Kewangan)"
+          "Pn. Asiah Mohammad (JK Kebajikan Murid: Biasiswa & Bantuan Kewangan)",
+          "Pn. Siti Munirah Mansor (JK Kebajikan Murid: Projek Khas)",
+          "Pn. Raja Nurul Syazwani Raja Ahmed (JK Kebajikan Murid: BAP & KWAPM / JK PPDa)",
+          "Pn. Robiatul Adawiah Ripin (JK KPJ)",
+          "Pn. Wan Salawani Wan Sabri (JK Warden)",
+          "Pn. Norazwar Zahari (JK 3K)",
+          "Pn. Nor Hidayah Ibrahim (JK Kesihatan)",
+          "En. Saimizi Othman (JK Keselamatan)",
+          "En. Mohd Fairos bin Ibrahim (JK Kebersihan)",
+          "Cik Nur Aqilah Wildani Shaidi (Penyelaras Sistem Rumah)",
+          "Pn. Hjh. Khadijah Che Mat @ Che Mohamed (JK Pengurusan Kelas)"
         ]
       }
     ],
     "bidangTugas": [
-      "Membantu membuat dasar majlis HEM.",
-      "Merancang program & aktiviti.",
-      "Mengagihkan tugasan.",
-      "Memantau & menilai kemajuan program / aktiviti.",
-      "Membuat laporan, analisa & penambahbaikan.",
-      "Memastikan peraturan-peraturan sekolah dipatuhi oleh semua murid.",
-      "Melaksanakan mengikut arahan pengetua dari semasa ke semasa"
+      "Menentukan dasar dan hala tuju HEM.",
+      "Menyelaras takwim, program dan semua jawatankuasa HEM.",
+      "Mengadakan mesyuarat sekurang-kurangnya empat kali setahun.",
+      "Memastikan pematuhan dasar, pekeliling dan SOP KPM.",
+      "Mengurus sumber, kewangan, bilik khas dan kemudahan HEM.",
+      "Mengurus data, maklumat dan pendigitalan HEM.",
+      "Mengenal pasti dan menangani isu berkaitan HEM.",
+      "Membina jaringan dan jalinan strategik dengan pihak luar.",
+      "Memantau pencapaian KPI, kualiti dan keberkesanan program HEM.",
+      "Mengurus dokumentasi, pelaporan, penilaian kendiri dan penambahbaikan HEM.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
     "id": "lembaga-disiplin",
     "number": "2",
-    "title": "Lembaga Disiplin Sekolah",
+    "title": "Lembaga Pengurusan Disiplin Murid",
     "pillar": "hem",
     "roles": [
       {
@@ -2993,7 +3063,7 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "Pn. Maslizaini Mohd Zainudin"
+          "Pn. Maslizaini Mohamad Zainudin"
         ]
       },
       {
@@ -3017,7 +3087,7 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Pen. Ketua Guru Disiplin III",
         "members": [
-          "En. Asmawi Muhamad"
+          "Tn. Hj. Asmawi Muhamad"
         ]
       },
       {
@@ -3025,38 +3095,42 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         "members": [
           "Semua Penyelaras Tingkatan",
           "En. Ahmad Ashadi Abdullah (Kecemerlangan T5)",
-          "Pn. Siti Zaharah Senik (T5)",
+          "Pn. Siti Zaharah Senik (GBK T5)",
           "Pn. Nur Afifah Suhaimi (Kecemerlangan T4)",
-          "Pn. Siti Hajar Shuhaimi (Kecemerlangan T3)",
+          "Pn. Hjh. Siti Hajar Shuhaimi (Kecemerlangan T3)",
+          "En. Mohd Nor Afizi Mohamad (GBK T3 & T4)",
           "Pn. Siti Sarah Mohamed Ariffin (Kecemerlangan T2)",
           "Pn. Fatin Amira Awang (Kecemerlangan T1)",
-          "Pn. Nor Hidayah Ibrahim (GBK)",
-          "En. Mohd Nor Afizi Mohamad (GBK)",
+          "Pn. Nor Hidayah Ibrahim (GBK T1 & T2)",
           "En. Mohd Ismadi Ismail (BPP)",
-          "Semua Guru Tingkatan",
+          "Semua Guru Kelas",
           "Semua Mentor",
           "Semua Warden"
         ]
       }
     ],
     "bidangTugas": [
-      "Mendengar pertuduhan dan pembelaan terhadap murid yang melanggar disiplin.",
-      "Memutuskan tindakan sesuatu kes.",
-      "Menyediakan fail dan laporan kes disiplin. (Fail induk dan borang individu)",
-      "Menyediakan laporan ke PPD/ JPNJ/ SBP",
-      "Mengadakan pemeriksaan berkala.",
-      "Mengadakan taklimat mengenai peraturan dan undang-undang sekolah dan asrama.",
-      "Melaporkan dan mengambil tindakan susulan.",
-      "Merancang program peningkatan disiplin.",
-      "Mengemaskini data SSDM dan ISIS (peringkat sekolah).",
-      "Menghantar data bulanan e-disiplin dari semasa ke semasa ke PPD/JPN/SBP",
-      "Melaksanakan arahan pengetua dari semasa ke semasa."
+      "Merancang dan menyelaras pengurusan disiplin murid.",
+      "Menguatkuasakan peraturan sekolah dan asrama.",
+      "Memantau disiplin, sahsiah dan tingkah laku murid.",
+      "Mengurus rekod salah laku dan amalan baik dalam SSDM (MOEIS).",
+      "Menyelaras program pencegahan, pemeriksaan dan pembudayaan disiplin.",
+      "Mengurus aduan dan pengesanan awal salah laku.",
+      "Membincangkan kes serta meneliti laporan siasatan, bukti dan keterangan.",
+      "Mempertimbangkan dan mengesyorkan tindakan disiplin kepada Pengetua.",
+      "Memastikan pematuhan peraturan, pekeliling dan SOP KPM.",
+      "Meneliti rayuan untuk pertimbangan pihak berkuasa yang berkenaan.",
+      "Menyelaras program pemulihan, intervensi dan tindakan susulan.",
+      "Bekerjasama dengan Unit B&K, warden, ibu bapa dan agensi berkaitan.",
+      "Mengurus analisis data, dokumentasi, kerahsiaan, pelaporan dan penambahbaikan disiplin.",
+      "Mengurus laporan disiplin berkala dan SOP 1:3:7 kepada PPD/JPN/SBP mengikut ketetapan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-3-jawatankuasa-pengurusan-disiplin-murid",
+    "id": "hem-3-jawatankuasa-penyiasatan-salah-laku-murid",
     "number": "3",
-    "title": "Jawatankuasa Pengurusan Disiplin Murid",
+    "title": "Jawatankuasa Penyiasatan Salah Laku Murid",
     "pillar": "hem",
     "roles": [
       {
@@ -3096,23 +3170,29 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         ]
       },
       {
-        "role": "Ahli Jawatankuasa",
+        "role": "Calon Guru Penyiasat",
         "members": [
           "Tn. Hj. Nur Hidayat Shafia",
           "Tn. Hj. Azman Ishak",
-          "Cik Nurulhasanah Abdul Rahman"
+          "Cik Nurulhasanah Abdul Rahman",
+          "*Pelantikan sebenar dibuat oleh Pengetua mengikut kes; calon tidak boleh mempunyai percanggahan kepentingan atau menganggotai JK Disiplin bagi kes buli dan seksual. Siasatan sekolah tidak menggantikan siasatan pihak berkuasa."
         ]
       }
     ],
     "bidangTugas": [
-      "Menjalankan siasatan secara adil dan berhemah, mengumpul bukti dan maklumat yang diperlukan untuk menyiasat kes salah laku dan merekodkan keterangan daripada saksi dan mangsa yang terbabit dalam kes salah laku.",
-      "Menjaga kerahsiaan maklumat yang diterima dan mengemuka laporan siasatan yang lengkap kepada pengetua."
+      "Menjalankan siasatan menyeluruh, telus dan adil terhadap aduan atau kes salah laku murid yang dirujuk oleh Pengetua.",
+      "Mengumpul keterangan bertulis, bahan bukti dan maklumat daripada pengadu, mangsa, saksi dan murid terlibat.",
+      "Menjaga kerahsiaan dokumen, identiti serta keselamatan murid sepanjang proses siasatan.",
+      "Menyediakan laporan siasatan lengkap berdasarkan fakta untuk diserahkan kepada Pengetua dan Lembaga Pengurusan Disiplin Murid.",
+      "Mematuhi SOP KPM dan prinsip keadilan asasi (right to be heard) sepanjang proses siasatan.",
+      "Bekerjasama dengan warden sekiranya kes berlaku di asrama.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
     "id": "hem-4-jawatankuasa-intervensi-pencegahan-salah-laku-se",
     "number": "4",
-    "title": "Jawatankuasa Intervensi Pencegahan Salah Laku Seksual & Buli",
+    "title": "Jawatankuasa Intervensi Pencegahan Salah Laku Seksual dan Buli",
     "pillar": "hem",
     "roles": [
       {
@@ -3142,7 +3222,7 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "Pn. Nor Hidayah Ibrahim"
+          "Tn. Hj. Nur Hidayat Shafia"
         ]
       },
       {
@@ -3154,12 +3234,11 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Ahli Jawatankuasa Guru",
         "members": [
-          "En. Md Radzi Abdullah",
+          "En. Md. Radzi Abdullah",
           "En. Syamzulani Mat Jusoh",
-          "Tn. Hj. Nur Hidayat Shafia",
           "Pn. Ani Hayati Abu Bakar",
           "Persatuan Ibu Bapa dan Guru (PIBG)",
-          "Pegawai Perhubungan Polis Sekolah"
+          "Pegawai Perhubungan Sekolah (PPS)"
         ]
       },
       {
@@ -3169,7 +3248,7 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
           "Timbalan Ketua Pelajar I",
           "Timbalan Ketua Pelajar II",
           "Ketua Pengawas Asrama",
-          "Penolong Ketua Asrama",
+          "Penolong Ketua Pengawas Asrama",
           "Pengerusi PRS",
           "Timbalan Pengerusi PRS",
           "Pengerusi BADAR (Amir)",
@@ -3178,15 +3257,77 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       }
     ],
     "bidangTugas": [
-      "Mengenal pasti dan menyelesaikan isu dan permasalahan berkaitan hal ehwal murid di sekolah.",
-      "Merancang, memantau, menilai dan menambahbaik pelaksanaan program dan aktiviti hal ehwal murid di sekolah.",
-      "Membantu membuat pemantauan dalam aspek tingkah laku murid di asrama dan di blok akademik.",
-      "Membantu melaksanakan segala program yang bersesuaian dengan sesuatu isu disiplin."
+      "Merancang dan menyelaras program pencegahan dan intervensi.",
+      "Melaksanakan kempen kesedaran dan pendidikan keselamatan diri.",
+      "Mengenal pasti murid dan lokasi berisiko.",
+      "Membudayakan adab pergaulan dan sikap saling menghormati.",
+      "Memperkasa saluran aduan yang selamat dan sulit.",
+      "Menjalinkan kerjasama dengan warga sekolah, ibu bapa dan agensi luar.",
+      "Mengurus pemantauan, penilaian dan pelaporan intervensi.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa.",
+      "AJK murid berperanan dalam pendidikan, kesedaran dan rujukan aduan kepada guru; tidak mengendalikan siasatan atau rekod kes sulit."
     ]
   },
   {
-    "id": "hem-5-majlis-pemimpin-murid-mpm",
+    "id": "hem-5-jawatankuasa-unit-bimbingan-dan-kaunseling-ubk",
     "number": "5",
+    "title": "Jawatankuasa Unit Bimbingan dan Kaunseling (UBK)",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Setiausaha",
+        "members": [
+          "Pn. Siti Zaharah Senik"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "En. Mohd Nor Afizi bin Mohamad",
+          "Pn. Nor Hidayah Ibrahim"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Mengurus bimbingan dan kaunseling individu serta kelompok.",
+      "Mengurus eProfil Murid.",
+      "Menyelaras Program Mentor Mentee.",
+      "Mengurus Pentaksiran Psikometrik.",
+      "Menyelaras Program Minda Sihat.",
+      "Mengurus Pembimbing Rakan Sebaya (PRS).",
+      "Melaksanakan program pembangunan sahsiah, kerjaya dan motivasi murid.",
+      "Melaksanakan program pencegahan, intervensi dan pengurusan krisis.",
+      "Mengurus rekod sulit, analisis dan pelaporan B&K.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "hem-6-majlis-pemimpin-murid-mpm",
+    "number": "6",
     "title": "Majlis Pemimpin Murid (MPM)",
     "pillar": "hem",
     "roles": [
@@ -3223,34 +3364,39 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Pen. Setiausaha",
         "members": [
-          "Cik Siti Norain Mohd Azmi"
+          "Cik Siti Norain Mohamad Azmi"
         ]
       },
       {
         "role": "Ahli Jawatankuasa",
         "members": [
-          "Pn. Maslizaini Mohd Zainudin (SU Disiplin)",
-          "En. Mohd Ismadi Ismail (SU Pengawas)",
+          "Pn. Maslizaini Mohamad Zainudin (SU Disiplin)",
+          "En. Mohd Ismadi Ismail (SU BPP)",
           "En. Syamzulani Mat Jusoh (SU BADAR)",
-          "Pn. Robiatul Adawiah Ripin (SU PSS)",
           "Pn. Siti Zaharah Senik (SU PRS)",
+          "Pn. Wan Salawani Wan Sabri (SU PA)",
+          "Pn. Robiatul Adawiah Ripin (SU PSS)",
+          "Pn. Nor Azdilah Ramli (SU SPBT)",
           "En. Muhammad Fazli Mat Zin (SU PST)",
-          "Pn. Nor Hidayah Ibrahim (Guru Kaunseling)"
+          "Pn. Nor Hidayah Ibrahim (GBK)"
         ]
       }
     ],
     "bidangTugas": [
-      "Melantik ahli badan pengawas.",
-      "Mengendalikan majlis perlantikan dan watikah.",
-      "Melatih dan menyelaras tugas badan pengawas mengikut biro.",
-      "Menyediakan program pembangunan badan pengawas.",
-      "Membantu dan menyelia murid menguruskan fail dan laporan.",
-      "Melaksanakan arahan pengetua dari semasa ke semasa."
+      "Menyelaras pemilihan, pelantikan dan organisasi Majlis Pemimpin Murid.",
+      "Merancang dan melaksanakan program pembangunan kepimpinan murid.",
+      "Menyelaras kerjasama antara semua badan kepimpinan murid (BPP, PA, BADAR, PRS, PSS, SPBT, PST).",
+      "Menyelaras peranan dan aktiviti setiap badan kepimpinan.",
+      "Memantau disiplin, sahsiah dan prestasi pemimpin murid.",
+      "Menyelaras mesyuarat dan perjumpaan pemimpin murid.",
+      "Membudayakan kepimpinan melalui teladan.",
+      "Mengurus penilaian, penghargaan dan pelaporan kepimpinan murid.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-5-jawatankuasa-badan-pemimpin-pengawas-bpp",
-    "number": "5",
+    "id": "hem-7-jawatankuasa-badan-pemimpin-pengawas-bpp",
+    "number": "7",
     "title": "Jawatankuasa Badan Pemimpin Pengawas (BPP)",
     "pillar": "hem",
     "roles": [
@@ -3281,92 +3427,39 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "En. Mohd Ismadi Ismail"
+          "En. Mohd Ismadi Ismail (Pengurusan Organisasi & Data)"
         ]
       },
       {
         "role": "Pen. Setiausaha",
         "members": [
-          "Nor Roziati Mohammad"
+          "Pn. Nor Roziati Mohammad (Pemilihan & Pelantikan)"
         ]
       },
       {
         "role": "Ahli Jawatankuasa",
         "members": [
-          "En. Mohd Fairos Ibrahim",
-          "Pn. Ani Hayati Abu Bakar",
-          "Cik Nurul Najwa Abdullah Sani",
-          "Pn. Siti Nurashiken Muhammad",
-          "Pn. Raja Nurul Syazwani Raja Ahmed"
+          "En. Mohd Fairos Ibrahim (Jadual Bertugas & Disiplin)",
+          "Pn. Ani Hayati Abu Bakar (Pembangunan Kepimpinan)",
+          "Cik Nurul Najwa Abdullah Sani (Perhimpunan & Protokol)",
+          "Pn. Siti Nurashiken Muhammad (Dokumentasi & Pelaporan)",
+          "Pn. Raja Nurul Syazwani Raja Ahmed (Sahsiah, Penilaian & Penghargaan)"
         ]
       }
     ],
     "bidangTugas": [
-      "Melantik ahli badan pengawas.",
-      "Mengendalikan majlis perlantikan dan watikah.",
-      "Melatih dan menyelaras tugas badan pengawas mengikut biro.",
-      "Menyediakan program pembangunan badan pengawas.",
-      "Membantu dan menyelia murid menguruskan fail dan laporan.",
-      "Melaksanakan arahan pengetua dari semasa ke semasa."
+      "Mengurus pemilihan, pelantikan, organisasi dan jadual bertugas BPP.",
+      "Melaksanakan latihan pembangunan kepimpinan.",
+      "Membimbing pengawas dalam pengurusan disiplin dan perhimpunan.",
+      "Memantau sahsiah, keterampilan dan prestasi pengawas.",
+      "Mengurus penilaian, penghargaan dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-8-jawatankuasa-pembimbing-rakan-sebaya-prs",
+    "id": "hem-8-jawatankuasa-badan-dakwah-dan-rohani-badar",
     "number": "8",
-    "title": "Jawatankuasa Pembimbing Rakan Sebaya (PRS)",
-    "pillar": "hem",
-    "roles": [
-      {
-        "role": "Pengerusi",
-        "members": [
-          "Pengetua"
-        ]
-      },
-      {
-        "role": "Timb. Pengerusi",
-        "members": [
-          "Guru Penolong Kanan HEM"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi I",
-        "members": [
-          "Guru Penolong Kanan Pentadbiran"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi II",
-        "members": [
-          "Guru Penolong Kanan Kokurikulum"
-        ]
-      },
-      {
-        "role": "Setiausaha",
-        "members": [
-          "Pn. Siti Zaharah Senik"
-        ]
-      },
-      {
-        "role": "Ahli Jawatankuasa",
-        "members": [
-          "En. Mohd Nor Afizi B Mohamad",
-          "Pn. Nor Hidayah Ibrahim"
-        ]
-      }
-    ],
-    "bidangTugas": [
-      "Melantik ahli PRS.",
-      "Mengendalikan majlis perlantikan dan watikah.",
-      "Melatih dan menyelaras tugas PRS mengikut biro.",
-      "Menyediakan program pembangunan ahli PRS.",
-      "Membantu dan menyelia murid menguruskan fail dan laporan.",
-      "Melaksanakan arahan pengetua dari semasa ke semasa"
-    ]
-  },
-  {
-    "id": "hem-9-jawatankuasa-badan-dakwah-dan-rohani-badar",
-    "number": "9",
-    "title": "Jawatankuasa Badan Dakwah dan Rohani (BADAR)",
+    "title": "Jawatankuasa Badan Dakwah & Rohani (BADAR)",
     "pillar": "hem",
     "roles": [
       {
@@ -3410,26 +3503,29 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         "members": [
           "Semua GKMP",
           "Pn. Noor Azira Abdullah (SUMUR)",
-          "Pn. Siti Hajar Shuhaimi (Sivik Amalan Nilai Murni)",
+          "Pn. Hjh. Siti Hajar Shuhaimi (Sivik & Amalan Nilai Murni)",
           "Pn. Siti Munirah Mansor (Kalam Nisa’)",
-          "En. Asmawi Muhamad (Usrah/ Naqib Naqibah)",
-          "Guru Mp Pendidikan Islam"
+          "Tn. Hj. Asmawi Muhamad (Usrah / Naqib Naqibah)",
+          "Guru MP Pendidikan Islam"
         ]
       }
     ],
     "bidangTugas": [
-      "Merancang dan melaksanakan program / aktiviti kerohanian/ keagamaan.",
-      "Membuat penilaian dan laporan setiap program & aktiviti.",
-      "Memantau aktiviti solat murid.",
-      "Memantau aktiviti membudayakan al Quran, tazkirah dan ceramah antara Maghrib & Isyak.",
-      "Memastikan keceriaan dan kebersihan surau serta mempunyai kelengkapan yang mencukupi.",
+      "Mengurus pemilihan, pelantikan, organisasi dan jadual bertugas BADAR.",
+      "Melaksanakan latihan pembangunan kepimpinan.",
+      "Menyelaras program dakwah, keagamaan dan kerohanian.",
+      "Memantau solat berjemaah serta tugasan imam dan bilal.",
+      "Membudayakan al-Quran, tazkirah, ceramah dan usrah serta menyelaras naqib dan naqibah.",
+      "Melaksanakan SUMUR, Sivik, Amalan Nilai Murni dan pembudayaan Biah Islamiah.",
+      "Memastikan kebersihan, keceriaan dan kelengkapan masjid.",
+      "Mengurus pemantauan sahsiah, penilaian, penghargaan dan pelaporan.",
       "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-10-jawatankuasa-bimbingan-dan-kaunseling-ubk",
-    "number": "10",
-    "title": "Jawatankuasa Bimbingan dan Kaunseling (UBK)",
+    "id": "hem-9-jawatankuasa-pembimbing-rakan-sebaya-prs",
+    "number": "9",
+    "title": "Jawatankuasa Pembimbing Rakan Sebaya (PRS)",
     "pillar": "hem",
     "roles": [
       {
@@ -3465,24 +3561,24 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Ahli Jawatankuasa",
         "members": [
-          "En. Mohd Nor Afizi B Mohamad",
+          "En. Mohd Nor Afizi bin Mohamad",
           "Pn. Nor Hidayah Ibrahim"
         ]
       }
     ],
     "bidangTugas": [
-      "Merancang dan melaksanakan program dan aktiviti UBK.",
-      "Membuat penilaian dan laporan setiap program & aktiviti.",
-      "Mengenalpasti murid yang memerlukan bimbingan dan memberi khidmat.",
-      "Melaporkan aktiviti yang dijalankan ke PPD.",
-      "Membentuk kelab PRS.",
-      "Melaksanakan arahan pengetua dari semasa ke semasa."
+      "Mengurus pemilihan, pelantikan, organisasi dan jadual bertugas PRS.",
+      "Melaksanakan latihan kemahiran bimbingan rakan sebaya dan pentauliahan PRS.",
+      "Membimbing ahli PRS dalam program sokongan emosi, sahsiah dan rujukan awal murid.",
+      "Menyelaras aktiviti PRS bersama Unit B&K.",
+      "Mengurus pemantauan sahsiah, penilaian, penghargaan dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-11-jawatankuasa-kantin",
-    "number": "11",
-    "title": "Jawatankuasa Kantin",
+    "id": "hem-10-jawatankuasa-skim-pinjaman-buku-teks-spbt",
+    "number": "10",
+    "title": "Jawatankuasa Skim Pinjaman Buku Teks (SPBT)",
     "pillar": "hem",
     "roles": [
       {
@@ -3512,44 +3608,40 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Penyelaras",
         "members": [
-          "GKMP Teknik Vokasional"
+          "Pn. Nor Azdilah Ramli"
         ]
       },
       {
-        "role": "Setiausaha",
+        "role": "Pen. Penyelaras",
         "members": [
-          "Pn. Hjh. Norazila Saat"
-        ]
-      },
-      {
-        "role": "Pen. Setiausaha",
-        "members": [
-          "Pn. Khadijah Che Mat @ Che Mohamed"
+          "Pn. Noor Azira Abdullah"
         ]
       },
       {
         "role": "Ahli Jawatankuasa",
         "members": [
-          "Pn. Siti Zaharah Senik",
-          "En. Md. Radzi Abdullah",
-          "En. Mohd Zuki Mat Zin",
-          "Tn. Hj. Mhd Hulaimi Md Nawi",
-          "Ketua Pembantu Tadbir Kanan"
+          "Pn. Fauziah Abu Samah",
+          "Pn. Nor Atiqah Fatihah Abdullah (T5)",
+          "Cik Nur Aqilah Wildani Shaidi (T4)",
+          "Pn. Asiah Mohammad (T3)",
+          "Pn. Nor Azean Aziz (T2)",
+          "Pn. Fadhilah Mohd Ariff (T1)"
         ]
       }
     ],
     "bidangTugas": [
-      "Menyelia/ memantau penyediaan dan harga makanan",
-      "Memastikan kebersihan dan keceriaan kantin.",
-      "Membuat laporan kendiri kantin dan menghantar ke PPD setiap bulan.",
-      "Memastikan layanan kepada pelanggan baik",
-      "Mengemukakan cadangan penambahbaikan pengurusan kantin dari masa ke semasa.",
-      "Melaksanakan arahan pengetua dari semasa ke semasa"
+      "Mengurus permohonan, agihan dan pemulangan buku teks.",
+      "Mengurus stok, inventori dan pelupusan buku teks.",
+      "Memantau penjagaan dan penggunaan buku teks murid.",
+      "Mengurus penggantian buku teks yang hilang atau rosak.",
+      "Memastikan kebersihan, keceriaan dan keselamatan Bilik Operasi SPBT (BOSS).",
+      "Mengurus data, dokumentasi dan pelaporan SPBT.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-12-jawatankuasa-pendaftaran-pertukaran-berhenti-sek",
-    "number": "12",
+    "id": "hem-11-jawatankuasa-pendaftaran-pertukaran-berhenti-sek",
+    "number": "11",
     "title": "Jawatankuasa Pendaftaran, Pertukaran & Berhenti Sekolah",
     "pillar": "hem",
     "roles": [
@@ -3580,13 +3672,13 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "Pn. Fatin Amira Awang (Majlis Pendaftaran/Fail Murid)"
+          "Pn. Fatin Amira Awang (Pengurusan Organisasi / Majlis Pendaftaran)"
         ]
       },
       {
         "role": "Pen. Setiausaha",
         "members": [
-          "Pn. Nor Hidayah Ibrahim (Orientasi/Fail Murid)"
+          "Pn. Nor Hidayah Ibrahim (Fail Murid / MSR)"
         ]
       },
       {
@@ -3596,24 +3688,93 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
           "Pn. Fadhilah Mohd Ariff (Pengurusan Maklumat & Rekod)",
           "Pn. Haslinda Hussin (Koperasi)",
           "Tn. Hj. Azman Ishak (Guru ICT)",
-          "Pn. Khadijah Che Mat @ Che Mohamed (Pengurusan Kelas)",
+          "Pn. Hjh. Khadijah Che Mat @ Che Mohamed (Pengurusan Kelas)",
           "En. Saimizi Othman (Sukan & Riadah)",
-          "Pn. Raja Nurul Syazwani Raja Ahmed (SU Sistem Rumah)",
+          "Pn. Raja Nurul Syazwani Raja Ahmed (Sistem Rumah)",
           "Semua Guru Tingkatan",
-          "Semua Guru Kaunseling",
+          "Semua GBK",
+          "Semua Warden",
+          "Semua Mentor",
           "Penyelia Asrama"
         ]
       }
     ],
     "bidangTugas": [
-      "Membuat perancangan pendaftaran.",
-      "Mengurus majlis pendaftaran.",
-      "Menguruskan minggu silaturrahim murid.",
-      "Mendaftar murid secara online selepas pendaftaran.",
-      "Menyelaras penempatan dorm dan kelas.",
-      "Menyelenggara buku daftar masuk sekolah dan APDM.",
-      "Mengurus program perjumpaan ibu bapa.",
-      "Menyelenggara rekod biodata murid.",
+      "Mengurus pendaftaran dan kemasukan murid baharu.",
+      "Mengurus pertukaran masuk, keluar dan berhenti sekolah.",
+      "Memastikan dokumen dan rekod murid lengkap.",
+      "Mengemas kini Buku Daftar Murid dan sistem MOEIS.",
+      "Mengurus surat-menyurat dan sijil berhenti sekolah.",
+      "Mengurus data, dokumentasi dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "hem-12-jawatankuasa-kantin",
+    "number": "12",
+    "title": "Jawatankuasa Kantin",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "GKMP Teknik & Vokasional"
+        ]
+      },
+      {
+        "role": "Setiausaha",
+        "members": [
+          "Pn. Hjh. Norazila Saat (Laporan Kendiri / ProKEM)"
+        ]
+      },
+      {
+        "role": "Pen. Setiausaha",
+        "members": [
+          "Pn. Hjh. Khadijah Che Mat @ Che Mohamed (Keceriaan / VIP)"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Pn. Siti Zaharah Senik (Pilihan Menu / Harga)",
+          "En. Md. Radzi Abdullah (Disiplin Murid & Staf Kantin)",
+          "En. Mohd Zuki Mat Zin (Aduan Murid / Guru / AKP)",
+          "Tn. Hj. Mhd Hulaimi Md Nawi (Keselamatan / Kebersihan)",
+          "Ketua Pembantu Tadbir Kanan"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Menyelaras pengurusan kantin serta pematuhan kontrak dan ProKEM.",
+      "Memantau penyediaan, kualiti, keselamatan dan harga makanan.",
+      "Memastikan kebersihan dan keceriaan kantin.",
+      "Memantau mutu perkhidmatan dan layanan pelanggan.",
+      "Mengurus aduan, penilaian prestasi dan penambahbaikan.",
+      "Mengurus dokumentasi dan laporan kendiri kantin kepada PPD setiap bulan.",
       "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
@@ -3654,109 +3815,73 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         ]
       },
       {
-        "role": "13.1. Jawatankuasa Biasiswa dan Bantuan Kewangan · Setiausaha",
+        "role": "13.1 JK Biasiswa & Bantuan Kewangan · Setiausaha",
         "members": [
           "Pn. Asiah Mohammad"
         ]
       },
       {
-        "role": "13.1. Jawatankuasa Biasiswa dan Bantuan Kewangan · Pen. Setiausaha",
+        "role": "13.1 JK Biasiswa & Bantuan Kewangan · Pen. Setiausaha",
         "members": [
           "Pn. Siti Zaharah Senik (Lain-Lain Biasiswa)"
         ]
       },
       {
-        "role": "13.1. Jawatankuasa Biasiswa dan Bantuan Kewangan · Ahli Jawatankuasa",
+        "role": "13.1 JK Biasiswa & Bantuan Kewangan · Ahli Jawatankuasa",
         "members": [
           "Pn. Fadhilah Mohd Ariff (BKP)",
           "Pn. Siti Sarah Mohamed Ariffin (Sukan)",
           "Pn. Nor Roziati Mohammad (Takaful & Insurans)",
           "Pn. Rohairani Hasan (Zakat, Asnaf & Yatim)",
-          "En. Md Nazarmi Jaafar"
+          "En. Md. Nazarmi Jaafar"
         ]
       },
       {
-        "role": "13.2. Jawatankuasa Projek Khas · Setiausaha",
+        "role": "13.2 JK Projek Khas · Setiausaha",
         "members": [
           "Pn. Siti Munirah Mansor"
         ]
       },
       {
-        "role": "13.2. Jawatankuasa Projek Khas · Pen. Setiausaha",
+        "role": "13.2 JK Projek Khas · Pen. Setiausaha",
         "members": [
           "Pn. Haslinda Hussin"
         ]
       },
       {
-        "role": "13.2. Jawatankuasa Projek Khas · Ahli Jawatankuasa",
+        "role": "13.2 JK Projek Khas · Ahli Jawatankuasa",
         "members": [
           "En. Mohd Nor Afizi Mohamad"
         ]
-      }
-    ],
-    "bidangTugas": [
-      "Memilih murid yang layak BKP1/ BKP2 serta lain-lain biasiswa dan bantuan.",
-      "Memanjangkan permohonan biasiswa.",
-      "Membuat urusan biasiswa.",
-      "Memantau pencapaian akademik penerima biasiswa.",
-      "Melaporkan kepada pentadbir (mengikut kesesuaian)",
-      "Mengenalpasti murid-murid miskin tegar.",
-      "Menguruskan kutipan dan perbelanjaan tabungan murid (jika perlu)",
-      "Menyediakan penyata kewangan tabung.",
-      "Khidmat derma/ sumbangan kepada pihak tertentu seperti murid yang kematian ibu bapa.",
-      "Melaksanakan arahan Pengetua dari semasa ke semasa."
-    ]
-  },
-  {
-    "id": "hem-13.3-jawatankuasa-bantuan-awal-persekolahan-bap-bantu",
-    "number": "13.3",
-    "title": "Jawatankuasa Bantuan Awal Persekolahan (BAP) & Bantuan Kumpulan Wang Amanah Pelajar Miskin (KWAPM)",
-    "pillar": "hem",
-    "roles": [
-      {
-        "role": "Pengerusi",
-        "members": [
-          "Pengetua"
-        ]
       },
       {
-        "role": "Timb. Pengerusi",
-        "members": [
-          "Guru Penolong Kanan HEM"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi I",
-        "members": [
-          "Guru Penolong Kanan Pentadbiran"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi II",
-        "members": [
-          "Guru Penolong Kanan Kokurikulum"
-        ]
-      },
-      {
-        "role": "Setiausaha",
+        "role": "13.3 JK BAP & KWAPM · Setiausaha",
         "members": [
           "Pn. Raja Nurul Syazwani Raja Ahmed"
         ]
       },
       {
-        "role": "Pen. Setiausaha",
+        "role": "13.3 JK BAP & KWAPM · Pen. Setiausaha",
         "members": [
           "Pn. Wan Nasihah Wan Ahmad"
         ]
       },
       {
-        "role": "Ahli Jawatankuasa",
+        "role": "13.3 JK BAP & KWAPM · Ahli Jawatankuasa",
         "members": [
           "Pn. Ani Hayati Abu Bakar"
         ]
       }
     ],
-    "bidangTugas": []
+    "bidangTugas": [
+      "Mengenal pasti murid yang layak menerima bantuan.",
+      "Mengurus BKP, biasiswa sukan, BAP, KWAPM, projek khas dan bantuan kewangan lain.",
+      "Mengurus zakat, asnaf, anak yatim, takaful dan insurans murid.",
+      "Menyelaras sumbangan, Tabung Kebajikan Murid dan bantuan musibah.",
+      "Memantau kelayakan dan pencapaian penerima biasiswa mengikut syarat.",
+      "Mengurus rekod, kewangan, dokumentasi dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
   },
   {
     "id": "hem-14-jawatankuasa-pendidikan-pencegahan-dadah-ppda",
@@ -3791,391 +3916,37 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
       {
         "role": "Setiausaha",
         "members": [
-          "Nur Aqilah Wildani Shaidi"
-        ]
-      },
-      {
-        "role": "Pen. Setiausaha",
-        "members": [
-          "En. Mohd Faisal Abdullah"
-        ]
-      },
-      {
-        "role": "Ahli Jawatankuasa",
-        "members": [
-          "PN NOR AZDILAH RAMLI (Bilik/ Lorong/ Sudut/ Laluan Sumber PPDa)",
-          "PN NUR AFIFAH SUHAIMI (Aktiviti & Ceramah)"
-        ]
-      }
-    ],
-    "bidangTugas": [
-      "Merancang dan melaksanakan program Pendidikan dan Pencegahan Dadah.",
-      "Mengambil bahagian dalam aktiviti Pendidikan dan Pencegahan Dadah peringkat daerah dan negeri.",
-      "Menyediakan sudut Pendidikan & Pencegahan Dadah.",
-      "Melaksanakan arahan Pengetua dari semasa ke semasa."
-    ]
-  },
-  {
-    "id": "pengurusan-asrama",
-    "number": "15",
-    "title": "Jawatankuasa Pengurusan Asrama",
-    "pillar": "hem",
-    "roles": [
-      {
-        "role": "Pengerusi",
-        "members": [
-          "Pengetua"
-        ]
-      },
-      {
-        "role": "Timb. Pengerusi",
-        "members": [
-          "Guru Penolong Kanan HEM (Ketua Warden)"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi I",
-        "members": [
-          "Guru Penolong Kanan Pentadbiran"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi II",
-        "members": [
-          "Guru Penolong Kanan Kokurikulum"
-        ]
-      },
-      {
-        "role": "Setiausaha Warden",
-        "members": [
-          "Pn. Wan Salawani Wan Sabri"
-        ]
-      },
-      {
-        "role": "Pen. Setiausaha Warden",
-        "members": [
-          "Cik Siti Norain Mohd Azmi"
-        ]
-      },
-      {
-        "role": "Ahli Jawatankuasa",
-        "members": [
-          "GKMP Teknik & Vokasional",
-          "GKMP Sains & Matematik",
-          "GKMP Bahasa",
-          "GKMP Kemanusiaan",
-          "Pn. Nooraini Che Hassan (Penyelia Asrama)",
-          "Pn. Nor Azira Fauzi (Penyelia Asrama)"
-        ]
-      },
-      {
-        "role": "AJK Pengurusan Asrama",
-        "members": [
-          "Pn. Wan Salawani Wan Sabri (K)",
-          "En. Mohd Ismadi Ismail"
-        ]
-      },
-      {
-        "role": "AJK Kebajikan & Keselamatan",
-        "members": [
-          "En. Md. Radzi Abdullah (K)",
-          "Pn. Siti Munirah Mansor"
-        ]
-      },
-      {
-        "role": "AJK Kerohanian",
-        "members": [
-          "En. Asmawi Muhamad (K)",
-          "Pn. Siti Munirah Mansor"
-        ]
-      },
-      {
-        "role": "AJK Makanan",
-        "members": [
-          "Cik Nur Aqilah Wildani Shaidi (K)",
-          "Cik Nurul Najwa Abdullah Sani"
-        ]
-      },
-      {
-        "role": "AJK Kebersihan & Kesihatan",
-        "members": [
-          "En. Mohd Ismadi Ismail (K)",
-          "En. Mohd Faisal Abdullah"
-        ]
-      },
-      {
-        "role": "AJK Disiplin & Sahsiah",
-        "members": [
-          "En. Azizan Hussain (K)",
-          "Cik Siti Norain Mohd Azmi"
-        ]
-      },
-      {
-        "role": "AJK Sukan, Riadah & Rekreasi",
-        "members": [
-          "En. Saimizi Othman (K)",
-          "Cik Nur Aqilah Wildani Shaidi"
-        ]
-      },
-      {
-        "role": "AJK Akademik",
-        "members": [
-          "En. Mohd Faisal Abdullah (K)",
-          "Cik Nurulhasanah Abdul Rahman"
-        ]
-      },
-      {
-        "role": "AJK Anugerah Asrama Terbilang",
-        "members": [
-          "Cik Nurul Najwa Abdullah Sani (K)",
-          "Cik Nurulhasanah Abdul Rahman"
-        ]
-      },
-      {
-        "role": "AJK Penginapan & Dobi",
-        "members": [
-          "Cik Siti Norain Mohd Azmi (K)",
-          "En. Md. Radzi Abdullah"
-        ]
-      }
-    ],
-    "bidangTugas": [
-      "Bertanggungjawab mengurus secara menyeluruh asrama, dewan makan dan surau.",
-      "Bertanggungjawab secara menyeluruh semua perkara yang berkaitan dengan penghuni-penghuni asrama termasuk disiplin.",
-      "Menentukan adanya penyelarasan kegiatan di asrama dengan kegiatan-kegiatan lain di sekolah.",
-      "Menyelaras tugas dengan Tuan Pengetua dan Guru Penolong Kanan untuk menentukan perkara-perkara yang berkaitan dengan asrama dilaksanakan dengan licin dan sempurna.",
-      "Menyelaras kegiatan semua warden termasuk hal yang berkaitan dengan kebersihan asrama, kamar, pemeriksaan harian dan mingguan, kesihatan murid dan perkara-perkara yang berkaitan dengan tugas biro-biro MPP.",
-      "Mempengerusikan mesyuarat-mesyuarat Pengurusan Asrama untuk mengatasi masalah asrama secara satu persatu. Minit mesyuarat disediakan oleh setiausaha untuk dikemukakan kepada Pengetua.",
-      "Membuat persediaan di asrama apabila asrama dilawati oleh rombongan dari luar.",
-      "Menyelaras dengan Warden Kesihatan dan Penyelia Asrama (Kesihatan) mengenai pengurusan kesihatan murid termasuk tindakan-tindakan untuk mengatasi masalah penyakit yang merebak.",
-      "Menyediakan laporan dan cadangan kepada Pengetua mengenai semua hal yang berkaitan dengan asrama dari masa ke masa.",
-      "Terlibat dengan program orientasi murid yang memasuki tingkatan 1 dan 4 (baru)",
-      "Mengurus pelantikan Warden baru setelah mendapat persetujuan Pengetua.",
-      "Mengurus mengenai penerimaan makanan dan tuntutan bayaran makanan.",
-      "Memastikan semua kemudahan untuk murid dan infrastruktur di asrama berada dalam keadaan baik dan berfungsi.",
-      "Bertanggungjawab sepenuhnya terhadap persediaan aspek-aspek pemantauan untuk Anugerah Asrama Terbilang."
-    ]
-  },
-  {
-    "id": "jk-3k",
-    "number": "16",
-    "title": "Jawatankuasa Kebersihan, Kesihatan & Keselamatan (3K)",
-    "pillar": "hem",
-    "roles": [
-      {
-        "role": "Pengerusi",
-        "members": [
-          "Pengetua"
-        ]
-      },
-      {
-        "role": "Timb. Pengerusi",
-        "members": [
-          "Guru Penolong Kanan HEM"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi I",
-        "members": [
-          "Guru Penolong Kanan Pentadbiran"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi II",
-        "members": [
-          "Guru Penolong Kanan Kokurikulum"
-        ]
-      },
-      {
-        "role": "Penyelaras",
-        "members": [
-          "GKMP Kemanusiaan"
-        ]
-      },
-      {
-        "role": "Setiausaha",
-        "members": [
-          "Pn. Norazwar Zahari"
-        ]
-      },
-      {
-        "role": "Pen. Setiausaha",
-        "members": [
-          "Pn. Nor Azean Aziz"
-        ]
-      },
-      {
-        "role": "Ahli Jawatankuasa",
-        "members": [
-          "Semua Guru Kanan"
-        ]
-      },
-      {
-        "role": "16.1 JK Kesihatan · Setiausaha",
-        "members": [
-          "Pn. Nor Hidayah Ibrahim"
-        ]
-      },
-      {
-        "role": "16.1 JK Kesihatan · Pen. Setiausaha",
-        "members": [
-          "Tn. Hj. Nur Hidayat Shafia"
-        ]
-      },
-      {
-        "role": "16.1 JK Kesihatan · Ahli Jawatankuasa",
-        "members": [
-          "Pn. Nor Atiqah Fatihah Abdullah",
-          "Pn. Noor Suzieana Abdul Halim (KPT)"
-        ]
-      },
-      {
-        "role": "16.2 JK Keselamatan · Setiausaha",
-        "members": [
-          "En. Saimizi Othman"
-        ]
-      },
-      {
-        "role": "16.2 JK Keselamatan · Pen. Setiausaha",
-        "members": [
-          "En. Mohd Faisal Abdullah"
-        ]
-      },
-      {
-        "role": "16.2 JK Keselamatan · Ahli Jawatankuasa",
-        "members": [
-          "En. Mohd Zuki Mat Zin",
-          "Tn. Hj. Mhd Hulaimi Md Nawi",
-          "Pengawal Keselamatan"
-        ]
-      },
-      {
-        "role": "16.3 JK Kebersihan · Setiausaha",
-        "members": [
-          "Pn. Khadijah Che Mat @ Che Mohamed"
-        ]
-      },
-      {
-        "role": "16.3 JK Kebersihan · Pen. Setiausaha",
-        "members": [
-          "Pn. Robiatul Adawiah Ripin"
-        ]
-      },
-      {
-        "role": "16.3 JK Kebersihan · Ahli Jawatankuasa",
-        "members": [
-          "Pn. Ida Hayyu Mohd Zahidi",
-          "Pn. Noor Suzieana Abdul Halim (KPT)",
-          "Kontraktor Kebersihan"
-        ]
-      }
-    ],
-    "bidangTugas": [
-      "[Keselamatan]",
-      "Menyediakan dasar keselamatan sekolah dan asrama.",
-      "Merancang Pelan Tindakan Pengurusan Keselamatan.",
-      "Menyediakan keperluan keselamatan untuk murid di sekolah dan asrama.",
-      "Memantau, menilai dan memeriksa keselamatan murid.",
-      "Bekerjasama dengan Jawatankuasa Pengurusan Asrama dalam soal keselamatan sekolah dan asrama.",
-      "Melaporkan prestasi pengawal keselamatan sekolah dan asrama.",
-      "Melaporkan kepada pentadbir aspek keselamatan sekolah (mengikut kesesuaian).",
-      "Merancang dan melaksanakan latihan kebakaran di sekolah dan di asrama.",
-      "Memastikan alat-alat pencegahan kebakaran sentiasa dalam keadaan yang baik dan berfungsi.",
-      "Menyediakan pelan kebakaran.",
-      "[Kebersihan dan Keceriaan]",
-      "Merancang Pelan Tindakan Kebersihan dan Keceriaan.",
-      "Membuat perancangan untuk menambah baik taraf keceriaan sekolah.",
-      "Menyelaras program kebersihan dan keceriaan sekolah.",
-      "Memastikan bidang tugas kebersihan dipatuhi oleh kontraktor kebersihan pengusaha kantin dan pembekal bermasak.",
-      "Bekerjasama dengan Jawatankuasa Pengurusan Asrama untuk merancang program kebersihan dan keceriaan di asrama.",
-      "[Kesihatan]",
-      "Merancang program pendidikan dan penjagaan kesihatan.",
-      "Menyelaras pemeriksaan dan rawatan gigi.",
-      "Bekerjasama dengan Jawatankuasa Warden Asrama dalam aktiviti kesihatan di asrama.",
-      "Melaporkan kepada pentadbir aspek kesihatan murid.",
-      "Menyediakan tatacara murid sakit ke klinik/hospital.",
-      "Menyediakan jadual penghantaran murid sakit ke klinik/hospital.",
-      "Menyediakan analisis murid ke klinik/hospital atau sakit setiap bulan.",
-      "Menyelaras dan mengurus pemeriksaan kesihatan murid yang dilakukan oleh klinik kesihatan daerah.",
-      "Menyediakan sudut kesihatan atau bilik kesihatan.",
-      "Memastikan kawasan persekitaran sekolah bebas aedes.",
-      "Memantau kawasan air bertakung dan menyediakan laporan bebas denggi dari semasa ke semasa ( jika perlu) ."
-    ]
-  },
-  {
-    "id": "sistem-rumah",
-    "number": "17",
-    "title": "Jawatankuasa Sistem Rumah",
-    "pillar": "hem",
-    "roles": [
-      {
-        "role": "Pengerusi",
-        "members": [
-          "Pengetua"
-        ]
-      },
-      {
-        "role": "Timb. Pengerusi",
-        "members": [
-          "Guru Penolong Kanan HEM"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi I",
-        "members": [
-          "Guru Penolong Kanan Pentadbiran"
-        ]
-      },
-      {
-        "role": "Naib Pengerusi II",
-        "members": [
-          "Guru Penolong Kanan Kokurikulum"
-        ]
-      },
-      {
-        "role": "Penyelaras",
-        "members": [
           "Pn. Raja Nurul Syazwani Raja Ahmed"
         ]
       },
       {
-        "role": "Pen. Penyelaras",
+        "role": "Pen. Setiausaha",
         "members": [
-          "Cik Nurul Najwa Abdullah Sani"
+          "En. Mohd Faisal Abdullah"
         ]
       },
       {
         "role": "Ahli Jawatankuasa",
         "members": [
-          "Semua GKMP",
-          "Semua Ketua Guru Rumah",
-          "Semua Penolong Ketua Guru Rumah",
-          "Pn. Shafika Ameera Salleh (SU Kurikulum)",
-          "Pn. Nor Sahaini Mustafa (SU HEM)",
-          "Pn. Siti Nurashiken Muhammad (SU Kokurikulum)",
-          "Pn. Maslizaini Zainudin (SU Disiplin)",
-          "Pn. Norazwar Zahari (SU 3K)",
-          "Pn. Wan Salawani Wan Sabri (SU Warden)",
-          "Cik Nurulhasanah Abdul Rahman (Infomurid)"
+          "Pn. Nor Azdilah Ramli (Bilik / Lorong / Sudut / Laluan Sumber PPDa)",
+          "Pn. Nur Afifah Suhaimi (Aktiviti & Ceramah)"
         ]
       }
     ],
     "bidangTugas": [
-      "Merancang pelaksanaan Sistem Rumah.",
-      "Mengadakan Kursus Kepimpinan untuk Ketua dan Penolong Ketua Rumah, Ketua kamar dan Ketua Tingkatan.",
-      "Menyelenggara rekod-rekod murid dalam aplikasi ISIS.",
-      "Menjalankan aktiviti Sistem Rumah.",
-      "Menentukan pemenang-pemenang anugerah Sistem Rumah.",
-      "Menguruskan Hari Terbuka Asrama serta Majlis Anugerah Asrama Gemilang.",
-      "Melaporkan pelaksanaan Sistem Rumah dari semasa ke semasa jika diperlukan.",
-      "Menceriakan papan kenyataan di kantin mengikut rumah.",
+      "Merancang dan melaksanakan program PPDa.",
+      "Menyelaras kempen pencegahan dadah, rokok, vape, alkohol dan inhalan.",
+      "Mengenal pasti dan menyelaras intervensi murid berisiko.",
+      "Mengurus Sudut PPDa dan bahan pendidikan pencegahan.",
+      "Menjalinkan kerjasama dengan AADK, PDRM dan agensi berkaitan.",
+      "Mengurus pemantauan, penilaian, dokumentasi dan pelaporan.",
       "Melaksanakan arahan Pengetua dari semasa ke semasa."
     ]
   },
   {
-    "id": "hem-18-kelab-pencegahan-jenayah",
-    "number": "18",
-    "title": "Kelab Pencegahan Jenayah",
+    "id": "hem-15-jawatankuasa-kelab-pencegahan-jenayah-kpj",
+    "number": "15",
+    "title": "Jawatankuasa Kelab Pencegahan Jenayah (KPJ)",
     "pillar": "hem",
     "roles": [
       {
@@ -4224,7 +3995,500 @@ export const LINKED_HEM_COMMITTEES: Committee[] = [
         ]
       }
     ],
-    "bidangTugas": []
+    "bidangTugas": [
+      "Merancang dan melaksanakan program pencegahan jenayah.",
+      "Mengurus organisasi, keahlian dan aktiviti KPJ.",
+      "Melaksanakan kempen kesedaran undang-undang dan keselamatan diri.",
+      "Membudayakan disiplin, integriti dan tanggungjawab sosial.",
+      "Menjalinkan kerjasama dengan PDRM, Pegawai Perhubungan Sekolah (PPS) dan agensi berkaitan.",
+      "Mengurus pemantauan, penilaian, dokumentasi dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "pengurusan-asrama",
+    "number": "16",
+    "title": "Jawatankuasa Pengurusan Asrama (Pengawas Asrama / PA)",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM (Ketua Warden)"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Setiausaha Warden",
+        "members": [
+          "Pn. Wan Salawani Wan Sabri"
+        ]
+      },
+      {
+        "role": "Pen. Setiausaha Warden",
+        "members": [
+          "Cik Siti Norain Mohamad Azmi"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "GKMP Teknik & Vokasional",
+          "GKMP Sains & Matematik",
+          "GKMP Bahasa",
+          "GKMP Kemanusiaan",
+          "Pn. Nooraini Che Hassan (Penyelia Asrama)",
+          "Pn. Nor Azira Fauzi (Penyelia Asrama)"
+        ]
+      },
+      {
+        "role": "AJK Pengurusan Asrama",
+        "members": [
+          "Pn. Wan Salawani Wan Sabri (K)",
+          "En. Mohd Ismadi Ismail"
+        ]
+      },
+      {
+        "role": "AJK Kebajikan & Keselamatan",
+        "members": [
+          "En. Md. Radzi Abdullah (K)",
+          "Pn. Siti Munirah Mansor"
+        ]
+      },
+      {
+        "role": "AJK Kerohanian",
+        "members": [
+          "Tn. Hj. Asmawi Muhamad (K)",
+          "Pn. Siti Munirah Mansor"
+        ]
+      },
+      {
+        "role": "AJK Makanan",
+        "members": [
+          "Cik Nur Aqilah Wildani Shaidi (K)",
+          "Cik Nurul Najwa Abdullah Sani"
+        ]
+      },
+      {
+        "role": "AJK Kebersihan & Kesihatan",
+        "members": [
+          "En. Mohd Ismadi Ismail (K)",
+          "En. Mohd Faisal Abdullah"
+        ]
+      },
+      {
+        "role": "AJK Disiplin & Sahsiah",
+        "members": [
+          "En. Azizan Hussain (K)",
+          "Cik Siti Norain Mohamad Azmi"
+        ]
+      },
+      {
+        "role": "AJK Sukan, Riadah & Rekreasi",
+        "members": [
+          "En. Saimizi Othman (K)",
+          "Cik Nur Aqilah Wildani Shaidi"
+        ]
+      },
+      {
+        "role": "AJK Akademik",
+        "members": [
+          "En. Mohd Faisal Abdullah (K)",
+          "Cik Nurulhasanah Abdul Rahman"
+        ]
+      },
+      {
+        "role": "AJK Anugerah Asrama Terbilang",
+        "members": [
+          "Cik Nurul Najwa Abdullah Sani (K)",
+          "Cik Nurulhasanah Abdul Rahman"
+        ]
+      },
+      {
+        "role": "AJK Penginapan & Dobi",
+        "members": [
+          "Cik Siti Norain Mohamad Azmi (K)",
+          "En. Md. Radzi Abdullah"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Menyelaras pengurusan asrama, takwim dan jadual bertugas warden.",
+      "Mengurus pendaftaran, orientasi dan rutin harian murid.",
+      "Menguruskan Hari Terbuka Asrama.",
+      "Kebajikan dan Keselamatan – Mengurus kebajikan, keselamatan, kecemasan, pengangkutan, pulang bermalam dan outing.",
+      "Kerohanian – Menyelaras pengimarahan masjid, aktiviti kerohanian dan pembudayaan Biah Islamiah.",
+      "Makanan – Memantau kualiti, kuantiti, kebersihan makanan, pematuhan kontrak dan Makan Beradab.",
+      "Kebersihan dan Kesihatan – Menyelaras 3K, pemeriksaan kamar, kesihatan murid dan pengurusan bilik sakit.",
+      "Disiplin dan Sahsiah – Menguatkuasakan peraturan asrama, roll call, pemeriksaan disiplin dan pembangunan sahsiah.",
+      "Sukan, Riadah dan Rekreasi – Menyelaras aktiviti riadah dan pertandingan antara rumah.",
+      "Akademik – Memantau kelas persediaan dan program kecemerlangan akademik asrama.",
+      "Anugerah Asrama Terbilang (AAT) – Menyelaras AAT, Sistem Rumah, piawaian kualiti asrama dan pelaporan biro.",
+      "Penginapan dan Dobi – Mengurus penempatan murid, kelengkapan kamar, kemudahan asrama dan perkhidmatan dobi.",
+      "Menyelaras kepimpinan pengawas asrama dan program pembangunan murid.",
+      "Mengurus mesyuarat, kewangan, dokumentasi, pelaporan dan penambahbaikan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "jk-3k",
+    "number": "17",
+    "title": "Jawatankuasa Pengurusan Kebersihan, Kesihatan dan Keselamatan (3K)",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "GKMP Kemanusiaan"
+        ]
+      },
+      {
+        "role": "Setiausaha",
+        "members": [
+          "Pn. Norazwar Zahari"
+        ]
+      },
+      {
+        "role": "Pen. Setiausaha",
+        "members": [
+          "Pn. Nor Azean Aziz"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Semua Guru Kanan",
+          "Wakil PIBG",
+          "Wakil Murid",
+          "Pegawai Perhubungan Sekolah (PDRM)"
+        ]
+      },
+      {
+        "role": "17.1 JK Kebersihan · Setiausaha",
+        "members": [
+          "En. Mohd Fairos bin Ibrahim"
+        ]
+      },
+      {
+        "role": "17.1 JK Kebersihan · Pen. Setiausaha",
+        "members": [
+          "Pn. Robiatul Adawiah Ripin"
+        ]
+      },
+      {
+        "role": "17.1 JK Kebersihan · Ahli Jawatankuasa",
+        "members": [
+          "Pn. Siti Sarah Mohamed Ariffin",
+          "Pn. Noor Suzieana Abdul Halim (KPT)",
+          "Kontraktor Kebersihan"
+        ]
+      },
+      {
+        "role": "17.2 JK Kesihatan · Setiausaha",
+        "members": [
+          "Pn. Nor Hidayah Ibrahim"
+        ]
+      },
+      {
+        "role": "17.2 JK Kesihatan · Pen. Setiausaha",
+        "members": [
+          "Tn. Hj. Nur Hidayat Shafia"
+        ]
+      },
+      {
+        "role": "17.2 JK Kesihatan · Ahli Jawatankuasa",
+        "members": [
+          "Pn. Nor Atiqah Fatihah Abdullah",
+          "Pn. Noor Suzieana Abdul Halim (KPT)"
+        ]
+      },
+      {
+        "role": "17.3 JK Keselamatan · Setiausaha",
+        "members": [
+          "En. Saimizi Othman"
+        ]
+      },
+      {
+        "role": "17.3 JK Keselamatan · Pen. Setiausaha",
+        "members": [
+          "En. Mohd Faisal Abdullah"
+        ]
+      },
+      {
+        "role": "17.3 JK Keselamatan · Ahli Jawatankuasa",
+        "members": [
+          "En. Mohd Zuki Mat Zin",
+          "Tn. Hj. Mhd Hulaimi Md Nawi",
+          "Pengawal Keselamatan"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "[Kebersihan & Keceriaan]",
+      "Merancang dan menyelaras program kebersihan, keceriaan, kelestarian dan gotong-royong sekolah serta asrama.",
+      "Memantau kebersihan bilik darjah, tandas, bilik khas, kantin dan kawasan sekolah.",
+      "Memantau prestasi kontraktor kebersihan serta pengurusan sisa pepejal dan kitar semula.",
+      "[Kesihatan]",
+      "Menyelaras program pendidikan dan penjagaan kesihatan.",
+      "Menyelaras pemeriksaan kesihatan, rawatan pergigian dan imunisasi.",
+      "Mengurus bilik sakit, sudut kesihatan, peti pertolongan cemas dan rekod kesihatan.",
+      "Menyelaras tatacara dan jadual penghantaran murid sakit ke klinik atau hospital.",
+      "Menyelaras pencegahan, kawalan dan pelaporan penyakit berjangkit serta keracunan makanan.",
+      "Menyediakan analisis dan pelaporan kesihatan bulanan.",
+      "[Keselamatan]",
+      "Menyediakan dasar dan Pelan Tindakan Keselamatan sekolah dan asrama.",
+      "Menyelaras tujuh bidang fokus Sekolah Selamat dan SPKS.",
+      "Mengenal pasti risiko serta memantau keselamatan murid, aktiviti dan prasarana.",
+      "Memantau kawalan keluar masuk, pelawat, lalu lintas dan prestasi pengawal keselamatan.",
+      "Menyelaras pelan kecemasan, latihan kebakaran dan pengurusan bencana.",
+      "Memastikan peralatan keselamatan berfungsi serta melaporkan kerosakan dan isu keselamatan.",
+      "Tugas bersama semua JK: Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "sistem-rumah",
+    "number": "18",
+    "title": "Jawatankuasa Sistem Rumah",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "Cik Nur Aqilah Wildani Shaidi"
+        ]
+      },
+      {
+        "role": "Pen. Penyelaras",
+        "members": [
+          "Cik Nurul Najwa Abdullah Sani"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Semua GKMP",
+          "Semua Ketua Guru Rumah",
+          "Semua Penolong Ketua Guru Rumah",
+          "Pn. Shafika Ameera Salleh (SU Kurikulum)",
+          "Pn. Nor Sahaini Mustafa (SU HEM)",
+          "Pn. Siti Nurashiken Muhammad (SU Kokurikulum)",
+          "Pn. Maslizaini Mohamad Zainudin (SU Disiplin)",
+          "Pn. Norazwar Zahari (SU 3K)",
+          "Pn. Wan Salawani Wan Sabri (SU Warden)",
+          "Cik Nurulhasanah Abdul Rahman (Infomurid)",
+          "Semua Guru Rumah (Mentor)"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Merancang dan menyelaras takwim serta pelaksanaan Sistem Rumah.",
+      "Mengurus organisasi dan penempatan guru serta murid mengikut Rumah.",
+      "Melaksanakan latihan kepimpinan Ketua Rumah, Penolong Ketua Rumah, Ketua Kamar dan Ketua Tingkatan.",
+      "Menyelaras aktiviti Akademik, Kokurikulum, Sahsiah dan 3K.",
+      "Memperkasa Sistem Keluargaku / Mentor Mentee.",
+      "Mengurus pemarkahan, merit dan kedudukan Rumah.",
+      "Mengemas kini rekod murid dalam INFOMURID dan MOEIS.",
+      "Menyelaras keceriaan papan kenyataan Rumah di kantin.",
+      "Mengurus penganugerahan Sistem Rumah dan Majlis Anugerah Asrama Gemilang dan MaCe.",
+      "Mengurus pemantauan, penilaian, dokumentasi dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "hem-19-jawatankuasa-pengurusan-kelas",
+    "number": "19",
+    "title": "Jawatankuasa Pengurusan Kelas",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "Pn. Hjh. Khadijah Che Mat @ Che Mohamed"
+        ]
+      },
+      {
+        "role": "Pen. Penyelaras",
+        "members": [
+          "Semua Penyelaras Tingkatan"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Semua Guru Kelas"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Menyelaras pengurusan guru kelas, organisasi kelas, jadual waktu dan jadual bertugas.",
+      "Mengurus data, maklumat, fail peribadi dan rekod kehadiran murid.",
+      "Menyelaras surat amaran ponteng dan intervensi murid berisiko cicir.",
+      "Memantau disiplin, sahsiah, kesihatan dan kebajikan murid.",
+      "Menyelaras pengurusan masalah pembelajaran dan laporan kemajuan murid.",
+      "Menyelaras rekod pentaksiran dan pengesahan calon bersama Unit Kurikulum.",
+      "Menyelaras 3K, keceriaan, sudut informasi dan kelas kondusif.",
+      "Memantau inventori, kemudahan, keselamatan perabot dan pelaporan kerosakan.",
+      "Menyelaras pengurusan SPBT, biasiswa dan bantuan murid.",
+      "Menyelaras kutipan, rekod dan penyerahan bayaran yang dibenarkan.",
+      "Menyelaras urusan pendaftaran, pertukaran, sijil berhenti sekolah dan surat akuan.",
+      "Menyelaras komunikasi dan perhubungan dengan ibu bapa.",
+      "Mengurus penilaian, penghargaan, dokumentasi dan pelaporan.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
+  },
+  {
+    "id": "hem-20-jawatankuasa-pengurusan-gbm",
+    "number": "20",
+    "title": "Jawatankuasa Pengurusan Guru Bertugas Mingguan (GBM)",
+    "pillar": "hem",
+    "roles": [
+      {
+        "role": "Pengerusi",
+        "members": [
+          "Pengetua"
+        ]
+      },
+      {
+        "role": "Timb. Pengerusi",
+        "members": [
+          "Guru Penolong Kanan HEM"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi I",
+        "members": [
+          "Guru Penolong Kanan Pentadbiran"
+        ]
+      },
+      {
+        "role": "Naib Pengerusi II",
+        "members": [
+          "Guru Penolong Kanan Kokurikulum"
+        ]
+      },
+      {
+        "role": "Penyelaras",
+        "members": [
+          "Setiausaha Unit HEM"
+        ]
+      },
+      {
+        "role": "Pen. Penyelaras",
+        "members": [
+          "Pen. Setiausaha Unit HEM"
+        ]
+      },
+      {
+        "role": "Ahli Jawatankuasa",
+        "members": [
+          "Semua Ketua Guru Bertugas Mingguan",
+          "Semua Guru Bertugas Mingguan"
+        ]
+      }
+    ],
+    "bidangTugas": [
+      "Menyelaras jadual, fokus tugasan dan pertukaran GBM dengan makluman penyelaras.",
+      "Memastikan semua ahli GBM bertugas setiap hari, 7.10 pagi hingga 4.30 petang, sepanjang minggu bertugas.",
+      "Memantau ketepatan masa, disiplin, sahsiah, kebajikan dan keselamatan murid.",
+      "Menyelaras perhimpunan rasmi, perhimpunan harian dan pengumuman.",
+      "Memantau kebersihan kelas, tandas, kantin, bilik khas dan persekitaran sekolah.",
+      "Memantau disiplin murid di kantin dan sepanjang waktu rehat.",
+      "Mengurus murid sakit, makluman ibu bapa, rekod dan surat pengesahan sebelum rujukan rawatan.",
+      "Memantau aktiviti persekolahan dan solat Zuhur berjemaah.",
+      "Memantau penutupan lampu, kipas, tingkap, suis elektrik dan pili air.",
+      "Melaporkan kerosakan, risiko keselamatan dan insiden kepada pentadbir.",
+      "Merekod ketidakhadiran guru, murid sakit/pulang awal, aktiviti dan tindakan; membentangkan rumusan pada awal minggu berikutnya.",
+      "Melaksanakan arahan Pengetua dari semasa ke semasa."
+    ]
   }
 ];
 
@@ -4281,7 +4545,7 @@ export const LINKED_KOKURIKULUM_COMMITTEES: Committee[] = [
           "Pn. Nor Atiqah Fatihah Abdullah (Badan Redaksi Nukleus)",
           "En. Md Radzi Abdullah (PIKeBM)",
           "Pn. Haslinda Hussin (Koperasi Sains Machang Berhad)",
-          "Pn. Siti Zaharah Senik (Aktiviti Selepas UASA)",
+          "Pn. Siti Zaharah Senik (Aktiviti Pasca UASA)",
           "En. Md. Radzi Abdullah (Penyelaras Unit Beruniform)",
           "Pn. Robiatul Adawiah Ripin (Penyelaras Kelab & Persatuan)",
           "Tn. Hj. Nur Hidayat Shafia (Penyelaras Sukan & Permainan)",
@@ -4851,7 +5115,7 @@ export const LINKED_KOKURIKULUM_COMMITTEES: Committee[] = [
   {
     "id": "aktiviti-selepas-uasa",
     "number": "13",
-    "title": "Jawatankuasa Aktiviti Selepas UASA",
+    "title": "Jawatankuasa Aktiviti Pasca UASA",
     "pillar": "kokurikulum",
     "roles": [
       {
@@ -5011,20 +5275,20 @@ export const LINKED_PANITIA_BY_BIDANG = [
     "panitiaList": [
       {
         "nama": "Panitia Bahasa Melayu",
-        "ketua": "En. Md Radzi Abdullah",
+        "ketua": "En. Md. Radzi Abdullah",
+        "setiausaha": "Pn. Maslizaini Mohamad Zainudin",
         "ahli": [
           "Pn. Hjh. Zalina Noh",
           "Pn. Nor Azdilah Ramli",
           "Pn. Wan Salawani Wan Sabri",
-          "Cik Siti Norain Mohd Azmi"
-        ],
-        "setiausaha": "Pn. Maslizaini Mohd Zainudin"
+          "Cik Siti Norain Mohamad Azmi"
+        ]
       },
       {
         "nama": "Panitia Bahasa Inggeris",
         "ketua": "Pn. Shafika Ameera Salleh",
         "ahli": [
-          "Pn. Fatin Amira Awangi",
+          "Pn. Fatin Amira Awang",
           "Pn. Siti Sarah Mohamed Ariffin",
           "Cik Nurul Najwa Abdullah Sani"
         ],
@@ -5179,8 +5443,8 @@ export const LINKED_PANITIA_BY_BIDANG = [
         "setiausaha": "En. Saimizi Othman"
       },
       {
-        "nama": "Panitia Pendidikan Seni",
-        "ketua": "Cik Nur Aqilah Wildani Shaidi",
+        "nama": "Panitia Pendidikan Seni Visual",
+        "ketua": "Pn. Raja Nurul Syazwani Raja Ahmed",
         "ahli": [
           "Pn. Haslinda Hussin"
         ]
@@ -5270,7 +5534,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Kelab TVPSS",
     "guruPenasihat": [
       "Pn. Siti Nurashiken Muhammad (K)",
-      "En. Mohd Zuki Mat Zin"
+      "Cik Nurulhasanah Abdul Rahman"
     ]
   },
   {
@@ -5279,7 +5543,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Kelab Pencegahan Jenayah",
     "guruPenasihat": [
       "Pn. Robiatul Adawiah Ripin (K)",
-      "Tn. Hj. Nur Hidayat Shafia"
+      "Cik Siti Norain Mohamad Azmi"
     ]
   },
   {
@@ -5288,7 +5552,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Kelab Doktor Muda",
     "guruPenasihat": [
       "Pn. Wan Nasihah Wan Ahmad (K)",
-      "Pn. Ani Hayati Abu Bakar"
+      "Pn. Ida Hayyu Mohd Zahidi"
     ]
   },
   {
@@ -5306,9 +5570,8 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Persatuan Akademik",
     "nama": "Persatuan Bahasa Inggeris",
     "guruPenasihat": [
-      "Pn. Asiah Mohammad (K)",
-      "Pn. Shafika Ameera Salleh",
-      "Pn. Siti Sarah Mohamed Ariffin"
+      "Pn. Shafika Ameera Salleh (K)",
+      "Pn. Asiah Mohammad"
     ]
   },
   {
@@ -5325,8 +5588,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Persatuan Akademik",
     "nama": "Persatuan Bahasa Arab",
     "guruPenasihat": [
-      "En. Syamzulani Mat Jusoh (K)",
-      "En. Asmawi Muhamad"
+      "En. Syamzulani Mat Jusoh (K)"
     ]
   },
   {
@@ -5351,7 +5613,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Sains, Teknologi, Kejuruteraan dan Matematik (STEM)",
     "guruPenasihat": [
       "Pn. Nor Azean Aziz (K)",
-      "Pn. Ida Hayyu Mohd Zahidi"
+      "En. Mohd Zuki Mat Zin"
     ]
   },
   {
@@ -5368,8 +5630,8 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Persatuan Akademik",
     "nama": "Persatuan Sejarah",
     "guruPenasihat": [
-      "En. Ahmad Ashadi ABDULLAH(K)",
-      "Pn. Khadijah Che Mat @ Che Mohamed"
+      "En. Ahmad Ashadi Abdullah (K)",
+      "Pn. Hjh. Khadijah Che Mat @ Che Mohamed"
     ]
   },
   {
@@ -5378,7 +5640,8 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Bola Sepak / Futsal",
     "guruPenasihat": [
       "En. Mohd Fairos Ibrahim (K)",
-      "En. Asmawi Muhammad",
+      "Tn. Hj. Asmawi Muhamad",
+      "Tn. Hj. Mhd Hulaimi Md Nawi",
       "Tn. Hj. Nur Hidayat Shafia"
     ]
   },
@@ -5398,9 +5661,9 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Sukan & Permainan",
     "nama": "Bola Jaring",
     "guruPenasihat": [
-      "Pn. Nor Atiqah Fatihah Abdullah (K)",
+      "Pn. Asiah Mohammad (K)",
+      "Pn. Nor Atiqah Fatihah Abdullah",
       "Pn. Ani Hayati Abu Bakar",
-      "Pn. Asiah Mohammad",
       "Pn. Nor Sahaini Mustafa",
       "Pn. Fauziah Abu Samah"
     ]
@@ -5421,7 +5684,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Sukan & Permainan",
     "nama": "Bola Baling",
     "guruPenasihat": [
-      "Pn. Noor Azira Abdullah (K)",
+      "Pn. Raja Nurul Syazwani Raja Ahmed (K)",
       "Pn. Wan Nasihah Wan Ahmad"
     ]
   },
@@ -5431,7 +5694,6 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Badminton",
     "guruPenasihat": [
       "Pn. Fadhilah Mohd Ariff (K)",
-      "Pn. Nor Hidayah Ibrahim",
       "Pn. Shafika Ameera Salleh"
     ]
   },
@@ -5463,9 +5725,9 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Kriket",
     "guruPenasihat": [
       "En. Mohd Zuki Mat Zin (K)",
+      "Pn. Noor Azira Abdullah",
       "Cik Nur Aqilah Wildani Shaidi",
-      "Pn. Nor Roziati Mohammad",
-      "Pn. Raja Nurul Syazwani Raja Ahmed"
+      "Pn. Nor Roziati Mohammad"
     ]
   },
   {
@@ -5495,9 +5757,8 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Sukan & Permainan",
     "nama": "Bola Tampar",
     "guruPenasihat": [
-      "En. Ahmad Ashadi Abdullah (K)",
-      "Pn. Nor Azean bt Aziz",
-      "Pn. Siti Sarah Mohammed Ariffin"
+      "Pn. Siti Sarah Mohamed Ariffin (K)",
+      "Pn. Nor Azean bt Aziz"
     ]
   },
   {
@@ -5505,7 +5766,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Sukan & Permainan",
     "nama": "Memanah",
     "guruPenasihat": [
-      "Pn. Siti Hajar Shuhaimi (K)",
+      "Pn. Hjh. Siti Hajar Shuhaimi (K)",
       "Cik Nurulhasanah Abdul Rahman"
     ]
   },
@@ -5515,7 +5776,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Silat",
     "guruPenasihat": [
       "Pn. Siti Zaharah Senik (K)",
-      "En. Mohd Nor Afizi Mohamad"
+      "Pn. Nor Hidayah Ibrahim"
     ]
   },
   {
@@ -5523,8 +5784,12 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Unit Beruniform",
     "nama": "Persekutuan Pengakap Malaysia",
     "guruPenasihat": [
-      "Cik Nurulhasanah Abdul Rahman (K)",
-      "Pn. Nor Atiqah Fatihah bt Abdullah"
+      "Pn. Nor Atiqah Fatihah bt Abdullah (K)",
+      "En. Mohd Fairos Ibrahim",
+      "Tn. Hj. Mhd Hulaimi Md Nawi",
+      "En. Mohd Nor Afizi Mohamad",
+      "Cik Nurulhasanah Abdul Rahman",
+      "Pn. Alinawati Ismail"
     ]
   },
   {
@@ -5533,7 +5798,10 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Pergerakan Puteri Islam Malaysia",
     "guruPenasihat": [
       "Pn. Nur Afifah Suhaimi (K)",
-      "Pn. Noor Azira Abdullah"
+      "Pn. Noor Azira Abdullah",
+      "Pn. Siti Munirah Mansor",
+      "Pn. Hjh. Siti Hajar Shuhaimi",
+      "Pn. Fadhilah Mohd Ariff"
     ]
   },
   {
@@ -5542,7 +5810,11 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Angkatan Pertahanan Awam Malaysia",
     "guruPenasihat": [
       "Pn. Raja Nurul Syazwani Raja Ahmed (K)",
-      "En. Mohd Faisal Abdullah"
+      "En. Mohd Faisal Abdullah",
+      "En. Muhammad Fazli Mat Zin",
+      "En. Mohd Zuki Mat Zin",
+      "Pn. Siti Nurashiken Muhammad",
+      "Pn. Maslizaini Mohd Zainuddin"
     ]
   },
   {
@@ -5551,7 +5823,11 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Kadet Bomba dan Penyelamat Malaysia",
     "guruPenasihat": [
       "Pn. Norazwar bt Zahari (K)",
-      "En. Ahmad Ashadi Abdullah"
+      "En. Ahmad Ashadi Abdullah",
+      "Tn. Hj. Nur Hidayat Shafia",
+      "En. Syamzulani Mat Jusoh",
+      "Cik Siti Norain Mohamad Azmi",
+      "Pn. Hjh. Khadijah Che Mat @ Che Mohamed"
     ]
   },
   {
@@ -5561,8 +5837,9 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "guruPenasihat": [
       "Cik Nurul Najwa Abdullah Sani (K)",
       "Pn. Fatin Amira Awang",
-      "Cik Nur Aqilah Wildani Shaidi",
-      "En. Mohd Ismadi Ismail"
+      "En. Mohd Ismadi Ismail",
+      "Pn. Wan Salawani Wan Sabri",
+      "Cik Nur Aqilah Wildani Shaidi"
     ]
   },
   {
@@ -5571,7 +5848,11 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "nama": "Persatuan Pandu Puteri Malaysia",
     "guruPenasihat": [
       "Pn. Ani Hayati Abu Bakar (K)",
-      "Pn. Siti Sarah Mohamed Ariffin"
+      "Pn. Siti Sarah Mohamed Ariffin",
+      "Pn. Nor Azdilah Ramli",
+      "Pn. Rohairani Hasan",
+      "Pn. Robiatul Adawiah Ripin",
+      "Pn. Asiah Mohammad"
     ]
   },
   {
@@ -5579,8 +5860,11 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Unit Beruniform",
     "nama": "Bulan Sabit Merah Malaysia",
     "guruPenasihat": [
-      "Pn. Siti Zaharah Senik (K)",
-      "Pn. Nor Sahaini Mustafa"
+      "Pn. Nor Sahaini Mustafa (K)",
+      "Pn. Hjh. Norazila Saat",
+      "Pn. Wan Nasihah Wan Ahmad",
+      "Pn. Haslinda Hussin",
+      "Pn. Fauziah Abu Samah"
     ]
   },
   {
@@ -5588,8 +5872,12 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
     "kategori": "Unit Beruniform",
     "nama": "Kadet Remaja Sekolah",
     "guruPenasihat": [
-      "En. Asmawi Muhammad (K)",
-      "En. Md. Radzi Abdullah"
+      "Tn. Hj. Asmawi Muhamad (K)",
+      "En. Md. Radzi Abdullah",
+      "Pn. Hjh. Zalina Noh",
+      "Pn. Ida Hayyu Mohd Zahidi",
+      "Pn. Nor Zaharani Idris",
+      "En. Saimizi Othman"
     ]
   },
   {
@@ -5606,7 +5894,7 @@ export const LINKED_CO_CURRICULAR_UNITS: CoCurricularUnit[] = [
 export const LINKED_TAKWIM_PERJUMPAAN_KOKU: KokurikulumMeeting[] = [
   {
     "bil": 1,
-    "tarikh": "21/1/2026",
+    "tarikh": "21/1/2027",
     "kelabPersatuan": "/",
     "badanUniform": "/",
     "sukanPermainan": "/",
@@ -5614,7 +5902,7 @@ export const LINKED_TAKWIM_PERJUMPAAN_KOKU: KokurikulumMeeting[] = [
   },
   {
     "bil": 2,
-    "tarikh": "28/1/2026",
+    "tarikh": "28/1/2027",
     "kelabPersatuan": "3.00 – 3.40 pm",
     "badanUniform": "3.40 – 4.20 pm",
     "sukanPermainan": "4.20 – 5.00 pm",
@@ -5622,7 +5910,7 @@ export const LINKED_TAKWIM_PERJUMPAAN_KOKU: KokurikulumMeeting[] = [
   },
   {
     "bil": 3,
-    "tarikh": "04/2/2026",
+    "tarikh": "04/2/2027",
     "kelabPersatuan": "3.40 – 4.20 pm",
     "badanUniform": "4.20 – 5.00 pm",
     "sukanPermainan": "3.00 – 3.40 pm",
@@ -5630,92 +5918,92 @@ export const LINKED_TAKWIM_PERJUMPAAN_KOKU: KokurikulumMeeting[] = [
   },
   {
     "bil": 4,
-    "tarikh": "11/2/2026",
+    "tarikh": "11/2/2027",
     "badanUniform": "3.00 – 4.00 pm",
     "sukanPermainan": "4.00 – 5.00 pm"
   },
   {
     "bil": 5,
-    "tarikh": "18/2/2026",
+    "tarikh": "18/2/2027",
     "kelabPersatuan": "4.00 – 5.00 pm",
     "sukanPermainan": "3.00 – 4.00 pm"
   },
   {
     "bil": 6,
-    "tarikh": "25/2/2026",
+    "tarikh": "25/2/2027",
     "kelabPersatuan": "3.00 – 4.00 pm",
     "badanUniform": "4.00 – 5.00 pm"
   },
   {
     "bil": 7,
-    "tarikh": "4/3/2026",
+    "tarikh": "4/3/2027",
     "badanUniform": "3.00 – 4.00 pm",
     "sukanPermainan": "4.00 – 5.00 pm"
   },
   {
     "bil": 8,
-    "tarikh": "11/3/2026 & 18/3/2026",
+    "tarikh": "11/3/2027 & 18/3/2027",
     "isBreakNotice": true,
-    "catatan": "11/3/2026 dan 18/3/2026 TIADA PERJUMPAAN KOKURIKULUM SEMPENA DUA MINGGUTERAKHIR RAMADHAN"
+    "catatan": "11/3/2027 dan 18/3/2027 TIADA PERJUMPAAN KOKURIKULUM SEMPENA DUA MINGGUTERAKHIR RAMADHAN"
   },
   {
     "bil": 9,
-    "tarikh": "1/4/2026",
+    "tarikh": "1/4/2027",
     "kelabPersatuan": "4.00 – 5.00 pm",
     "sukanPermainan": "3.00 – 4.00 pm"
   },
   {
     "bil": 10,
-    "tarikh": "8/4/2026",
+    "tarikh": "8/4/2027",
     "kelabPersatuan": "3.00 – 4.00 pm",
     "badanUniform": "4.00 – 5.00 pm"
   },
   {
     "bil": 11,
-    "tarikh": "15/4/2026",
+    "tarikh": "15/4/2027",
     "badanUniform": "3.00 – 4.00 pm",
     "sukanPermainan": "4.00 – 5.00 pm"
   },
   {
     "bil": 12,
-    "tarikh": "22/4/2026",
+    "tarikh": "22/4/2027",
     "kelabPersatuan": "4.00 – 5.00 pm",
     "sukanPermainan": "3.00 – 4.00 pm"
   },
   {
     "bil": 13,
-    "tarikh": "29/4/2026",
+    "tarikh": "29/4/2027",
     "kelabPersatuan": "3.00 – 4.00 pm",
     "badanUniform": "4.00 – 5.00 pm"
   },
   {
     "bil": 14,
-    "tarikh": "6/5/2026",
+    "tarikh": "6/5/2027",
     "badanUniform": "3.00 – 4.00 pm",
     "sukanPermainan": "4.00 – 5.00 pm"
   },
   {
     "bil": 15,
-    "tarikh": "13/5/2026",
+    "tarikh": "13/5/2027",
     "kelabPersatuan": "4.00 – 5.00 pm",
     "sukanPermainan": "3.00 – 4.00 pm"
   },
   {
     "bil": 16,
-    "tarikh": "17/6/2026",
+    "tarikh": "17/6/2027",
     "kelabPersatuan": "3.00 – 4.00 pm",
     "badanUniform": "4.00 – 5.00 pm"
   },
   {
     "bil": 17,
-    "tarikh": "24/6/2026",
+    "tarikh": "24/6/2027",
     "badanUniform": "3.00 – 4.00 pm",
     "sukanPermainan": "4.00 – 5.00 pm",
     "catatan": "Pengisian Buku PAJSK"
   },
   {
     "bil": 18,
-    "tarikh": "1/7/2026",
+    "tarikh": "1/7/2027",
     "kelabPersatuan": "3.00 – 4.00 pm",
     "catatan": "Pengisian Buku PAJSK"
   }

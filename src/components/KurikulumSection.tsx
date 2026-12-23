@@ -92,7 +92,7 @@ export const KurikulumSection: React.FC<KurikulumSectionProps> = ({
     { id: 'panitia', label: `Panitia 4 Bidang (${totalPanitia})` },
     { id: 'fail-panitia', label: 'Fail Panitia' },
     { id: 'jadual-waktu', label: 'Jadual Waktu & Induk' },
-    { id: 'guru-kelas', label: `Guru Kelas 2026 (${guruKelasList.length} Kelas)` },
+    { id: 'guru-kelas', label: `Guru Kelas 2027 (${guruKelasList.length} Kelas)` },
     { id: 'takwim', label: 'Takwim Kurikulum' },
   ];
 
@@ -245,7 +245,7 @@ export const KurikulumSection: React.FC<KurikulumSectionProps> = ({
                 Komponen 2 · Sasaran & Transformasi PdP
               </div>
               <h2 className="font-display mt-1 text-lg font-bold text-slate-900">
-                Fokus Pengurusan Kurikulum 2026
+                Fokus Pengurusan Kurikulum 2027
               </h2>
             </div>
             <div className="no-print flex items-center gap-2">
@@ -905,10 +905,10 @@ export const KurikulumSection: React.FC<KurikulumSectionProps> = ({
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900">
-                Senarai Guru Kelas 2026 ({guruKelasList.length} Kelas)
+                Senarai Guru Kelas 2027 ({guruKelasList.length} Kelas)
               </h2>
               <p className="text-sm text-slate-600">
-                Agihan kelas Al-Battani (AB), Al-Farabi (AF), Al-Jazari (AJ) dan Al-Razi (AR)
+                Agihan kelas Al-Biruni (AB), Al-Farabi (AF), Al-Jahiz (AJ) dan Ar-Razi (AR) · Penyelaras Kelas: Pn. Hjh. Khadijah Che Mat
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">

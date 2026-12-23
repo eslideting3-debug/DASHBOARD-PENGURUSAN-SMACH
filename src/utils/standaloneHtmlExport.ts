@@ -4,8 +4,8 @@ declare global {
   }
 }
 
-const STANDALONE_URL = '/Dashboard_SMACH_2026.html';
-const DOWNLOAD_FILENAME = 'Dashboard_Pengurusan_SMACH_2026.html';
+const STANDALONE_URL = '/Dashboard_SMACH_2027.html';
+const DOWNLOAD_FILENAME = 'Dashboard_Pengurusan_SMACH_2027.html';
 const STATE_START = '/*__SMACH_STATE_JSON__*/';
 const STATE_END = '/*__END_SMACH_STATE_JSON__*/';
 

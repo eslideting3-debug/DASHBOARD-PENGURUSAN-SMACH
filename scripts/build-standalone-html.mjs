@@ -11,7 +11,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 const TMP_DIR = path.resolve(ROOT_DIR, '.tmp-standalone');
-const OUT_FILE = path.resolve(ROOT_DIR, 'public', 'Dashboard_SMACH_2026.html');
+const OUT_FILE = path.resolve(ROOT_DIR, 'public', 'Dashboard_SMACH_2027.html');
 
 const INLINE_IMAGES = [
   '/assets/aistudio/file_00000000168c81f5a009958e88c4c69f_5e17e76b.jpg',
@@ -113,8 +113,8 @@ async function run() {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard Pengurusan Sekolah — SM Sains Machang 2026</title>
-    <meta name="description" content="Pusat rujukan rasmi pengurusan, pentadbiran, kurikulum, hal ehwal murid dan kokurikulum Sekolah Menengah Sains Machang (SMACH) bagi sesi 2026." />
+    <title>Dashboard Pengurusan Sekolah — SM Sains Machang 2027</title>
+    <meta name="description" content="Pusat rujukan rasmi pengurusan, pentadbiran, kurikulum, hal ehwal murid dan kokurikulum Sekolah Menengah Sains Machang (SMACH) bagi sesi 2027." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />

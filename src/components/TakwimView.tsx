@@ -38,6 +38,7 @@ import { useEditableSlice } from '../utils/editableDataStore';
 import {
   DEFAULT_TAKWIM_SOURCE_LABEL,
   DEFAULT_TAKWIM_SOURCE_PATH,
+  getTakwimOpenUrl,
   importTakwimCsvFile,
   normalizeTakwimSourceUrl,
   saveTakwimSyncConfig,
@@ -84,7 +85,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
   );
   const { config: takwimSyncConfig, state: takwimSyncState } = useTakwimFileSync();
 
-  const [calendarYear, setCalendarYear] = useState<'2027' | '2026'>('2027');
+  const calendarYear: '2027' = '2027';
   const [selectedMonth, setSelectedMonth] = useState<string>('semua');
   const [selectedPillar, setSelectedPillar] = useState<ManagementPillar | 'semua'>(
     defaultPillar
@@ -128,9 +129,13 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
     setTakwimSyncNotice(null);
     const res = await syncTakwimFromLinkedFile({ forceApply: true });
     if (res.ok) {
+      const monthText =
+        res.state.monthsSynced.length >= 12
+          ? 'Jan – Dis 2027 (12 bulan)'
+          : res.state.monthsSynced.join(', ');
       setTakwimSyncNotice({
         type: 'ok',
-        text: `Berjaya menyegerak ${res.state.syncedEventsCount} tarikh aktif (${res.state.monthsSynced.join(', ')}) daripada fail takwim yang dipautkan.`,
+        text: `Berjaya menyegerak ${res.state.syncedEventsCount} tarikh aktif (${monthText}) daripada Google Sheets Takwim 2027.`,
       });
     } else {
       setTakwimSyncNotice({
@@ -371,41 +376,22 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
       {includeSchoolTerms && (
         <div className="space-y-4">
           <div className="no-print flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              {(['2027', '2026'] as const).map((yr) => (
-                <button
-                  key={yr}
-                  type="button"
-                  onClick={() => {
-                    setCalendarYear(yr);
-                    setEditingPenggalIdx(null);
-                    setEditingCutiIdx(null);
-                    setEditingHolidayIdx(null);
-                  }}
-                  className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
-                    calendarYear === yr
-                      ? 'bg-[#0F2547] text-white'
-                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  }`}
-                >
-                  {yr === '2027'
-                    ? 'Kalendar Akademik 2027 (KPM Terkini)'
-                    : 'Kalendar Akademik 2026'}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2547] px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap">
+                <CalendarDays className="h-3.5 w-3.5 text-[#E5C158]" />
+                <span>Kalendar Akademik 2027 (KPM Terkini · Kumpulan A)</span>
+              </span>
             </div>
 
-            {calendarYear === '2027' && (
-              <a
-                href={KALENDAR_2027_PDF_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0F2547] transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0"
-              >
-                <FileText className="h-3.5 w-3.5 text-[#C89B2B]" />
-                <span>Lampiran Rasmi KPM 2027 (PDF)</span>
-              </a>
-            )}
+            <a
+              href={KALENDAR_2027_PDF_PATH}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0F2547] transition-colors hover:bg-slate-100 whitespace-nowrap shrink-0"
+            >
+              <FileText className="h-3.5 w-3.5 text-[#C89B2B]" />
+              <span>Lampiran Rasmi KPM 2027 (PDF)</span>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
@@ -1134,7 +1120,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
         <input
           ref={takwimFileUploadRef}
           type="file"
-          accept=".csv,.tsv,.txt,text/csv,text/plain"
+          accept=".xlsx,.xls,.csv,.tsv,.txt,text/csv,text/plain"
           className="hidden"
           onChange={handleUploadTakwimCsv}
         />
@@ -1142,13 +1128,16 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 font-bold text-[#0F2547]">
               <FileSpreadsheet className="h-3.5 w-3.5 text-[#C89B2B]" />
-              <span>Fail Takwim Dipautkan:</span>
+              <span>Fail Takwim 2027 Dipautkan:</span>
             </span>
             <span className="font-semibold text-slate-800">{takwimSyncConfig.sourceLabel}</span>
             {takwimSyncState.monthsSynced.length > 0 && (
               <span className="text-slate-500">
-                · {takwimSyncState.monthsSynced.join(', ')} ({takwimSyncState.syncedEventsCount}{' '}
-                tarikh aktif)
+                ·{' '}
+                {takwimSyncState.monthsSynced.length >= 12
+                  ? 'Jan – Dis 2027 (12 bulan)'
+                  : takwimSyncState.monthsSynced.join(', ')}{' '}
+                ({takwimSyncState.syncedEventsCount} tarikh aktif)
               </span>
             )}
             {takwimSyncConfig.autoSyncEnabled && (
@@ -1160,16 +1149,6 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            {takwimSyncState.monthsSynced[0] && (
-              <button
-                type="button"
-                onClick={() => setSelectedMonth(takwimSyncState.monthsSynced[0])}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 text-xs font-semibold text-[#0F2547] transition-colors hover:bg-amber-100/80 whitespace-nowrap"
-              >
-                <CalendarDays className="h-3.5 w-3.5 text-[#C89B2B]" />
-                <span>Lihat {takwimSyncState.monthsSynced[0]}</span>
-              </button>
-            )}
             <button
               type="button"
               onClick={handleSyncTakwimFile}
@@ -1181,7 +1160,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
               ) : (
                 <RefreshCw className="h-3.5 w-3.5 text-[#E5C158]" />
               )}
-              <span>Segerak Fail</span>
+              <span>Segerak Google Sheets</span>
             </button>
             <button
               type="button"
@@ -1196,12 +1175,12 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
               <span>Pautan Fail</span>
             </button>
             <a
-              href={takwimSyncConfig.sourceUrl}
+              href={getTakwimOpenUrl(takwimSyncConfig.sourceUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F2547] hover:text-[#0F2547] whitespace-nowrap"
             >
-              <span>Buka Fail</span>
+              <span>Buka Google Sheets</span>
               <ExternalLink className="h-3 w-3 text-[#C89B2B]" />
             </a>
           </div>
@@ -1278,7 +1257,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
                   className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
                 >
                   <Upload className="h-3.5 w-3.5 text-[#C89B2B]" />
-                  <span>Muat Naik Fail Takwim (.csv)</span>
+                  <span>Muat Naik Fail Takwim (.xlsx / .csv)</span>
                 </button>
               </div>
               <div className="flex items-center gap-2">
@@ -1288,7 +1267,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
                   className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
                 >
                   <RotateCcw className="h-3 w-3" />
-                  <span>Fail Asal 2027</span>
+                  <span>Google Sheets Asal 2027</span>
                 </button>
                 <button
                   type="submit"
@@ -1309,7 +1288,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
               <CalendarDays className="h-4 w-4 text-[#0F2547]" />
-              <span>Takwim Aktiviti 2026–2027</span>
+              <span>Takwim Aktiviti 2027</span>
             </div>
             <select
               value={selectedMonth}
@@ -1317,7 +1296,7 @@ export const TakwimView: React.FC<TakwimViewProps> = ({
               className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-800 focus:border-[#0F2547] focus:outline-none"
               aria-label="Tapis mengikut bulan"
             >
-              <option value="semua">Semua Bulan (Jan 2026 – Dis 2027)</option>
+              <option value="semua">Semua Bulan (Jan – Dis 2027)</option>
               {availableMonths.map((m) => (
                 <option key={m} value={m}>
                   {m}

@@ -76,11 +76,11 @@ export const PentadbiranSection: React.FC<PentadbiranSectionProps> = ({
   );
 
   const SUB_TABS: { id: PentadbiranTab; label: string }[] = [
-    { id: 'fokus', label: `Fokus 2026 (${fokusList.length})` },
+    { id: 'fokus', label: `Fokus 2027 (${fokusList.length})` },
     { id: 'jawatankuasa', label: `Jawatankuasa (${liveCommittees.length})` },
     { id: 'profesionalisme', label: `Profesionalisme Guru (${regulations.length})` },
     { id: 'bertugas', label: 'Guru Bertugas Mingguan' },
-    { id: 'pelan', label: 'Pelan Susunan Kelas 2026' },
+    { id: 'pelan', label: 'Pelan Susunan Kelas 2027' },
     { id: 'emis', label: 'Maklumat EMIS' },
     { id: 'takwim-sistem', label: 'Takwim Pengisian Sistem' },
     { id: 'takwim', label: 'Takwim Pentadbiran' },
@@ -275,7 +275,7 @@ export const PentadbiranSection: React.FC<PentadbiranSectionProps> = ({
                 Komponen 1 · Halatuju Pengurusan
               </div>
               <h2 className="font-display mt-1 text-lg font-bold text-slate-900">
-                Fokus Pengurusan & Pentadbiran Sekolah Tahun 2026
+                Fokus Pengurusan & Pentadbiran Sekolah Tahun 2027
               </h2>
             </div>
             <div className="no-print flex items-center gap-2">
@@ -654,10 +654,10 @@ export const PentadbiranSection: React.FC<PentadbiranSectionProps> = ({
             <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-display text-base font-bold text-slate-900">
-                  Jadual Guru Bertugas Mingguan Tahun 2026
+                  Jadual Guru Bertugas Mingguan Tahun 2027
                 </h3>
                 <p className="text-xs text-slate-500">
-                  42 minggu persekolahan & minggu cuti penggal (klik nama guru untuk profil)
+                  44 minggu persekolahan & minggu cuti penggal (7 Kumpulan Tetap · klik nama guru untuk profil)
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -883,7 +883,7 @@ export const PentadbiranSection: React.FC<PentadbiranSectionProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-display text-lg font-bold text-slate-900">
-                Pelan Susunan Kelas, Makmal & Bilik Khas 2026
+                Pelan Susunan Kelas, Makmal & Bilik Khas 2027
               </h2>
               <p className="text-sm text-slate-600">
                 Susun atur rasmi bilik darjah Tingkatan 1–5 serta kemudahan pembelajaran mengikut blok

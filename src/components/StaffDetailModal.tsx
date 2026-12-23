@@ -322,7 +322,7 @@ export const StaffDetailModal: React.FC<StaffDetailModalProps> = ({ staff, onClo
   </table>
   <div class="foot">
     <span>PH = Perhimpunan Rasmi Mingguan (Ahad Waktu 1–2, 7:40–8:40)</span>
-    <span>Dicetak daripada Portal Buku Pengurusan SM Sains Machang 2026</span>
+    <span>Dicetak daripada Portal Buku Pengurusan SM Sains Machang 2027</span>
   </div>
 </body>
 </html>`;
@@ -825,7 +825,7 @@ export const StaffDetailModal: React.FC<StaffDetailModalProps> = ({ staff, onClo
           {/* Quick Portfolio Assignments */}
           <div>
             <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-              Penugasan Khas 2026
+              Penugasan Khas 2027
             </h3>
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div className="rounded-lg border border-slate-200 bg-white p-3">

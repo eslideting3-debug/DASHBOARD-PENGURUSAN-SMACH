@@ -48,7 +48,7 @@ interface CentralDataHubViewProps {
 
 const HUB_TABS: { id: HubSubTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'analitik', label: 'Analitik & Rekod Berpusat', icon: BarChart3 },
-  { id: 'canva', label: 'Rujukan Canva 2026 (Live)', icon: Layers },
+  { id: 'canva', label: 'Rujukan Canva 2027 (Live)', icon: Layers },
   { id: 'hantar', label: 'Hantar Rekod ke Hub', icon: Send },
   { id: 'konfigurasi', label: 'Konfigurasi & Skrip Apps Script', icon: Settings2 },
 ];

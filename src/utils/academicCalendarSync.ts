@@ -164,7 +164,13 @@ export function parsePublicHolidayDates(tarikhText: string, fallbackYear: number
 }
 
 export function takwimEventToDate(ev: TakwimDayEvent): Date {
-  const year = 2026 + Math.floor(ev.bulanIndex / 12);
+  const parts = ev.bulan.trim().toLowerCase().split(/\s+/);
+  const parsedMonth = parts[0] ? MONTH_NAME_TO_INDEX[parts[0]] : undefined;
+  const parsedYear = parts[1] && /^20\d{2}$/.test(parts[1]) ? Number(parts[1]) : undefined;
+  if (parsedMonth !== undefined && parsedYear !== undefined) {
+    return new Date(parsedYear, parsedMonth, ev.tarikh);
+  }
+  const year = 2027 + Math.floor(ev.bulanIndex / 12);
   const month = ev.bulanIndex % 12;
   return new Date(year, month, ev.tarikh);
 }

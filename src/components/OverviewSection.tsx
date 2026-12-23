@@ -8,11 +8,8 @@ import {
   CalendarDays,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Database,
-  Expand,
   ExternalLink,
   Eye,
   Home,
@@ -45,43 +42,10 @@ import { findStaffByText } from '../utils/staffLookup';
 import { InfoTicker } from './InfoTicker';
 import { SchoolLocationView } from './SchoolLocationView';
 import { TakwimView } from './TakwimView';
+import { UpcomingActivityBoard } from './UpcomingActivityBoard';
 import { WeeklyProgramNotice } from './WeeklyProgramNotice';
 
 type OverviewTab = 'ringkasan' | 'exco' | 'identiti' | 'direktori' | 'takwim' | 'lokasi';
-
-interface CampusPhoto {
-  src: string;
-  title: string;
-  subtitle: string;
-  objectPosition: string;
-}
-
-const SCHOOL_CAMPUS_PHOTOS: CampusPhoto[] = [
-  {
-    src: '/assets/school/gerbang-utama.jpg',
-    title: 'Pintu Gerbang Utama',
-    subtitle: 'SM Sains Machang · Kelantan',
-    objectPosition: '50% 52%',
-  },
-  {
-    src: '/assets/school/mercu-smach.jpg',
-    title: 'Mercu Tanda WE ♥ SMACH',
-    subtitle: 'Berusaha · Berilmu · Berbakti',
-    objectPosition: '50% 44%',
-  },
-  {
-    src: '/assets/school/laman-pentadbiran.jpg',
-    title: 'Laman & Blok Pentadbiran',
-    subtitle: 'Di Sini Pemimpin Dilahirkan',
-    objectPosition: '50% 48%',
-  },
-  {
-    src: '/assets/school/dewan-ibn-khaldun.jpg',
-    title: 'Dewan Ibn Khaldun',
-    subtitle: 'Dewan Rasmi Sekolah',
-    objectPosition: '50% 50%',
-  },
-];
 
 interface OverviewSectionProps {
   activeSubTab: string;
@@ -136,7 +100,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     { id: 'exco', label: 'EXCO & Perutusan' },
     { id: 'identiti', label: 'Identiti, Visi & Lagu' },
     { id: 'direktori', label: `Direktori Staf (${allStaff.length})` },
-    { id: 'takwim', label: 'Takwim 2026/27' },
+    { id: 'takwim', label: 'Takwim 2027' },
     { id: 'lokasi', label: 'Lokasi & Peta' },
   ];
 
@@ -145,7 +109,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     : 'ringkasan';
 
   const [imgError, setImgError] = useState(false);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [staffFilter, setStaffFilter] = useState<'semua' | 'guru' | 'akp'>('semua');
   const [staffQuery, setStaffQuery] = useState('');
   const [showStaffCanvaPreview, setShowStaffCanvaPreview] = useState(false);
@@ -345,7 +308,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     {
       id: 'guru-bertugas',
       label: 'Guru Bertugas Mingguan',
-      meta: 'Jadual 42 Minggu 2026',
+      meta: 'Jadual 44 Minggu 2027',
       icon: UserCheck,
       onClick: () => onNavigatePillar('pentadbiran', 'bertugas'),
     },
@@ -359,7 +322,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     {
       id: 'takwim',
       label: 'Penggal & Takwim',
-      meta: 'Kalendar Akademik 2026 & 2027',
+      meta: 'Kalendar Akademik 2027 (Live)',
       icon: CalendarDays,
       onClick: () => onChangeSubTab('takwim'),
     },
@@ -490,7 +453,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
 
       {currentTab === 'ringkasan' && (
         <div className="space-y-6">
-          {/* Institutional Header + 4 Real Campus Photos Showcase */}
+          {/* Institutional Header + Live Upcoming Activities Board */}
           <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
             <div className="bg-[#0F2547] px-5 py-5 text-white sm:px-7">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -706,35 +669,11 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
               )}
             </div>
 
-            {/* 4 Real SMACH Campus Photographs Strip */}
-            <div className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4">
-              {SCHOOL_CAMPUS_PHOTOS.map((photo, idx) => (
-                <button
-                  key={photo.src}
-                  type="button"
-                  onClick={() => setLightboxIdx(idx)}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2547]"
-                >
-                  <img
-                    src={photo.src}
-                    alt={`${photo.title} — ${photo.subtitle}`}
-                    style={{ objectPosition: photo.objectPosition }}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B1930]/85 via-[#0B1930]/35 to-transparent px-3 pt-8 pb-2.5">
-                    <div className="flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-bold text-white">{photo.title}</div>
-                        <div className="truncate text-[11px] text-slate-200/90">
-                          {photo.subtitle}
-                        </div>
-                      </div>
-                      <Expand className="h-3.5 w-3.5 shrink-0 text-[#E5C158] opacity-0 transition-opacity group-hover:opacity-100" />
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
+            {/* Makluman & Perancangan Aktiviti Terdekat (Auto-Kemas Kini 4 Bahagian) */}
+            <UpcomingActivityBoard
+              onOpenFullTakwim={() => onChangeSubTab('takwim')}
+              onNavigatePillar={onNavigatePillar}
+            />
           </section>
 
           {/* SMACH Central Data Hub — Primary Database Banner */}
@@ -776,7 +715,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
                   className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#C89B2B]/40 bg-amber-50/70 px-3.5 text-xs font-semibold text-[#0F2547] transition-colors hover:bg-amber-100/70 whitespace-nowrap"
                 >
                   <Layers className="h-3.5 w-3.5 text-[#C89B2B]" />
-                  <span>Rujukan Canva 2026</span>
+                  <span>Rujukan Canva 2027</span>
                 </button>
                 <a
                   href={hubConfig.endpointUrl}
@@ -863,74 +802,6 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
             </div>
           </section>
 
-          {/* Campus Photo Lightbox Modal */}
-          {lightboxIdx !== null && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
-              <div
-                className="fixed inset-0 bg-slate-950/80 backdrop-blur-xs"
-                onClick={() => setLightboxIdx(null)}
-                aria-hidden="true"
-              />
-              <div
-                role="dialog"
-                aria-modal="true"
-                aria-label={SCHOOL_CAMPUS_PHOTOS[lightboxIdx].title}
-                className="relative z-10 flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
-              >
-                <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-                  <div>
-                    <h3 className="font-display text-sm font-bold text-slate-900">
-                      {SCHOOL_CAMPUS_PHOTOS[lightboxIdx].title}
-                    </h3>
-                    <p className="text-xs text-slate-500">
-                      {SCHOOL_CAMPUS_PHOTOS[lightboxIdx].subtitle} · Foto {lightboxIdx + 1} /{' '}
-                      {SCHOOL_CAMPUS_PHOTOS.length}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIdx(
-                          (lightboxIdx - 1 + SCHOOL_CAMPUS_PHOTOS.length) %
-                            SCHOOL_CAMPUS_PHOTOS.length
-                        )
-                      }
-                      className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:border-[#0F2547] hover:text-[#0F2547]"
-                      aria-label="Foto sebelumnya"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIdx((lightboxIdx + 1) % SCHOOL_CAMPUS_PHOTOS.length)
-                      }
-                      className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:border-[#0F2547] hover:text-[#0F2547]"
-                      aria-label="Foto seterusnya"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxIdx(null)}
-                      className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                      aria-label="Tutup paparan foto"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-                <div className="overflow-auto bg-slate-950/90 p-4">
-                  <img
-                    src={SCHOOL_CAMPUS_PHOTOS[lightboxIdx].src}
-                    alt={SCHOOL_CAMPUS_PHOTOS[lightboxIdx].title}
-                    className="mx-auto max-h-[75vh] w-auto rounded-lg object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       )}
 

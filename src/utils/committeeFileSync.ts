@@ -20,11 +20,12 @@ import {
 import { resetEditableSlice, saveEditableSlice } from './editableDataStore';
 
 export const DEFAULT_COMMITTEE_SOURCE_PATH =
-  '/assets/aistudio/MAIN_OF_Copy_of_BUKU_PENGURUSAN_2027_cdec3ee7';
-export const DEFAULT_COMMITTEE_SOURCE_LABEL = 'MAIN OF Copy of BUKU PENGURUSAN 2027';
+  '/assets/aistudio/BUKU_PENGURUSAN_SMACH_2027_061dfcd7.pdf';
+export const DEFAULT_COMMITTEE_SOURCE_LABEL = 'Buku Pengurusan SMACH 2027 (PDF Rasmi)';
 
 const LEGACY_COMMITTEE_SOURCE_PATHS = new Set<string>([
   '/assets/aistudio/MAIN_OF_Copy_of_BUKU_PENGURUSAN_2027_91f7daa2',
+  '/assets/aistudio/MAIN_OF_Copy_of_BUKU_PENGURUSAN_2027_cdec3ee7',
 ]);
 
 export const COMMITTEE_SYNC_EVENT = 'smach-committee-file-sync-updated';
@@ -208,13 +209,13 @@ export function loadCommitteeSyncConfig(): CommitteeFileSyncConfig {
     const parsed = JSON.parse(raw) as Partial<CommitteeFileSyncConfig>;
     const check = normalizeCommitteeSourceUrl(parsed.sourceUrl ?? DEFAULT_COMMITTEE_SOURCE_PATH);
     if (!check.valid) return DEFAULT_COMMITTEE_SYNC_CONFIG;
-    const migratedUrl = LEGACY_COMMITTEE_SOURCE_PATHS.has(check.normalized)
-      ? DEFAULT_COMMITTEE_SOURCE_PATH
-      : check.normalized;
+    const isLegacyUrl = LEGACY_COMMITTEE_SOURCE_PATHS.has(check.normalized);
+    const migratedUrl = isLegacyUrl ? DEFAULT_COMMITTEE_SOURCE_PATH : check.normalized;
     return {
       sourceUrl: migratedUrl,
-      sourceLabel:
-        typeof parsed.sourceLabel === 'string' && parsed.sourceLabel.trim()
+      sourceLabel: isLegacyUrl
+        ? DEFAULT_COMMITTEE_SOURCE_LABEL
+        : typeof parsed.sourceLabel === 'string' && parsed.sourceLabel.trim()
           ? parsed.sourceLabel.trim()
           : DEFAULT_COMMITTEE_SOURCE_LABEL,
       autoSyncEnabled:
@@ -509,7 +510,7 @@ function resolveCanonicalCommitteeId(pillar: ManagementPillar, title: string, nu
     if (t.includes('kawad kaki')) return 'kawad-perkhemahan';
     if (t.includes('koperasi')) return 'koperasi-sekolah';
     if (t.includes('pikebm')) return 'pikebm';
-    if (t.includes('selepas uasa')) return 'aktiviti-selepas-uasa';
+    if (t.includes('selepas uasa') || t.includes('pasca uasa')) return 'aktiviti-selepas-uasa';
     if (t.includes('tugas-tugas khas')) return 'tugas-khas-koku';
   }
   return `${pillar}-${num}-${slugifyId(title)}`;
@@ -1283,6 +1284,7 @@ export function ensureCommitteeBaselineSynced(): void {
             ...DEFAULT_COMMITTEE_SYNC_CONFIG,
             ...parsedCfg,
             sourceUrl: DEFAULT_COMMITTEE_SOURCE_PATH,
+            sourceLabel: DEFAULT_COMMITTEE_SOURCE_LABEL,
           })
         );
       }
@@ -1357,6 +1359,68 @@ export async function syncCommitteesFromLinkedFile(options?: {
   try {
     const sep = check.fetchUrl.includes('?') ? '&' : '?';
     const bustUrl = `${check.fetchUrl}${sep}_ts=${Date.now()}`;
+
+    // When pointing to the official Buku Pengurusan 2027 PDF, verify reachability and
+    // apply the structured Buku 2027 baseline directly instead of text-parsing binary PDF bytes.
+    if (check.fetchUrl.toLowerCase().endsWith('.pdf')) {
+      let headRes = await fetch(bustUrl, { method: 'HEAD', cache: 'no-store' });
+      if (headRes.status === 405) {
+        headRes = await fetch(bustUrl, { cache: 'no-store' });
+      }
+      if (!headRes.ok) {
+        throw new Error(`Fail PDF rasmi tidak dapat dicapai (HTTP ${headRes.status}).`);
+      }
+
+      const nowIso = new Date().toISOString();
+      const total =
+        LINKED_PENTADBIRAN_COMMITTEES.length +
+        LINKED_KURIKULUM_COMMITTEES.length +
+        LINKED_HEM_COMMITTEES.length +
+        LINKED_KOKURIKULUM_COMMITTEES.length;
+      const hasChanged =
+        options?.forceApply || prevState.contentHash !== LINKED_COMMITTEE_BASELINE_HASH;
+
+      if (hasChanged) {
+        for (const key of COMMITTEE_MANAGED_SLICE_KEYS) {
+          resetEditableSlice(key);
+        }
+        const nextState: CommitteeFileSyncState = {
+          status: 'synced',
+          lastSyncedAt: nowIso,
+          lastChangedAt: nowIso,
+          contentHash: LINKED_COMMITTEE_BASELINE_HASH,
+          totalCommittees: total,
+          counts: {
+            pentadbiran: LINKED_PENTADBIRAN_COMMITTEES.length,
+            kurikulum: LINKED_KURIKULUM_COMMITTEES.length,
+            hem: LINKED_HEM_COMMITTEES.length,
+            kokurikulum: LINKED_KOKURIKULUM_COMMITTEES.length,
+          },
+          unitsCount: LINKED_CO_CURRICULAR_UNITS.length,
+          errorMessage: null,
+        };
+        saveCommitteeSyncState(nextState);
+        return { ok: true, changed: true, state: nextState };
+      }
+
+      const unchangedPdfState: CommitteeFileSyncState = {
+        ...prevState,
+        status: 'synced',
+        lastSyncedAt: nowIso,
+        totalCommittees: total,
+        counts: {
+          pentadbiran: LINKED_PENTADBIRAN_COMMITTEES.length,
+          kurikulum: LINKED_KURIKULUM_COMMITTEES.length,
+          hem: LINKED_HEM_COMMITTEES.length,
+          kokurikulum: LINKED_KOKURIKULUM_COMMITTEES.length,
+        },
+        unitsCount: LINKED_CO_CURRICULAR_UNITS.length,
+        errorMessage: null,
+      };
+      saveCommitteeSyncState(unchangedPdfState);
+      return { ok: true, changed: false, state: unchangedPdfState };
+    }
+
     const res = await fetch(bustUrl, { cache: 'no-store' });
     if (!res.ok) {
       throw new Error(`Fail tidak dapat dicapai (HTTP ${res.status}).`);

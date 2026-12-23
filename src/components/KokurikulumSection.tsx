@@ -206,7 +206,7 @@ export const KokurikulumSection: React.FC<KokurikulumSectionProps> = ({
                 Komponen 4 · Pembangunan Bakat, Sukan & PAJSK
               </div>
               <h2 className="font-display mt-1 text-lg font-bold text-slate-900">
-                Fokus Pengurusan Kokurikulum 2026
+                Fokus Pengurusan Kokurikulum 2027
               </h2>
             </div>
             <div className="no-print flex items-center gap-2">
@@ -740,7 +740,7 @@ export const KokurikulumSection: React.FC<KokurikulumSectionProps> = ({
               <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-[#C89B2B]" />
                 <h2 className="font-display text-base font-bold text-slate-900">
-                  Takwim Perjumpaan Kokurikulum Hari Rabu Tahun 2026
+                  Takwim Perjumpaan Kokurikulum Hari Rabu Tahun 2027
                 </h2>
               </div>
               <p className="mt-0.5 text-xs text-slate-500">
@@ -824,7 +824,7 @@ export const KokurikulumSection: React.FC<KokurikulumSectionProps> = ({
                     type="text"
                     value={meetingDraft.tarikh}
                     onChange={(e) => setMeetingDraft({ ...meetingDraft, tarikh: e.target.value })}
-                    placeholder="cth: 15/7/2026"
+                    placeholder="cth: 15/7/2027"
                     className="mt-1 h-8 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-xs"
                   />
                 </div>

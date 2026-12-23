@@ -532,7 +532,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       if (`${gk.kelas} ${gk.namaGuru}`.toLowerCase().includes(q)) {
         out.push({
           id: `gk-${gk.kelas}`,
-          category: 'Guru Kelas 2026',
+          category: 'Guru Kelas 2027',
           title: `Kelas ${gk.kelas} (Tingkatan ${gk.tingkatan})`,
           subtitle: gk.namaGuru,
           type: 'navigation',
@@ -575,7 +575,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       if (hay.includes(q)) {
         out.push({
           id: `takwim-${ev.bulanIndex}-${ev.tarikh}`,
-          category: 'Takwim 2026',
+          category: 'Takwim 2027',
           title: `${ev.tarikh} ${ev.bulan}`,
           subtitle: [ev.pentadbiran, ev.kurikulum, ev.hem, ev.kokurikulum].filter(Boolean).join(' · '),
           type: 'navigation',

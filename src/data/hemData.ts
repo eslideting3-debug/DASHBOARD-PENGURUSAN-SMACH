@@ -4,24 +4,24 @@ import { LINKED_HEM_COMMITTEES } from './linkedCommitteeDefaults';
 export const HEM_COMMITTEES: Committee[] = LINKED_HEM_COMMITTEES;
 
 export const KETUA_WARDEN = {
-  nama: 'En. Ahmad Sahli bin Mohd Hasan (PK HEM)',
-  telefon: '019-3815877',
+  nama: 'Pn. Bibi Masnizam binti Yusoff (PK HEM)',
+  telefon: '019-2303367',
   tempoh: 'Ahad hingga Sabtu',
 };
 
 export const WARDEN_GROUPS: WardenGroup[] = [
-  { kumpulan: 'A', warden1: 'En. Md. Radzi bin Abdullah', tel1: '017-5220941', warden2: 'Cik Nurul Najwa binti Abdullah Sani', tel2: '019-5126590' },
-  { kumpulan: 'B', warden1: 'En. Mohd Faisal bin Abdullah', tel1: '010-2039691', warden2: 'Pn. Siti Munirah binti Mansor', tel2: '012-6646023' },
-  { kumpulan: 'C', warden1: 'En. Saimizi bin Othman', tel1: '013-9507273', warden2: 'En. Nur Hidayat bin Shafia', tel2: '013-9432260' },
-  { kumpulan: 'D', warden1: 'En. Azizan bin Hussain', tel1: '011-14929437', warden2: 'Pn. Wan Salawani binti Wan Sabri', tel2: '012-7880905' },
-  { kumpulan: 'E', warden1: 'En. Syamzulani bin Mat Jusoh', tel1: '013-3405379', warden2: 'Pn. Nooraini binti Che Hassan', tel2: '011-28938685' },
-  { kumpulan: 'F', warden1: 'En. Mohd Ismadi bin Ismail', tel1: '012-9653806', warden2: 'Pn. Alinawati binti Ismail', tel2: '019-9469671' },
+  { kumpulan: 'A', warden1: 'En. Azizan bin Hussain', tel1: '011-14929437', warden2: 'Pn. Wan Salawani binti Wan Sabri', tel2: '012-7880905' },
+  { kumpulan: 'B', warden1: 'En. Md. Radzi bin Abdullah', tel1: '017-5220941', warden2: 'Cik Siti Norain binti Mohamad Azmi', tel2: '014-8093728' },
+  { kumpulan: 'C', warden1: 'En. Mohd Faisal bin Abdullah', tel1: '010-2039691', warden2: 'Pn. Siti Munirah binti Mansor', tel2: '012-6646023' },
+  { kumpulan: 'D', warden1: 'En. Saimizi bin Othman', tel1: '013-9507273', warden2: 'Cik Nurulhasanah binti Abdul Rahman', tel2: '011-19972648' },
+  { kumpulan: 'E', warden1: 'En. Mohd Ismadi bin Ismail', tel1: '012-9653806', warden2: 'Cik Nurul Najwa binti Abdullah Sani', tel2: '019-5126590' },
+  { kumpulan: 'F', warden1: 'Tn. Hj. Asmawi bin Muhamad', tel1: '019-5796810', warden2: 'Cik Nur Aqilah Wildani binti Shaidi', tel2: '010-8655018' },
 ];
 
 export const WAKTU_TUGAS_WARDEN = [
-  { kategori: 'Hari Bekerja — Guru Bertugas (GB)', masa: '8.00 PG – 5.00 PTG' },
-  { kategori: 'Hari Bekerja — Warden Bertugas (WB)', masa: '5.00 PTG – 8.00 PG' },
-  { kategori: 'Hari Hujung Minggu / Cuti — Warden Bertugas (WB)', masa: '8.00 PG – 8.00 PG' },
+  { kategori: 'Hari Bekerja — Guru Bertugas Mingguan (GBM)', masa: '7.00 PG – 5.00 PTG' },
+  { kategori: 'Hari Bekerja — Warden On Duty (WOD)', masa: '5.00 PTG – 7.00 PG (Hari Berikutnya)' },
+  { kategori: 'Hujung Minggu / Cuti — Warden On Duty (WOD)', masa: '8.00 PG – 8.00 PG (Hari Berikutnya)' },
 ];
 
 export interface WardenMonthSchedule {
@@ -29,59 +29,66 @@ export interface WardenMonthSchedule {
   days: { tarikh: number; hari: string; isWeekend: boolean; kumpulan: string }[];
 }
 
-const GROUPS_CYCLE = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
+// Verified exact 12-day Warden On Duty (3 orang sehari) rotation cycle from Buku Pengurusan SMACH 2027 (p. 73):
+// Example: A/D-L = 2 warden Kumpulan A (L & P) + 1 warden Lelaki (Putera) Kumpulan D
+const WARDEN_2027_CYCLE_12 = [
+  'A/D-L',
+  'B/E-P',
+  'C/F-L',
+  'D/A-P',
+  'E/B-L',
+  'F/C-P',
+  'A/D-P',
+  'B/E-L',
+  'C/F-P',
+  'D/A-L',
+  'E/B-P',
+  'F/C-L',
+] as const;
+
 const HARI_NAMES = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
 
-function buildMonthWardenSchedule(
+function buildMonthWardenSchedule2027(
   bulan: string,
-  year: number,
   monthIndex: number,
-  daysInMonth: number,
-  startGroupIdx: number | null
+  daysInMonth: number
 ): WardenMonthSchedule {
   const days = [];
+  const jan1Ms = Date.UTC(2027, 0, 1);
   for (let d = 1; d <= daysInMonth; d++) {
-    const dt = new Date(year, monthIndex, d);
+    const dt = new Date(2027, monthIndex, d);
     const dow = dt.getDay(); // 0=Sun..6=Sat
     const hari = HARI_NAMES[dow];
     const isWeekend = dow === 5 || dow === 6; // Jumaat & Sabtu (Kelantan weekend)
-    const kumpulan = startGroupIdx === null ? '-' : GROUPS_CYCLE[(startGroupIdx + (d - 1)) % 6];
+    const dayOfYear = Math.floor((Date.UTC(2027, monthIndex, d) - jan1Ms) / 86400000) + 1;
+    // Rotation starts 3 Jan 2027 = A/D-L (idx 0) and ends 27 Dis 2027 = F/C-L (idx 11)
+    const kumpulan =
+      dayOfYear < 3 || (monthIndex === 11 && d > 27)
+        ? '-'
+        : WARDEN_2027_CYCLE_12[(dayOfYear - 3) % 12];
     days.push({ tarikh: d, hari, isWeekend, kumpulan });
   }
   return { bulan, days };
 }
 
-// Verified exact starting groups from Page 62 of Buku Pengurusan 2026:
-// Jan: unlettered in PDF table
-// Feb 1 = E (index 4)
-// Mar 1 = C (index 2)
-// Apr 1 = D (index 3)
-// Mei 1 = D (index 3)
-// Jun 1 = E (index 4)
-// Jul 1 = E (index 4)
-// Ogos 1 = F (index 5)
-// Sept 1 = A (index 0)
-// Okt 1 = A (index 0)
-// Nov 1 = B (index 1)
-// Dis 1 = B (index 1)
 export const WARDEN_MONTHLY_SCHEDULES: WardenMonthSchedule[] = [
-  buildMonthWardenSchedule('Januari', 2026, 0, 31, null),
-  buildMonthWardenSchedule('Februari', 2026, 1, 28, 4),
-  buildMonthWardenSchedule('Mac', 2026, 2, 31, 2),
-  buildMonthWardenSchedule('April', 2026, 3, 30, 3),
-  buildMonthWardenSchedule('Mei', 2026, 4, 31, 3),
-  buildMonthWardenSchedule('Jun', 2026, 5, 30, 4),
-  buildMonthWardenSchedule('Julai', 2026, 6, 31, 4),
-  buildMonthWardenSchedule('Ogos', 2026, 7, 31, 5),
-  buildMonthWardenSchedule('September', 2026, 8, 30, 0),
-  buildMonthWardenSchedule('Oktober', 2026, 9, 31, 0),
-  buildMonthWardenSchedule('November', 2026, 10, 30, 1),
-  buildMonthWardenSchedule('Disember', 2026, 11, 31, 1),
+  buildMonthWardenSchedule2027('Januari', 0, 31),
+  buildMonthWardenSchedule2027('Februari', 1, 28),
+  buildMonthWardenSchedule2027('Mac', 2, 31),
+  buildMonthWardenSchedule2027('April', 3, 30),
+  buildMonthWardenSchedule2027('Mei', 4, 31),
+  buildMonthWardenSchedule2027('Jun', 5, 30),
+  buildMonthWardenSchedule2027('Julai', 6, 31),
+  buildMonthWardenSchedule2027('Ogos', 7, 31),
+  buildMonthWardenSchedule2027('September', 8, 30),
+  buildMonthWardenSchedule2027('Oktober', 9, 31),
+  buildMonthWardenSchedule2027('November', 10, 30),
+  buildMonthWardenSchedule2027('Disember', 11, 31),
 ];
 
 export const ENROLMEN_METADATA = {
   sumber: 'MOEIS - Pelajar (moeispel.moe.gov.my)',
-  tarikhKemaskini: '29 November 2026',
+  tarikhKemaskini: 'Sesi Persekolahan 2027',
 };
 
 export const ENROLMEN_MURID: ClassEnrolment[] = [

@@ -294,7 +294,7 @@ function downloadSaturdayIcsReminder(nextSaturday: Date, time24: string): void {
 
   const description = [
     'Peringatan Mingguan Hari Sabtu — SM Sains Machang.',
-    'Buka Portal Pengurusan Digital untuk semak program & cuti umum minggu hadapan (Ahad hingga Sabtu, Kalendar Akademik 2026–2027) dan klik 1-Klik Hantar ke WhatsApp Admin (019-3815877).',
+    'Buka Portal Pengurusan Digital untuk semak program & cuti umum minggu hadapan (Ahad hingga Sabtu, Kalendar Akademik 2027) dan klik 1-Klik Hantar ke WhatsApp Admin (019-3815877).',
     portalUrl ? `Portal: ${portalUrl}` : '',
     `WhatsApp Admin: https://wa.me/${WHATSAPP_ADMIN_PHONE}`,
   ]
@@ -642,7 +642,7 @@ export const WeeklyProgramNotice: React.FC<WeeklyProgramNoticeProps> = ({ onOpen
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-slate-600 tabular-nums">
-                Takwim & Kalendar Akademik 2026–2027 ({rangeLabel})
+                Takwim & Kalendar Akademik 2027 ({rangeLabel})
                 {academicStatusLabel ? (
                   <span
                     className={`font-semibold ${
@@ -1004,7 +1004,7 @@ export const WeeklyProgramNotice: React.FC<WeeklyProgramNoticeProps> = ({ onOpen
                 )}
               </div>
               <p className="text-[11px] text-slate-600">
-                Disegerakkan dengan Takwim Sekolah, Kalendar Akademik KPM 2026–2027, Cuti Perayaan
+                Disegerakkan dengan Takwim Sekolah 2027, Kalendar Akademik KPM 2027, Cuti Perayaan
                 & Cuti Umum Kelantan.
               </p>
             </div>

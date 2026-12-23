@@ -94,12 +94,12 @@ export const TopBar: React.FC<TopBarProps> = ({
           <button
             type="button"
             onClick={onOpenBook}
-            title="Buka rujukan rasmi Buku Pengurusan 2026"
+            title={`Buka rujukan rasmi Buku Pengurusan ${SCHOOL_INFO.year}`}
             className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F2547] px-3 text-sm font-medium text-white transition-colors hover:bg-[#163464] whitespace-nowrap shrink-0"
           >
             <FileText className="h-4 w-4 text-[#E5C158]" />
-            <span className="hidden sm:inline">Buku Pengurusan 2026</span>
-            <span className="sm:hidden">Buku 2026</span>
+            <span className="hidden sm:inline">Buku Pengurusan {SCHOOL_INFO.year}</span>
+            <span className="sm:hidden">Buku {SCHOOL_INFO.year}</span>
           </button>
         </div>
       </div>

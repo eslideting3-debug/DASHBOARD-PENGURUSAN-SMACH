@@ -201,9 +201,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <span className="flex items-center gap-2 whitespace-nowrap">
             <FileText className="h-4 w-4 text-[#E5C158]" />
-            <span>Buku Pengurusan 2026</span>
+            <span>Buku Pengurusan {SCHOOL_INFO.year}</span>
           </span>
-          <span className="font-mono text-[10px] text-[#E5C158] uppercase">Rujukan</span>
+          <span className="font-mono text-[10px] text-[#E5C158] uppercase">PDF</span>
         </button>
         <button
           type="button"
@@ -215,7 +215,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         >
           <span className="flex items-center gap-2 whitespace-nowrap">
             <Layers className="h-4 w-4 text-[#E5C158]" />
-            <span>Rujukan Canva 2026</span>
+            <span>Rujukan Canva {SCHOOL_INFO.year}</span>
           </span>
           <span className="font-mono text-[10px] text-emerald-300 uppercase">Live</span>
         </button>
