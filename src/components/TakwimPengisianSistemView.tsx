@@ -1,1758 +1,1067 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  ArrowRight,
   CalendarClock,
   Check,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
-  Copy,
-  Download,
   ExternalLink,
-  Image as ImageIcon,
-  Layers,
-  MessageSquare,
+  FileSpreadsheet,
+  Link2,
   Pencil,
   Plus,
-  Printer,
+  RefreshCw,
   RotateCcw,
   Search,
   Trash2,
   X,
 } from 'lucide-react';
-import {
-  buildTakwimSistemCsv,
-  DEFAULT_ROLE_CHECKLIST,
-  DEFAULT_SISTEM_LIST,
-  DEFAULT_TAKWIM_SISTEM_ENTRIES,
-  getDateWindowInfo,
-  PengisianCompletionStatus,
-  RINGKASAN_SISTEM_GURU,
-  RoleChecklistItem,
-  SistemDomainGroup,
-  SistemPengisianConfig,
-  TakwimSistemEntry,
-} from '../data/takwimSistemData';
 import { useEditableSlice } from '../utils/editableDataStore';
+import {
+  DEFAULT_PENGISIAN_SYNC_CONFIG,
+  DEFAULT_PENGISIAN_TASKS_2027,
+  DEFAULT_SISTEM_LIST,
+  normalizePengisianSheetUrl,
+  PENGISIAN_SLICE_KEY,
+  PengisianDataTask,
+  savePengisianSyncConfig,
+  StatusPengisian,
+  syncPengisianFromGoogleSheet,
+  usePengisianSync,
+} from '../utils/pengisianSistemSync';
 
-const DEFAULT_ADMIN_WA = '60193815877';
-
-const STATUS_LABELS: Record<PengisianCompletionStatus, string> = {
-  'belum-mula': 'Belum Mula',
-  'sedang-diisi': 'Sedang Diisi',
-  selesai: 'Selesai',
+const SISTEM_TEXT_PALETTE: Record<string, string> = {
+  'SPPB (idMe)': 'text-[#0F2547]',
+  'PPsi (MOEIS)': 'text-indigo-700',
+  'PAJSK & SEGAK': 'text-violet-700',
+  'SK@S': 'text-amber-700',
+  'MOEIS & SSDM v2': 'text-rose-700',
+  'MOEIS / SSDM v2': 'text-rose-700',
+  'e-Operasi': 'text-sky-700',
+  'HRMIS 2.0': 'text-teal-700',
+  'e-Prestasi (PBPPP)': 'text-blue-700',
+  SPLKPM: 'text-emerald-700',
+  'SGMy (SGM 2.0)': 'text-fuchsia-700',
+  'APDM & Kehadiran': 'text-cyan-700',
+  'APDM / Kehadiran': 'text-cyan-700',
+  'e-Pangkat & e-GTukar': 'text-orange-700',
+  'e-Pangkat / e-GTukar': 'text-orange-700',
+  'EMIS & Sistem Lain': 'text-slate-700',
+  'EMIS / Sistem Lain': 'text-slate-700',
 };
 
-const DOMAIN_LABELS: Record<SistemDomainGroup, string> = {
-  'murid-kualiti': 'Pentaksiran Murid & Kualiti',
-  'sistem-guru': 'Sistem Pengemaskinian Guru',
-};
+function formatTarikhMY(tarikhStr: string): string {
+  if (!tarikhStr) return '-';
+  const parts = tarikhStr.split('-');
+  if (parts.length !== 3) return tarikhStr;
+  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+
+function formatClockMY(iso: string | null): string {
+  if (!iso) return 'Dipautkan';
+  try {
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return 'Dipautkan';
+    return dt.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return 'Dipautkan';
+  }
+}
+
+function kiraAmaran(
+  tarikhStr: string,
+  status: StatusPengisian,
+  today: Date
+): { teks: string; toneClass: string; level: 'ok' | 'warn' | 'danger' | 'done' } {
+  if (status === 'Selesai') {
+    return { teks: 'Selesai', toneClass: 'text-emerald-700 font-bold', level: 'done' };
+  }
+  if (!tarikhStr) {
+    return { teks: '-', toneClass: 'text-slate-400', level: 'ok' };
+  }
+  const [y, m, d] = tarikhStr.split('-').map(Number);
+  if (!y || !m || !d) {
+    return { teks: '-', toneClass: 'text-slate-400', level: 'ok' };
+  }
+
+  const utcToday = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const utcDue = Date.UTC(y, m - 1, d);
+  const bezaHari = Math.round((utcDue - utcToday) / 86400000);
+
+  if (bezaHari < 0) {
+    return {
+      teks: `Tamat Tempoh (${Math.abs(bezaHari)} hari lepas)`,
+      toneClass: 'text-rose-700 font-bold',
+      level: 'danger',
+    };
+  }
+  if (bezaHari === 0) {
+    return {
+      teks: 'Hari Terakhir',
+      toneClass: 'text-rose-700 font-bold',
+      level: 'danger',
+    };
+  }
+  if (bezaHari <= 7) {
+    return {
+      teks: `Kritikal (${bezaHari} hari lagi)`,
+      toneClass: 'text-amber-700 font-bold',
+      level: 'warn',
+    };
+  }
+  return {
+    teks: `Aktif (${bezaHari} hari lagi)`,
+    toneClass: 'text-emerald-700 font-semibold',
+    level: 'ok',
+  };
+}
 
 export const TakwimPengisianSistemView: React.FC = () => {
-  const [systems, setSystems, resetSystems, isSystemsCustom] = useEditableSlice<
-    SistemPengisianConfig[]
-  >('takwim_sistem_list_v4', DEFAULT_SISTEM_LIST);
+  const [tasks, setTasks, resetTasks] = useEditableSlice<PengisianDataTask[]>(
+    PENGISIAN_SLICE_KEY,
+    DEFAULT_PENGISIAN_TASKS_2027
+  );
+  const { config: syncConfig, state: syncState } = usePengisianSync();
 
-  const [entries, setEntries, resetEntries, isEntriesCustom] = useEditableSlice<
-    TakwimSistemEntry[]
-  >('takwim_sistem_entries_v4', DEFAULT_TAKWIM_SISTEM_ENTRIES);
+  const [today, setToday] = useState<Date>(() => new Date());
+  const [activeSistem, setActiveSistem] = useState<string>('SEMUA');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const [roleChecklist, setRoleChecklist, resetRoleChecklist, isRolesCustom] = useEditableSlice<
-    RoleChecklistItem[]
-  >('takwim_sistem_role_checklist_v4', DEFAULT_ROLE_CHECKLIST);
+  // Add Task form state
+  const [showAddForm, setShowAddForm] = useState(false);
+  const [formSistem, setFormSistem] = useState<string>(DEFAULT_SISTEM_LIST[0]);
+  const [formPerkara, setFormPerkara] = useState('');
+  const [formSasaran, setFormSasaran] = useState('');
+  const [formTarikhMula, setFormTarikhMula] = useState('');
+  const [formTarikhAkhir, setFormTarikhAkhir] = useState('');
+  const [formError, setFormError] = useState<string | null>(null);
 
-  const isAnyCustom = isSystemsCustom || isEntriesCustom || isRolesCustom;
-
-  const [domainFilter, setDomainFilter] = useState<'semua' | SistemDomainGroup>('semua');
-  const [selectedSistemId, setSelectedSistemId] = useState<string>('semua');
-  const [showGuruSummary, setShowGuruSummary] = useState<boolean>(true);
-  const [query, setQuery] = useState('');
-  const [kumpulanFilter, setKumpulanFilter] = useState<string>('semua');
-  const [statusFilter, setStatusFilter] = useState<'semua' | PengisianCompletionStatus>('semua');
-
-  // Reference image modal & inline preview toggle
-  const [showImageSection, setShowImageSection] = useState(true);
-  const [imageModalUrl, setImageModalUrl] = useState<{ url: string; title: string } | null>(null);
-  const [imageFailed, setImageFailed] = useState(false);
-
-  // Add/Edit System form
-  const [systemFormOpen, setSystemFormOpen] = useState(false);
-  const [editingSystemId, setEditingSystemId] = useState<string | null>(null);
-  const [systemDraft, setSystemDraft] = useState({
-    kod: '',
-    nama: '',
-    kategori: '',
-    domain: 'sistem-guru' as SistemDomainGroup,
-    penerangan: '',
-    portalUrl: '',
-    penyelarasUtama: '',
-  });
-  const [systemError, setSystemError] = useState('');
-
-  // Add/Edit Entry form
-  const [entryFormOpen, setEntryFormOpen] = useState(false);
-  const [editingEntryId, setEditingEntryId] = useState<string | null>(null);
-  const [entryDraft, setEntryDraft] = useState<Omit<TakwimSistemEntry, 'id'>>({
-    sistemId: 'sppb-akademik',
-    kumpulan: '',
-    standard: '',
-    sesi: 'Kendiri',
-    tahun: '2026',
+  // Inline Edit state
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editDraft, setEditDraft] = useState<{
+    sistem: string;
+    perkara: string;
+    sasaran: string;
+    tarikhMula: string;
+    tarikhAkhir: string;
+  }>({
+    sistem: DEFAULT_SISTEM_LIST[0],
+    perkara: '',
+    sasaran: '',
     tarikhMula: '',
-    tarikhTamat: '',
-    penyelaras: '',
-    catatan: '',
-    statusPengisian: 'belum-mula',
-  });
-  const [entryError, setEntryError] = useState('');
-
-  // Add/Edit Role Checklist item
-  const [roleFormOpen, setRoleFormOpen] = useState(false);
-  const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
-  const [roleDraft, setRoleDraft] = useState({
-    peranan: '',
-    tugasan: '',
     tarikhAkhir: '',
-    sistemId: 'sppb-akademik',
   });
 
-  // WhatsApp copy state & reset confirmation
-  const [copiedWa, setCopiedWa] = useState(false);
+  // 2-step reset confirmation (no window.confirm)
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const systemMap = useMemo(() => new Map(systems.map((s) => [s.id, s])), [systems]);
+  // Google Sheet link configuration panel
+  const [showLinkPanel, setShowLinkPanel] = useState(false);
+  const [sheetUrlDraft, setSheetUrlDraft] = useState(syncConfig.openUrl);
+  const [linkFeedback, setLinkFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  const [isManualSyncing, setIsManualSyncing] = useState(false);
 
-  const domainCounts = useMemo(() => {
-    let muridKualiti = 0;
-    let sistemGuru = 0;
-    for (const s of systems) {
-      if (s.domain === 'sistem-guru') sistemGuru += 1;
-      else muridKualiti += 1;
-    }
-    return { muridKualiti, sistemGuru };
-  }, [systems]);
+  // Live clock + automatic background Google Sheet sync
+  useEffect(() => {
+    const tick = () => setToday(new Date());
+    const clockTimer = window.setInterval(tick, 60_000);
+    window.addEventListener('focus', tick);
+    return () => {
+      window.clearInterval(clockTimer);
+      window.removeEventListener('focus', tick);
+    };
+  }, []);
 
-  const visibleSystems = useMemo(() => {
-    if (domainFilter === 'semua') return systems;
-    return systems.filter((s) => s.domain === domainFilter);
-  }, [systems, domainFilter]);
+  useEffect(() => {
+    if (!syncConfig.autoSyncEnabled) return;
+    void syncPengisianFromGoogleSheet({ forceApply: false });
+    const intervalId = window.setInterval(() => {
+      void syncPengisianFromGoogleSheet({ forceApply: false });
+    }, 120_000);
+    const onFocus = () => {
+      void syncPengisianFromGoogleSheet({ forceApply: false });
+    };
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [syncConfig.autoSyncEnabled, syncConfig.sourceUrl]);
 
-  const visibleSystemIds = useMemo(
-    () => new Set(visibleSystems.map((s) => s.id)),
-    [visibleSystems]
-  );
-
-  const activeSystem = useMemo(
-    () => (selectedSistemId === 'semua' ? null : systemMap.get(selectedSistemId) ?? null),
-    [selectedSistemId, systemMap]
-  );
-
-  const domainEntriesCount = useMemo(() => {
-    if (domainFilter === 'semua') return entries.length;
-    return entries.filter((e) => visibleSystemIds.has(e.sistemId)).length;
-  }, [entries, domainFilter, visibleSystemIds]);
-
-  const scopedEntries = useMemo(() => {
-    if (selectedSistemId !== 'semua') {
-      return entries.filter((e) => e.sistemId === selectedSistemId);
-    }
-    if (domainFilter !== 'semua') {
-      return entries.filter((e) => visibleSystemIds.has(e.sistemId));
-    }
-    return entries;
-  }, [entries, selectedSistemId, domainFilter, visibleSystemIds]);
-
-  const availableKumpulan = useMemo(() => {
-    const set = new Set<string>();
-    for (const e of scopedEntries) {
-      if (e.kumpulan.trim()) set.add(e.kumpulan.trim());
-    }
-    return Array.from(set);
-  }, [scopedEntries]);
-
-  const filteredEntries = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return scopedEntries.filter((e) => {
-      if (kumpulanFilter !== 'semua' && e.kumpulan !== kumpulanFilter) return false;
-      if (statusFilter !== 'semua' && e.statusPengisian !== statusFilter) return false;
-      if (!q) return true;
-      const sys = systemMap.get(e.sistemId);
-      const hay = `${sys?.kod ?? ''} ${sys?.nama ?? ''} ${sys?.kategori ?? ''} ${e.kumpulan} ${e.standard} ${e.sesi} ${e.tahun} ${e.tarikhMula} ${e.tarikhTamat} ${e.tarikhMulaLabel ?? ''} ${e.tarikhTamatLabel ?? ''} ${e.penyelaras ?? ''} ${e.catatan ?? ''}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [scopedEntries, kumpulanFilter, statusFilter, query, systemMap]);
-
-  const groupedBySystem = useMemo(() => {
-    if (selectedSistemId !== 'semua') return null;
-    return visibleSystems
-      .map((sys) => ({
-        system: sys,
-        items: filteredEntries.filter((e) => e.sistemId === sys.id),
-      }))
-      .filter((g) => g.items.length > 0);
-  }, [selectedSistemId, visibleSystems, filteredEntries]);
-
-  const stats = useMemo(() => {
-    let dibuka = 0;
-    let hampirTamat = 0;
-    let tamat = 0;
-    let selesai = 0;
-    for (const e of scopedEntries) {
-      if (e.statusPengisian === 'selesai') selesai += 1;
-      const win = getDateWindowInfo(e.tarikhMula, e.tarikhTamat);
-      if (win.state === 'dibuka') dibuka += 1;
-      else if (win.state === 'hampir-tamat') {
-        dibuka += 1;
-        hampirTamat += 1;
-      } else if (win.state === 'tamat') {
-        tamat += 1;
+  // Dynamic system list: preserves the 13 official KPM tabs in order + appends any new tab found in Google Sheet
+  const allSystems = useMemo(() => {
+    const list = [...DEFAULT_SISTEM_LIST];
+    for (const t of tasks) {
+      if (t.sistem && !list.includes(t.sistem)) {
+        list.push(t.sistem);
       }
     }
-    return {
-      total: scopedEntries.length,
-      dibuka,
-      hampirTamat,
-      tamat,
-      selesai,
-    };
-  }, [scopedEntries]);
+    return list;
+  }, [tasks]);
 
-  const openNewSystemForm = () => {
-    setEditingSystemId(null);
-    setSystemDraft({
-      kod: '',
-      nama: '',
-      kategori: 'Sistem Tambahan',
-      domain: domainFilter === 'murid-kualiti' ? 'murid-kualiti' : 'sistem-guru',
-      penerangan: '',
-      portalUrl: '',
-      penyelarasUtama: '',
-    });
-    setSystemError('');
-    setSystemFormOpen(true);
-    setEntryFormOpen(false);
-  };
+  const stats = useMemo(() => {
+    const jumlah = tasks.length;
+    const selesai = tasks.filter((t) => t.status === 'Selesai').length;
+    const berjalan = tasks.filter((t) => t.status === 'Sedang Berjalan').length;
+    const belum = tasks.filter((t) => t.status === 'Belum Mula').length;
+    const kritikal = tasks.filter((t) => {
+      const a = kiraAmaran(t.tarikhAkhir, t.status, today);
+      return a.level === 'danger' || a.level === 'warn';
+    }).length;
+    const pctSelesai = jumlah > 0 ? Math.round((selesai / jumlah) * 100) : 0;
+    const pctBerjalan = jumlah > 0 ? Math.round((berjalan / jumlah) * 100) : 0;
+    return { jumlah, selesai, berjalan, belum, kritikal, pctSelesai, pctBerjalan };
+  }, [tasks, today]);
 
-  const openEditSystemForm = (sys: SistemPengisianConfig) => {
-    setEditingSystemId(sys.id);
-    setSystemDraft({
-      kod: sys.kod,
-      nama: sys.nama,
-      kategori: sys.kategori,
-      domain: sys.domain,
-      penerangan: sys.penerangan,
-      portalUrl: sys.portalUrl ?? '',
-      penyelarasUtama: sys.penyelarasUtama ?? '',
-    });
-    setSystemError('');
-    setSystemFormOpen(true);
-    setEntryFormOpen(false);
-  };
-
-  const handleSaveSystem = (e: React.FormEvent) => {
-    e.preventDefault();
-    const kod = systemDraft.kod.trim();
-    const nama = systemDraft.nama.trim();
-    if (!kod || !nama) {
-      setSystemError('Sila masukkan kod ringkas (cth: e-Operasi) dan nama penuh sistem.');
-      return;
+  const countsBySistem = useMemo(() => {
+    const map: Record<string, number> = { SEMUA: tasks.length };
+    for (const sys of allSystems) {
+      map[sys] = 0;
     }
-
-    if (editingSystemId) {
-      setSystems((prev) =>
-        prev.map((s) =>
-          s.id === editingSystemId
-            ? {
-                ...s,
-                kod,
-                nama,
-                domain: systemDraft.domain,
-                kategori: systemDraft.kategori.trim() || s.kategori,
-                penerangan: systemDraft.penerangan.trim() || s.penerangan,
-                portalUrl: systemDraft.portalUrl.trim() || undefined,
-                penyelarasUtama: systemDraft.penyelarasUtama.trim() || undefined,
-              }
-            : s
-        )
-      );
-    } else {
-      const slug = kod
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-      const newId = `${slug || 'sistem'}-${Date.now().toString(36)}`;
-      const created: SistemPengisianConfig = {
-        id: newId,
-        kod,
-        nama,
-        domain: systemDraft.domain,
-        kategori: systemDraft.kategori.trim() || 'Sistem Tambahan',
-        penerangan:
-          systemDraft.penerangan.trim() ||
-          `Takwim rasmi pengisian dan kemaskini data bagi sistem ${nama}.`,
-        portalUrl: systemDraft.portalUrl.trim() || undefined,
-        penyelarasUtama: systemDraft.penyelarasUtama.trim() || undefined,
-      };
-      setSystems((prev) => [...prev, created]);
-      setDomainFilter('semua');
-      setSelectedSistemId(newId);
-      setKumpulanFilter('semua');
+    for (const t of tasks) {
+      map[t.sistem] = (map[t.sistem] ?? 0) + 1;
     }
+    return map;
+  }, [tasks, allSystems]);
 
-    setSystemFormOpen(false);
-    setEditingSystemId(null);
-  };
+  const filteredTasks = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return [...tasks]
+      .filter((item) => {
+        if (activeSistem !== 'SEMUA' && item.sistem !== activeSistem) return false;
+        if (!q) return true;
+        return (
+          item.sistem.toLowerCase().includes(q) ||
+          item.perkara.toLowerCase().includes(q) ||
+          item.sasaran.toLowerCase().includes(q) ||
+          item.status.toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => a.tarikhAkhir.localeCompare(b.tarikhAkhir));
+  }, [tasks, activeSistem, searchQuery]);
 
-  const openNewEntryForm = () => {
-    const targetSistemId =
-      selectedSistemId !== 'semua' ? selectedSistemId : systems[0]?.id ?? 'sppb-akademik';
-    setEditingEntryId(null);
-    setEntryDraft({
-      sistemId: targetSistemId,
-      kumpulan: '',
-      standard: '',
-      sesi: 'Kendiri',
-      tahun: '2026',
-      tarikhMula: '',
-      tarikhTamat: '',
-      penyelaras: systemMap.get(targetSistemId)?.penyelarasUtama ?? '',
-      catatan: '',
-      statusPengisian: 'belum-mula',
-    });
-    setEntryError('');
-    setEntryFormOpen(true);
-    setSystemFormOpen(false);
-  };
-
-  const openEditEntryForm = (entry: TakwimSistemEntry) => {
-    setEditingEntryId(entry.id);
-    setEntryDraft({
-      sistemId: entry.sistemId,
-      kumpulan: entry.kumpulan,
-      standard: entry.standard,
-      sesi: entry.sesi,
-      tahun: entry.tahun,
-      tarikhMula: entry.tarikhMula,
-      tarikhTamat: entry.tarikhTamat,
-      tarikhMulaLabel: entry.tarikhMulaLabel,
-      tarikhTamatLabel: entry.tarikhTamatLabel,
-      penyelaras: entry.penyelaras ?? '',
-      catatan: entry.catatan ?? '',
-      statusPengisian: entry.statusPengisian,
-    });
-    setEntryError('');
-    setEntryFormOpen(true);
-    setSystemFormOpen(false);
-  };
-
-  const handleSaveEntry = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!entryDraft.kumpulan.trim() || !entryDraft.standard.trim()) {
-      setEntryError('Sila masukkan Kumpulan / Sasaran dan Standard / Komponen pengisian.');
-      return;
-    }
-    if (!entryDraft.tarikhMula.trim() || !entryDraft.tarikhTamat.trim()) {
-      setEntryError('Sila masukkan Tarikh Mula dan Tarikh Tamat (format HH/BB/TTTT).');
-      return;
-    }
-
-    const cleaned: Omit<TakwimSistemEntry, 'id'> = {
-      sistemId: entryDraft.sistemId,
-      kumpulan: entryDraft.kumpulan.trim(),
-      standard: entryDraft.standard.trim(),
-      sesi: entryDraft.sesi.trim() || 'Kendiri',
-      tahun: entryDraft.tahun.trim() || '2026',
-      tarikhMula: entryDraft.tarikhMula.trim(),
-      tarikhTamat: entryDraft.tarikhTamat.trim(),
-      penyelaras: entryDraft.penyelaras?.trim() || undefined,
-      catatan: entryDraft.catatan?.trim() || undefined,
-      statusPengisian: entryDraft.statusPengisian,
-    };
-
-    if (editingEntryId) {
-      setEntries((prev) =>
-        prev.map((item) => (item.id === editingEntryId ? { ...cleaned, id: editingEntryId } : item))
-      );
-    } else {
-      setEntries((prev) => [
-        ...prev,
-        {
-          ...cleaned,
-          id: `ts-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        },
-      ]);
-    }
-
-    setEntryFormOpen(false);
-    setEditingEntryId(null);
-  };
-
-  const handleCycleStatus = (entryId: string, nextStatus: PengisianCompletionStatus) => {
-    setEntries((prev) =>
-      prev.map((item) => (item.id === entryId ? { ...item, statusPengisian: nextStatus } : item))
-    );
-  };
-
-  const handleSaveRole = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!roleDraft.peranan.trim() || !roleDraft.tugasan.trim()) return;
-    if (editingRoleId) {
-      setRoleChecklist((prev) =>
-        prev.map((r) =>
-          r.id === editingRoleId
-            ? {
-                ...r,
-                peranan: roleDraft.peranan.trim(),
-                tugasan: roleDraft.tugasan.trim(),
-                tarikhAkhir: roleDraft.tarikhAkhir.trim() || 'Mengikut Jadual',
-                sistemIds: [roleDraft.sistemId],
-              }
-            : r
-        )
-      );
-    } else {
-      setRoleChecklist((prev) => [
-        ...prev,
-        {
-          id: `role-${Date.now()}`,
-          peranan: roleDraft.peranan.trim(),
-          tugasan: roleDraft.tugasan.trim(),
-          tarikhAkhir: roleDraft.tarikhAkhir.trim() || 'Mengikut Jadual',
-          sistemIds: [roleDraft.sistemId],
-          disemak: false,
-        },
-      ]);
-    }
-    setRoleFormOpen(false);
-    setEditingRoleId(null);
-  };
-
-  const handleExportCsv = () => {
-    const csv = buildTakwimSistemCsv(filteredEntries, systems);
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Takwim_Pengisian_Sistem_SMACH_${activeSystem?.kod.replace(/[^a-zA-Z0-9]+/g, '_') ?? 'Semua'}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 2500);
-  };
-
-  const whatsappSummary = useMemo(() => {
-    const title = activeSystem
-      ? `*TAKWIM PENGISIAN SISTEM — ${activeSystem.nama.toUpperCase()}*`
-      : `*TAKWIM PENGISIAN SISTEM KPM 2026 — SM SAINS MACHANG*`;
-    const lines = [
-      title,
-      `Jumlah Komponen: ${scopedEntries.length} | Selesai: ${stats.selesai}/${scopedEntries.length}`,
-      '',
-    ];
-    scopedEntries.forEach((e, idx) => {
-      const sys = systemMap.get(e.sistemId);
-      const prefix = selectedSistemId === 'semua' && sys ? `[${sys.kod}] ` : '';
-      const mula = e.tarikhMulaLabel ?? e.tarikhMula;
-      const tamat = e.tarikhTamatLabel ?? e.tarikhTamat;
-      lines.push(
-        `${idx + 1}. ${prefix}${e.standard} (${e.kumpulan}): ${mula} – ${tamat} [${STATUS_LABELS[e.statusPengisian]}]`
-      );
-    });
-    lines.push(
-      '',
-      'Mohon semua penyelaras, Guru Mata Pelajaran, Guru Kelas, Guru Penasihat & GBK melengkapkan pengisian sebelum tarikh tutup. Terima kasih.'
-    );
-    return lines.join('\n');
-  }, [activeSystem, scopedEntries, stats.selesai, systemMap, selectedSistemId]);
-
-  const handleCopyWa = async () => {
+  const handleManualSync = async () => {
+    setIsManualSyncing(true);
+    setLinkFeedback(null);
     try {
-      await navigator.clipboard.writeText(whatsappSummary);
-      setCopiedWa(true);
-      setTimeout(() => setCopiedWa(false), 2000);
-    } catch {
-      setCopiedWa(false);
+      const res = await syncPengisianFromGoogleSheet({ forceApply: true });
+      if (res.ok) {
+        setLinkFeedback({
+          ok: true,
+          text: `Berjaya disegerak daripada Google Sheet (${res.state.tasksSynced} tugasan merentasi ${res.state.sheetsSynced} helaian sistem).`,
+        });
+      } else {
+        setLinkFeedback({
+          ok: false,
+          text: res.state.errorMessage || 'Gagal menyegerak Google Sheet.',
+        });
+      }
+    } finally {
+      setIsManualSyncing(false);
     }
   };
 
-  const whatsappUrl = `https://wa.me/${DEFAULT_ADMIN_WA}?text=${encodeURIComponent(whatsappSummary)}`;
-
-  const renderWindowBadge = (entry: TakwimSistemEntry) => {
-    const win = getDateWindowInfo(entry.tarikhMula, entry.tarikhTamat);
-    if (entry.statusPengisian === 'selesai') {
-      return (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 whitespace-nowrap">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-          <span>Lengkap</span>
-        </span>
-      );
+  const handleSaveSheetLink = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const check = normalizePengisianSheetUrl(sheetUrlDraft);
+    if (!check.valid) {
+      setLinkFeedback({ ok: false, text: check.error || 'Pautan tidak sah.' });
+      return;
     }
-    if (win.state === 'tamat') {
-      return (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-red-700 whitespace-nowrap">
-          <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-          <span>{win.label}</span>
-        </span>
-      );
+    savePengisianSyncConfig({
+      ...syncConfig,
+      sourceUrl: check.exportUrl,
+      openUrl: check.openUrl,
+    });
+    setIsManualSyncing(true);
+    try {
+      const res = await syncPengisianFromGoogleSheet({
+        forceApply: true,
+        customExportUrl: check.exportUrl,
+      });
+      if (res.ok) {
+        setLinkFeedback({
+          ok: true,
+          text: `Pautan Google Sheet disimpan & disegerak (${res.state.tasksSynced} tugasan).`,
+        });
+      } else {
+        setLinkFeedback({
+          ok: false,
+          text: res.state.errorMessage || 'Pautan disimpan tetapi gagal dibaca.',
+        });
+      }
+    } finally {
+      setIsManualSyncing(false);
     }
-    if (win.state === 'hampir-tamat') {
-      return (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 whitespace-nowrap">
-          <Clock className="h-3.5 w-3.5 shrink-0" />
-          <span>{win.label}</span>
-        </span>
-      );
-    }
-    if (win.state === 'dibuka') {
-      return (
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2547] whitespace-nowrap">
-          <CalendarClock className="h-3.5 w-3.5 shrink-0 text-[#C89B2B]" />
-          <span>{win.label}</span>
-        </span>
-      );
-    }
-    return <span className="text-xs text-slate-500 whitespace-nowrap">{win.label}</span>;
   };
 
-  const renderEntryRow = (entry: TakwimSistemEntry, idx: number) => (
-    <tr key={entry.id} className="hover:bg-slate-50/70">
-      <td className="px-3 py-3 text-center font-mono font-semibold text-slate-400 tabular-nums">
-        {idx + 1}
-      </td>
-      <td className="px-3 py-3 font-semibold text-slate-800 whitespace-nowrap">
-        {entry.kumpulan}
-      </td>
-      <td className="px-3 py-3">
-        <div className="font-bold text-slate-900">{entry.standard}</div>
-        {(entry.catatan || entry.penyelaras) && (
-          <div className="mt-0.5 text-[11px] text-slate-500">
-            {[entry.penyelaras, entry.catatan].filter(Boolean).join(' · ')}
-          </div>
-        )}
-      </td>
-      <td className="px-3 py-3 text-slate-700 whitespace-nowrap">{entry.sesi}</td>
-      <td className="px-3 py-3 text-right font-mono font-medium text-slate-800 tabular-nums whitespace-nowrap">
-        {entry.tarikhMulaLabel ?? entry.tarikhMula}
-      </td>
-      <td className="px-3 py-3 text-right font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
-        {entry.tarikhTamatLabel ?? entry.tarikhTamat}
-      </td>
-      <td className="px-3 py-3 whitespace-nowrap">{renderWindowBadge(entry)}</td>
-      <td className="px-3 py-3 whitespace-nowrap">
-        <select
-          value={entry.statusPengisian}
-          onChange={(e) =>
-            handleCycleStatus(entry.id, e.target.value as PengisianCompletionStatus)
-          }
-          aria-label={`Status pengisian ${entry.standard}`}
-          className={`h-7 rounded-md border px-2 text-[11px] font-semibold focus:border-[#0F2547] focus:outline-none ${
-            entry.statusPengisian === 'selesai'
-              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-              : entry.statusPengisian === 'sedang-diisi'
-              ? 'border-amber-200 bg-amber-50 text-amber-800'
-              : 'border-slate-200 bg-white text-slate-700'
-          }`}
-        >
-          <option value="belum-mula">Belum Mula</option>
-          <option value="sedang-diisi">Sedang Diisi</option>
-          <option value="selesai">Selesai</option>
-        </select>
-      </td>
-      <td className="no-print px-3 py-3 text-right whitespace-nowrap">
-        <div className="inline-flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => openEditEntryForm(entry)}
-            className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-600 hover:border-[#0F2547] hover:text-[#0F2547]"
-            title="Edit baris takwim"
-            aria-label={`Edit ${entry.standard}`}
-          >
-            <Pencil className="h-3.5 w-3.5 text-[#C89B2B]" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setEntries((prev) => prev.filter((item) => item.id !== entry.id))}
-            className="rounded-md border border-slate-200 bg-white p-1.5 text-slate-400 hover:border-red-300 hover:text-red-600"
-            title="Padam baris takwim"
-            aria-label={`Padam ${entry.standard}`}
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </td>
-    </tr>
-  );
+  const handleRestoreDefaultLink = async () => {
+    savePengisianSyncConfig(DEFAULT_PENGISIAN_SYNC_CONFIG);
+    setSheetUrlDraft(DEFAULT_PENGISIAN_SYNC_CONFIG.openUrl);
+    await handleManualSync();
+  };
+
+  const handleStatusChange = (id: number, statusBaharu: StatusPengisian) => {
+    setTasks((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, status: statusBaharu } : item))
+    );
+  };
+
+  const handleAddTask = (e: React.FormEvent) => {
+    e.preventDefault();
+    const perkara = formPerkara.trim();
+    const sasaran = formSasaran.trim() || 'Semua Guru';
+    if (!perkara || !formTarikhAkhir) {
+      setFormError('Sila isi Perkara / Fasa dan Tarikh Akhir terlebih dahulu.');
+      return;
+    }
+    setTasks((prev) => [
+      ...prev,
+      {
+        id: Date.now(),
+        sistem: formSistem,
+        perkara,
+        sasaran,
+        tarikhMula: formTarikhMula,
+        tarikhAkhir: formTarikhAkhir,
+        status: 'Belum Mula',
+      },
+    ]);
+    setFormPerkara('');
+    setFormSasaran('');
+    setFormTarikhMula('');
+    setFormTarikhAkhir('');
+    setFormError(null);
+    setShowAddForm(false);
+  };
+
+  const handleStartEdit = (task: PengisianDataTask) => {
+    setEditingId(task.id);
+    setEditDraft({
+      sistem: task.sistem,
+      perkara: task.perkara,
+      sasaran: task.sasaran,
+      tarikhMula: task.tarikhMula,
+      tarikhAkhir: task.tarikhAkhir,
+    });
+  };
+
+  const handleSaveEdit = (id: number) => {
+    const perkara = editDraft.perkara.trim();
+    if (!perkara || !editDraft.tarikhAkhir) return;
+    setTasks((prev) =>
+      prev.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              sistem: editDraft.sistem,
+              perkara,
+              sasaran: editDraft.sasaran.trim() || 'Semua Guru',
+              tarikhMula: editDraft.tarikhMula,
+              tarikhAkhir: editDraft.tarikhAkhir,
+            }
+          : item
+      )
+    );
+    setEditingId(null);
+  };
+
+  const handleDeleteTask = (id: number) => {
+    setTasks((prev) => prev.filter((item) => item.id !== id));
+    if (editingId === id) setEditingId(null);
+  };
+
+  const handleConfirmReset = async () => {
+    resetTasks();
+    setConfirmReset(false);
+    setEditingId(null);
+    setActiveSistem('SEMUA');
+    setSearchQuery('');
+    await handleManualSync();
+  };
+
+  const isBusySync = isManualSyncing || syncState.status === 'syncing';
 
   return (
-    <div className="space-y-6">
-      {/* Header Card */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-500">
-              <span className="font-semibold text-[#C89B2B]">Pengurusan & Pentadbiran</span>
-              <span aria-hidden="true">·</span>
-              <span>Pusat Takwim Sistem Rasmi KPM 2026</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">
-                {systems.length} sistem · {entries.length} komponen
-              </span>
+    <div className="space-y-5">
+      {/* Main Unified Container */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+        {/* Header Band */}
+        <div className="border-b border-slate-200 bg-[#0F2547] px-5 py-5 text-white sm:px-6">
+          <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+            <div className="flex items-start gap-3.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-[#E5C158]">
+                <CalendarClock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="font-display text-lg font-bold tracking-tight text-white sm:text-xl">
+                  Pemantauan Pengisian Data KPM 2027 (Bersepadu)
+                </h2>
+                <p className="mt-0.5 text-xs text-slate-200/90 sm:text-sm">
+                  Dipautkan secara langsung ke Google Sheets ({allSystems.length} Sistem KPM ·{' '}
+                  {tasks.length} Tugasan 2027)
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-300 tabular-nums">
+                  <span className="inline-flex items-center gap-1 font-medium text-[#E5C158]">
+                    <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Google Sheets Rasmi 2027</span>
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    {syncState.status === 'syncing'
+                      ? 'Sedang menyegerak...'
+                      : syncState.status === 'error'
+                      ? 'Mod rujukan tempatan (segerak tertunda)'
+                      : `Auto-segerak (${formatClockMY(syncState.lastSyncedAt)})`}
+                  </span>
+                </div>
+              </div>
             </div>
-            <h2 className="font-display mt-1.5 text-xl font-bold tracking-tight text-slate-900">
-              Takwim Pengisian Sistem
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              Jadual berpusat tarikh buka dan tutup pengisian sistem murid & kualiti (SPPB, PPsi, PAJSK & SEGAK, SK@S, MOEIS/APDM, SSDM v2) serta sistem pengemaskinian guru (e-Operasi, HRMIS 2.0, e-Prestasi PBPPP, SPLKPM & SGMy SGM 2.0).
-            </p>
+
+            <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
+              <a
+                href={syncConfig.openUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#E5C158] px-3.5 text-xs font-bold text-[#0F2547] transition-colors hover:bg-[#f0d174] whitespace-nowrap shrink-0"
+              >
+                <FileSpreadsheet className="h-3.5 w-3.5" />
+                <span>Buka Google Sheet</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+
+              <button
+                type="button"
+                onClick={handleManualSync}
+                disabled={isBusySync}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/20 disabled:opacity-60 whitespace-nowrap shrink-0"
+                title="Muat turun data terkini daripada Google Sheet"
+              >
+                <RefreshCw className={`h-3.5 w-3.5 text-[#E5C158] ${isBusySync ? 'animate-spin' : ''}`} />
+                <span>Segerak</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAddForm((prev) => !prev);
+                  setFormError(null);
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 text-xs font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Tambah</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSheetUrlDraft(syncConfig.openUrl);
+                  setShowLinkPanel((prev) => !prev);
+                }}
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/15 hover:text-white whitespace-nowrap shrink-0"
+              >
+                <Link2 className="h-3.5 w-3.5" />
+                <span>Pautan</span>
+              </button>
+
+              {!confirmReset ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmReset(true)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3 text-xs font-semibold text-slate-200 transition-colors hover:bg-white/15 hover:text-white whitespace-nowrap shrink-0"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Set Semula</span>
+                </button>
+              ) : (
+                <div className="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-2.5 py-1 text-xs font-semibold text-white">
+                  <span>Segerak semula asal?</span>
+                  <button
+                    type="button"
+                    onClick={handleConfirmReset}
+                    className="rounded bg-white px-2 py-0.5 font-bold text-rose-700 hover:bg-rose-50"
+                  >
+                    Ya
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmReset(false)}
+                    className="rounded px-1.5 py-0.5 text-white/90 hover:text-white"
+                  >
+                    Batal
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
-          <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={openNewSystemForm}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-[#0F2547] hover:text-[#0F2547] whitespace-nowrap shrink-0"
+          {linkFeedback && (
+            <div
+              className={`mt-3 rounded-lg px-3 py-2 text-xs font-medium ${
+                linkFeedback.ok
+                  ? 'bg-emerald-500/20 text-emerald-100'
+                  : 'bg-rose-500/25 text-rose-100'
+              }`}
             >
-              <Layers className="h-3.5 w-3.5 text-[#C89B2B]" />
-              <span>Tambah Sistem Baharu</span>
-            </button>
-            <button
-              type="button"
-              onClick={openNewEntryForm}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F2547] px-3.5 text-xs font-semibold text-white transition-colors hover:bg-[#163464] whitespace-nowrap shrink-0"
-            >
-              <Plus className="h-3.5 w-3.5 text-[#E5C158]" />
-              <span>Tambah Baris Takwim</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Download className="h-3.5 w-3.5 text-[#0F2547]" />
-              <span>CSV</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <Printer className="h-3.5 w-3.5 text-[#0F2547]" />
-              <span>Cetak</span>
-            </button>
+              {linkFeedback.text}
+            </div>
+          )}
+        </div>
+
+        {/* Collapsible Google Sheet Link Configuration Panel */}
+        {showLinkPanel && (
+          <form
+            onSubmit={handleSaveSheetLink}
+            className="border-b border-slate-200 bg-slate-50 px-5 py-4 sm:px-6"
+          >
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
+              <div className="flex-1">
+                <label
+                  htmlFor="pengisian-sheet-url"
+                  className="block text-xs font-bold text-slate-800"
+                >
+                  Pautan Fail Google Sheets Takwim Pengisian Sistem 2027
+                </label>
+                <p className="mt-0.5 text-[11px] text-slate-500">
+                  Sebarang pengemaskinian status, tarikh mula/akhir atau penambahan baris dalam
+                  helaian Google Sheets akan disegerakkan ke dashboard secara automatik.
+                </p>
+                <input
+                  id="pengisian-sheet-url"
+                  type="url"
+                  value={sheetUrlDraft}
+                  onChange={(e) => setSheetUrlDraft(e.target.value)}
+                  placeholder="https://docs.google.com/spreadsheets/d/..."
+                  className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 bg-white px-3 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700">
+                  <input
+                    type="checkbox"
+                    checked={syncConfig.autoSyncEnabled}
+                    onChange={(e) =>
+                      savePengisianSyncConfig({
+                        ...syncConfig,
+                        autoSyncEnabled: e.target.checked,
+                      })
+                    }
+                    className="h-3.5 w-3.5 accent-[#0F2547]"
+                  />
+                  <span>Auto-segerak</span>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={isBusySync}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0F2547] px-3.5 text-xs font-semibold text-white hover:bg-[#163464] disabled:opacity-60 whitespace-nowrap"
+                >
+                  <Check className="h-3.5 w-3.5 text-[#E5C158]" />
+                  <span>Simpan &amp; Segerak</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleRestoreDefaultLink}
+                  className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-600 hover:text-[#0F2547] whitespace-nowrap"
+                >
+                  Pautan Asal
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setShowLinkPanel(false)}
+                  className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-2.5 text-slate-500 hover:text-slate-900"
+                  aria-label="Tutup panel pautan Google Sheet"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </form>
+        )}
+
+        {/* Collapsible Add Task Form */}
+        {showAddForm && (
+          <form
+            onSubmit={handleAddTask}
+            className="border-b border-slate-200 bg-amber-50/40 px-5 py-4 sm:px-6"
+          >
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <h3 className="font-display text-sm font-bold text-slate-900">
+                Tambah Rekod Tugasan Pengisian Data KPM
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowAddForm(false)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-200/60 hover:text-slate-700"
+                aria-label="Tutup borang tambah tugasan"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="in-sistem"
+                  className="mb-1 block text-xs font-semibold text-slate-600"
+                >
+                  Sistem KPM
+                </label>
+                <select
+                  id="in-sistem"
+                  value={formSistem}
+                  onChange={(e) => setFormSistem(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-semibold text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                >
+                  {allSystems.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="lg:col-span-3">
+                <label
+                  htmlFor="in-perkara"
+                  className="mb-1 block text-xs font-semibold text-slate-600"
+                >
+                  Perkara / Fasa
+                </label>
+                <input
+                  id="in-perkara"
+                  type="text"
+                  value={formPerkara}
+                  onChange={(e) => {
+                    setFormPerkara(e.target.value);
+                    if (formError) setFormError(null);
+                  }}
+                  placeholder="Contoh: Pengisian Skor Fasa 1"
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                />
+              </div>
+
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="in-sasaran"
+                  className="mb-1 block text-xs font-semibold text-slate-600"
+                >
+                  Kumpulan Sasaran
+                </label>
+                <input
+                  id="in-sasaran"
+                  type="text"
+                  value={formSasaran}
+                  onChange={(e) => setFormSasaran(e.target.value)}
+                  placeholder="Contoh: Semua Guru"
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                />
+              </div>
+
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="in-tarikh-mula"
+                  className="mb-1 block text-xs font-semibold text-slate-600"
+                >
+                  Tarikh Mula
+                </label>
+                <input
+                  id="in-tarikh-mula"
+                  type="date"
+                  value={formTarikhMula}
+                  onChange={(e) => setFormTarikhMula(e.target.value)}
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                />
+              </div>
+
+              <div className="lg:col-span-2">
+                <label
+                  htmlFor="in-tarikh-akhir"
+                  className="mb-1 block text-xs font-semibold text-slate-600"
+                >
+                  Tarikh Akhir
+                </label>
+                <input
+                  id="in-tarikh-akhir"
+                  type="date"
+                  value={formTarikhAkhir}
+                  onChange={(e) => {
+                    setFormTarikhAkhir(e.target.value);
+                    if (formError) setFormError(null);
+                  }}
+                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex items-end lg:col-span-1">
+                <button
+                  type="submit"
+                  className="inline-flex h-9 w-full items-center justify-center gap-1 rounded-lg bg-[#0F2547] px-2.5 text-xs font-bold text-white transition-colors hover:bg-[#163464] whitespace-nowrap"
+                >
+                  <Check className="h-3.5 w-3.5 text-[#E5C158]" />
+                  <span>Simpan</span>
+                </button>
+              </div>
+            </div>
+
+            {formError && (
+              <p className="mt-2.5 text-xs font-semibold text-rose-700">{formError}</p>
+            )}
+          </form>
+        )}
+
+        {/* Infographic KPI Summary Strip + Completion Bar */}
+        <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 border-b border-slate-200 lg:grid-cols-5 lg:divide-y-0">
+          <div className="px-5 py-4">
+            <div className="text-xs font-semibold text-slate-500">Jumlah Tugasan</div>
+            <div className="mt-1 font-display text-2xl font-extrabold text-[#0F2547] tabular-nums">
+              {stats.jumlah}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-500">
+              {allSystems.length} sistem bersepadu KPM
+            </div>
+          </div>
+
+          <div className="px-5 py-4">
+            <div className="text-xs font-semibold text-slate-500">Selesai</div>
+            <div className="mt-1 font-display text-2xl font-extrabold text-emerald-600 tabular-nums">
+              {stats.selesai}
+            </div>
+            <div className="mt-0.5 font-mono text-[11px] text-emerald-700 tabular-nums">
+              {stats.pctSelesai}% lengkap
+            </div>
+          </div>
+
+          <div className="px-5 py-4">
+            <div className="text-xs font-semibold text-slate-500">Sedang Berjalan</div>
+            <div className="mt-1 font-display text-2xl font-extrabold text-amber-600 tabular-nums">
+              {stats.berjalan}
+            </div>
+            <div className="mt-0.5 font-mono text-[11px] text-amber-700 tabular-nums">
+              {stats.pctBerjalan}% dalam tindakan
+            </div>
+          </div>
+
+          <div className="px-5 py-4">
+            <div className="text-xs font-semibold text-slate-500">Belum Mula</div>
+            <div className="mt-1 font-display text-2xl font-extrabold text-slate-600 tabular-nums">
+              {stats.belum}
+            </div>
+            <div className="mt-0.5 text-[11px] text-slate-500">Menunggu fasa</div>
+          </div>
+
+          <div className="col-span-2 flex flex-col justify-center bg-slate-50/70 px-5 py-4 lg:col-span-1">
+            <div className="flex items-baseline justify-between gap-2 text-xs">
+              <span className="font-bold text-slate-800">Status Kemajuan</span>
+              <span className="font-mono font-bold text-[#0F2547] tabular-nums">
+                {stats.pctSelesai}%
+              </span>
+            </div>
+            <div className="mt-2">
+              <svg
+                viewBox="0 0 100 8"
+                preserveAspectRatio="none"
+                className="h-2 w-full overflow-hidden rounded-full"
+                aria-label={`Kemajuan keseluruhan ${stats.pctSelesai} peratus selesai`}
+              >
+                <rect x="0" y="0" width="100" height="8" rx="4" fill="#E2E8F0" />
+                {stats.pctSelesai > 0 && (
+                  <rect x="0" y="0" width={stats.pctSelesai} height="8" fill="#16A34A" />
+                )}
+                {stats.pctBerjalan > 0 && (
+                  <rect
+                    x={stats.pctSelesai}
+                    y="0"
+                    width={stats.pctBerjalan}
+                    height="8"
+                    fill="#D97706"
+                  />
+                )}
+              </svg>
+            </div>
+            <div className="mt-2 flex items-center gap-1.5 text-[11px] tabular-nums">
+              {stats.kritikal > 0 ? (
+                <>
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-600" aria-hidden="true" />
+                  <span className="font-semibold text-rose-700">
+                    {stats.kritikal} tugasan kritikal / tamat
+                  </span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-emerald-600"
+                    aria-hidden="true"
+                  />
+                  <span className="font-medium text-slate-600">Semua mengikut jadual</span>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Domain Filter + Multi-System Selector Strip */}
-        <div className="no-print mt-5 space-y-3 border-t border-slate-100 pt-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: 'semua', label: `Semua Kumpulan (${systems.length})` },
-                  {
-                    id: 'murid-kualiti',
-                    label: `Pentaksiran Murid & Kualiti (${domainCounts.muridKualiti})`,
-                  },
-                  {
-                    id: 'sistem-guru',
-                    label: `Sistem Pengemaskinian Guru (${domainCounts.sistemGuru})`,
-                  },
-                ] as const
-              ).map((tab) => {
-                const active = domainFilter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      setDomainFilter(tab.id);
-                      setSelectedSistemId('semua');
-                      setKumpulanFilter('semua');
-                    }}
-                    className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                      active
-                        ? 'border-[#0F2547] bg-[#0F2547] text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:text-slate-900'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={handleCopyWa}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:border-[#0F2547] whitespace-nowrap"
-              >
-                {copiedWa ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
-                    <span>Disalin</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5 text-[#0F2547]" />
-                    <span>Salin Jadual</span>
-                  </>
-                )}
-              </button>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-700 px-3 text-xs font-semibold text-white hover:bg-emerald-800 whitespace-nowrap"
-              >
-                <MessageSquare className="h-3.5 w-3.5" />
-                <span>Hebahan WhatsApp</span>
-              </a>
-              {isAnyCustom &&
-                (confirmReset ? (
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        resetSystems();
-                        resetEntries();
-                        resetRoleChecklist();
-                        setDomainFilter('semua');
-                        setSelectedSistemId('semua');
-                        setConfirmReset(false);
-                      }}
-                      className="rounded-md bg-red-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-red-700 whitespace-nowrap"
-                    >
-                      Ya, Set Semula
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmReset(false)}
-                      className="rounded-md border border-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 whitespace-nowrap"
-                    >
-                      Batal
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setConfirmReset(true)}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 px-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 whitespace-nowrap"
-                  >
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    <span>Asal</span>
-                  </button>
-                ))}
+        {/* Filter Bar: Interactive System Tabs + Quick Search */}
+        <div className="space-y-3 border-b border-slate-200 bg-slate-50/50 px-5 py-4 sm:px-6">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-xs font-bold text-slate-700">
+              Tapis Mengikut Helaian Sistem KPM ({allSystems.length} Sistem)
+            </span>
+            <div className="relative w-full sm:w-72">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari sistem, perkara atau sasaran..."
+                className="h-8.5 w-full rounded-lg border border-slate-200 bg-white pr-3 pl-8.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0F2547] focus:outline-none"
+              />
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-slate-100 p-1">
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedSistemId('semua');
-                setKumpulanFilter('semua');
-              }}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                selectedSistemId === 'semua'
-                  ? 'bg-[#0F2547] text-white'
-                  : 'text-slate-700 hover:text-slate-900'
-              }`}
-            >
-              Semua ({domainEntriesCount})
-            </button>
-            {visibleSystems.map((sys) => {
-              const count = entries.filter((e) => e.sistemId === sys.id).length;
-              const active = selectedSistemId === sys.id;
+          <div
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200/80 bg-slate-100/90 p-1.5"
+            role="tablist"
+            aria-label="Tapis mengikut sistem KPM"
+          >
+            {(['SEMUA', ...allSystems] as const).map((key) => {
+              const active = activeSistem === key;
               return (
                 <button
-                  key={sys.id}
+                  key={key}
                   type="button"
-                  onClick={() => {
-                    setSelectedSistemId(sys.id);
-                    setKumpulanFilter('semua');
-                  }}
-                  className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
-                    active ? 'bg-[#0F2547] text-white' : 'text-slate-700 hover:text-slate-900'
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveSistem(key)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                    active
+                      ? 'bg-[#0F2547] text-white shadow-xs'
+                      : 'text-slate-700 hover:bg-white/80 hover:text-slate-900'
                   }`}
                 >
-                  {sys.kod} ({count})
+                  {key === 'SEMUA' ? 'Semua' : key} ({countsBySistem[key] ?? 0})
                 </button>
               );
             })}
           </div>
         </div>
-      </div>
 
-      {/* Add / Edit System Form */}
-      {systemFormOpen && (
-        <form
-          onSubmit={handleSaveSystem}
-          className="no-print rounded-xl border border-[#0F2547]/30 bg-white p-5 space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <h3 className="font-display text-base font-bold text-slate-900">
-                {editingSystemId ? 'Edit Maklumat Sistem' : 'Daftar Sistem Pengisian Baharu'}
-              </h3>
-              <p className="text-xs text-slate-500">
-                Tambah takwim sistem baharu seperti EMIS, e-Pangkat, e-Penyata Gaji atau modul KPM lain
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setSystemFormOpen(false)}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-              aria-label="Tutup borang sistem"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
+        {/* Responsive Data Table */}
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold tracking-wide text-slate-500 uppercase">
+                <th className="px-5 py-3 whitespace-nowrap">Sistem</th>
+                <th className="px-4 py-3">Perkara / Fasa</th>
+                <th className="px-4 py-3 whitespace-nowrap">Sasaran</th>
+                <th className="px-4 py-3 whitespace-nowrap">Tarikh Mula</th>
+                <th className="px-4 py-3 whitespace-nowrap">Tarikh Akhir</th>
+                <th className="px-4 py-3 whitespace-nowrap">Status Semasa</th>
+                <th className="px-4 py-3 whitespace-nowrap">Amaran Automatik</th>
+                <th className="no-print px-5 py-3 text-right whitespace-nowrap">Tindakan</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {filteredTasks.length === 0 ? (
+                <tr>
+                  <td colSpan={8} className="px-5 py-10 text-center text-xs text-slate-500">
+                    Tiada rekod tugasan ditemui bagi tapisan ini.
+                  </td>
+                </tr>
+              ) : (
+                filteredTasks.map((item) => {
+                  const amaran = kiraAmaran(item.tarikhAkhir, item.status, today);
+                  const sysTextClass = SISTEM_TEXT_PALETTE[item.sistem] ?? 'text-[#0F2547]';
+                  const isEditing = editingId === item.id;
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700">Kod Ringkas</label>
-              <input
-                type="text"
-                required
-                value={systemDraft.kod}
-                onChange={(e) => setSystemDraft({ ...systemDraft, kod: e.target.value })}
-                placeholder="cth: EMIS / e-Pangkat"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-5">
-              <label className="block text-xs font-semibold text-slate-700">Nama Penuh Sistem</label>
-              <input
-                type="text"
-                required
-                value={systemDraft.nama}
-                onChange={(e) => setSystemDraft({ ...systemDraft, nama: e.target.value })}
-                placeholder="cth: Sistem Pengurusan Sekolah (EMIS)"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">Kumpulan Sistem</label>
-              <select
-                value={systemDraft.domain}
-                onChange={(e) =>
-                  setSystemDraft({ ...systemDraft, domain: e.target.value as SistemDomainGroup })
-                }
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              >
-                <option value="sistem-guru">Sistem Pengemaskinian Guru</option>
-                <option value="murid-kualiti">Pentaksiran Murid & Kualiti</option>
-              </select>
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">
-                Penyelaras Utama (Pilihan)
-              </label>
-              <input
-                type="text"
-                value={systemDraft.penyelarasUtama ?? ''}
-                onChange={(e) =>
-                  setSystemDraft({ ...systemDraft, penyelarasUtama: e.target.value })
-                }
-                placeholder="cth: GPK Pentadbiran / Guru Data"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-5">
-              <label className="block text-xs font-semibold text-slate-700">
-                Penerangan Ringkas
-              </label>
-              <input
-                type="text"
-                value={systemDraft.penerangan ?? ''}
-                onChange={(e) => setSystemDraft({ ...systemDraft, penerangan: e.target.value })}
-                placeholder="Ringkasan skop pengisian takwim sistem ini"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700">
-                Pautan Portal Rasmi (Pilihan)
-              </label>
-              <input
-                type="url"
-                value={systemDraft.portalUrl ?? ''}
-                onChange={(e) => setSystemDraft({ ...systemDraft, portalUrl: e.target.value })}
-                placeholder="https://..."
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {systemError && <p className="text-xs font-medium text-red-700">{systemError}</p>}
-
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
-            <button
-              type="button"
-              onClick={() => setSystemFormOpen(false)}
-              className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2547] px-4 py-2 text-xs font-semibold text-white hover:bg-[#163464]"
-            >
-              <Check className="h-3.5 w-3.5 text-[#E5C158]" />
-              <span>{editingSystemId ? 'Simpan Sistem' : 'Daftar Sistem'}</span>
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* Add / Edit Schedule Row Form */}
-      {entryFormOpen && (
-        <form
-          onSubmit={handleSaveEntry}
-          className="no-print rounded-xl border border-[#0F2547]/30 bg-white p-5 space-y-4"
-        >
-          <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <div>
-              <h3 className="font-display text-base font-bold text-slate-900">
-                {editingEntryId ? 'Edit Baris Takwim Pengisian' : 'Tambah Baris Takwim Pengisian'}
-              </h3>
-              <p className="text-xs text-slate-500">
-                Masukkan kumpulan/sasaran, komponen/standard, sesi serta tarikh mula dan tamat pengisian
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setEntryFormOpen(false)}
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-              aria-label="Tutup borang takwim"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">Sistem</label>
-              <select
-                value={entryDraft.sistemId}
-                onChange={(e) => setEntryDraft({ ...entryDraft, sistemId: e.target.value })}
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              >
-                {systems.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.kod} · {s.nama}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">
-                Kumpulan / Sasaran
-              </label>
-              <input
-                type="text"
-                required
-                value={entryDraft.kumpulan}
-                onChange={(e) => setEntryDraft({ ...entryDraft, kumpulan: e.target.value })}
-                placeholder="cth: Tingkatan 1 – 5 / Pengurusan Kami"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">
-                Standard / Komponen
-              </label>
-              <input
-                type="text"
-                required
-                value={entryDraft.standard}
-                onChange={(e) => setEntryDraft({ ...entryDraft, standard: e.target.value })}
-                placeholder="cth: Perekodan PBD Akhir / Standard 4"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700">Sesi</label>
-              <input
-                type="text"
-                value={entryDraft.sesi}
-                onChange={(e) => setEntryDraft({ ...entryDraft, sesi: e.target.value })}
-                placeholder="cth: Kendiri / Pencerapan Pertama"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-slate-700">Tahun</label>
-              <input
-                type="text"
-                value={entryDraft.tahun}
-                onChange={(e) => setEntryDraft({ ...entryDraft, tahun: e.target.value })}
-                placeholder="2026"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700">
-                Tarikh Mula (HH/BB/TTTT)
-              </label>
-              <input
-                type="text"
-                required
-                value={entryDraft.tarikhMula}
-                onChange={(e) => setEntryDraft({ ...entryDraft, tarikhMula: e.target.value })}
-                placeholder="13/09/2026"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">
-                Tarikh Tamat (HH/BB/TTTT)
-              </label>
-              <input
-                type="text"
-                required
-                value={entryDraft.tarikhTamat}
-                onChange={(e) => setEntryDraft({ ...entryDraft, tarikhTamat: e.target.value })}
-                placeholder="25/12/2026"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 font-mono text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-
-            <div className="sm:col-span-4">
-              <label className="block text-xs font-semibold text-slate-700">
-                Tindakan Utama / Penyelaras
-              </label>
-              <input
-                type="text"
-                value={entryDraft.penyelaras ?? ''}
-                onChange={(e) => setEntryDraft({ ...entryDraft, penyelaras: e.target.value })}
-                placeholder="cth: Guru Mata Pelajaran / GBK"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-5">
-              <label className="block text-xs font-semibold text-slate-700">
-                Catatan (Pilihan)
-              </label>
-              <input
-                type="text"
-                value={entryDraft.catatan ?? ''}
-                onChange={(e) => setEntryDraft({ ...entryDraft, catatan: e.target.value })}
-                placeholder="Butiran lanjutan tarikh atau panduan pengisian"
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-            <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700">
-                Status Pengisian
-              </label>
-              <select
-                value={entryDraft.statusPengisian}
-                onChange={(e) =>
-                  setEntryDraft({
-                    ...entryDraft,
-                    statusPengisian: e.target.value as PengisianCompletionStatus,
-                  })
-                }
-                className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-              >
-                <option value="belum-mula">Belum Mula</option>
-                <option value="sedang-diisi">Sedang Diisi</option>
-                <option value="selesai">Selesai</option>
-              </select>
-            </div>
-          </div>
-
-          {entryError && <p className="text-xs font-medium text-red-700">{entryError}</p>}
-
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
-            <button
-              type="button"
-              onClick={() => setEntryFormOpen(false)}
-              className="rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-            >
-              Batal
-            </button>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0F2547] px-4 py-2 text-xs font-semibold text-white hover:bg-[#163464]"
-            >
-              <Check className="h-3.5 w-3.5 text-[#E5C158]" />
-              <span>{editingEntryId ? 'Simpan Perubahan' : 'Simpan Baris Takwim'}</span>
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* 4-Column KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="text-xs font-medium text-slate-500">Jumlah Komponen Takwim</div>
-          <div className="mt-2 font-mono text-2xl font-bold text-[#0F2547] tabular-nums">
-            {stats.total}
-          </div>
-          <div className="mt-1.5 text-xs text-slate-500">
-            {activeSystem ? `${activeSystem.kod} · ${activeSystem.nama}` : `${systems.length} sistem berdaftar`}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="text-xs font-medium text-slate-500">Tempoh Dibuka Semasa</div>
-          <div className="mt-2 font-mono text-2xl font-bold text-slate-900 tabular-nums">
-            {stats.dibuka}
-          </div>
-          <div className="mt-1.5 text-xs text-slate-500">
-            {stats.hampirTamat > 0
-              ? `${stats.hampirTamat} komponen tamat dalam ≤ 14 hari`
-              : 'Aktif mengikut tarikh hari ini'}
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-xs font-medium text-slate-500">Status Selesai Diisi</span>
-            <span className="font-mono text-xs font-bold text-emerald-700 tabular-nums">
-              {stats.total > 0 ? Math.round((stats.selesai / stats.total) * 100) : 0}%
-            </span>
-          </div>
-          <div className="mt-2 font-mono text-2xl font-bold text-emerald-700 tabular-nums">
-            {stats.selesai} / {stats.total}
-          </div>
-          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-            <div
-              className="h-full rounded-full bg-emerald-600 transition-all"
-              style={{
-                width: `${stats.total > 0 ? Math.min(100, (stats.selesai / stats.total) * 100) : 0}%`,
-              }}
-            />
-          </div>
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="text-xs font-medium text-slate-500">Tamat Tempoh Tarikh</div>
-          <div className="mt-2 font-mono text-2xl font-bold text-red-700 tabular-nums">
-            {stats.tamat}
-          </div>
-          <div className="mt-1.5 text-xs text-slate-500">
-            Melepasi tarikh tutup rasmi sistem
-          </div>
-        </div>
-      </div>
-
-      {/* Ringkasan Takwim Pengemaskinian Sistem Guru (5 Sistem Teras) */}
-      {(domainFilter === 'semua' || domainFilter === 'sistem-guru') &&
-        selectedSistemId === 'semua' && (
-          <section className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
-              <div>
-                <div className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-slate-500">
-                  <span className="font-semibold text-[#C89B2B]">Rujukan Pantas Guru</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{RINGKASAN_SISTEM_GURU.length} Sistem Teras KPM & JPA</span>
-                </div>
-                <h3 className="font-display mt-0.5 text-base font-bold text-slate-900">
-                  Ringkasan Takwim Pengemaskinian Sistem Guru
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowGuruSummary((prev) => !prev)}
-                className="no-print rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:border-[#0F2547] hover:text-[#0F2547] whitespace-nowrap"
-              >
-                {showGuruSummary ? 'Sembunyi Ringkasan' : 'Papar Ringkasan'}
-              </button>
-            </div>
-
-            {showGuruSummary && (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
-                    <tr>
-                      <th className="px-4 py-3 whitespace-nowrap">Sistem</th>
-                      <th className="px-4 py-3">Kekerapan / Fasa Utama</th>
-                      <th className="px-4 py-3">Tempoh Pelaksanaan Umum</th>
-                      <th className="px-4 py-3">Perkara Utama Dikemas Kini</th>
-                      <th className="no-print px-4 py-3 text-right whitespace-nowrap">Perincian</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {RINGKASAN_SISTEM_GURU.map((row) => (
-                      <tr key={row.sistemId} className="hover:bg-slate-50/70">
-                        <td className="px-4 py-3 font-bold text-[#0F2547] whitespace-nowrap">
-                          {row.sistem}
-                        </td>
-                        <td className="px-4 py-3 font-medium text-slate-800">{row.kekerapan}</td>
-                        <td className="px-4 py-3 text-slate-700">{row.tempohUmum}</td>
-                        <td className="px-4 py-3 text-slate-600">{row.perkaraUtama}</td>
-                        <td className="no-print px-4 py-3 text-right whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const targetSys = systemMap.get(row.sistemId);
-                              if (targetSys) {
-                                setDomainFilter(targetSys.domain);
-                                setSelectedSistemId(row.sistemId);
-                                setKumpulanFilter('semua');
-                              }
-                            }}
-                            className="inline-flex items-center gap-1 font-semibold text-[#0F2547] hover:underline"
+                  if (isEditing) {
+                    return (
+                      <tr key={item.id} className="bg-amber-50/40">
+                        <td className="px-5 py-3">
+                          <select
+                            value={editDraft.sistem}
+                            onChange={(e) =>
+                              setEditDraft((prev) => ({
+                                ...prev,
+                                sistem: e.target.value,
+                              }))
+                            }
+                            className="h-8 rounded-md border border-slate-300 bg-white px-2 text-xs font-semibold text-slate-900"
                           >
-                            <span>Lihat Fasa</span>
-                            <ArrowRight className="h-3 w-3 text-[#C89B2B]" />
-                          </button>
+                            {allSystems.map((opt) => (
+                              <option key={opt} value={opt}>
+                                {opt}
+                              </option>
+                            ))}
+                          </select>
+                        </td>
+                        <td className="px-4 py-3">
+                          <input
+                            type="text"
+                            value={editDraft.perkara}
+                            onChange={(e) =>
+                              setEditDraft((prev) => ({ ...prev, perkara: e.target.value }))
+                            }
+                            className="h-8 w-full min-w-[200px] rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-900"
+                          />
+                        </td>
+                        <td className="px-4 py-3">
+                          <input
+                            type="text"
+                            value={editDraft.sasaran}
+                            onChange={(e) =>
+                              setEditDraft((prev) => ({ ...prev, sasaran: e.target.value }))
+                            }
+                            className="h-8 w-full min-w-[130px] rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-900"
+                          />
+                        </td>
+                        <td className="px-4 py-3">
+                          <input
+                            type="date"
+                            value={editDraft.tarikhMula}
+                            onChange={(e) =>
+                              setEditDraft((prev) => ({ ...prev, tarikhMula: e.target.value }))
+                            }
+                            className="h-8 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-slate-900"
+                          />
+                        </td>
+                        <td className="px-4 py-3">
+                          <input
+                            type="date"
+                            value={editDraft.tarikhAkhir}
+                            onChange={(e) =>
+                              setEditDraft((prev) => ({ ...prev, tarikhAkhir: e.target.value }))
+                            }
+                            className="h-8 rounded-md border border-slate-300 bg-white px-2 font-mono text-xs text-slate-900"
+                          />
+                        </td>
+                        <td className="px-4 py-3 text-xs text-slate-500">{item.status}</td>
+                        <td className={`px-4 py-3 text-xs tabular-nums ${amaran.toneClass}`}>
+                          {amaran.teks}
+                        </td>
+                        <td className="no-print px-5 py-3 text-right whitespace-nowrap">
+                          <div className="inline-flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleSaveEdit(item.id)}
+                              className="inline-flex h-7 items-center gap-1 rounded-md bg-[#0F2547] px-2.5 text-xs font-semibold text-white hover:bg-[#163464]"
+                            >
+                              <Check className="h-3.5 w-3.5" />
+                              <span>Simpan</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingId(null)}
+                              className="inline-flex h-7 items-center rounded-md border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                            >
+                              Batal
+                            </button>
+                          </div>
                         </td>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        )}
-
-      {/* Selected System Contextual Banner */}
-      {activeSystem && (
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
-                <span className="font-semibold text-[#C89B2B]">
-                  {DOMAIN_LABELS[activeSystem.domain]}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="font-bold text-[#0F2547]">{activeSystem.kategori}</span>
-                {activeSystem.penyelarasUtama && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>Penyelaras: {activeSystem.penyelarasUtama}</span>
-                  </>
-                )}
-              </div>
-              <h3 className="font-display mt-1 text-base font-bold text-slate-900">
-                {activeSystem.nama}
-              </h3>
-              <p className="mt-0.5 text-xs leading-relaxed text-slate-600">
-                {activeSystem.penerangan}
-              </p>
-              {(activeSystem.kekerapan || activeSystem.tempohUmum) && (
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
-                  {activeSystem.kekerapan && (
-                    <span>
-                      <strong className="font-semibold text-slate-800">Kekerapan:</strong>{' '}
-                      {activeSystem.kekerapan}
-                    </span>
-                  )}
-                  {activeSystem.tempohUmum && (
-                    <span>
-                      <strong className="font-semibold text-slate-800">Tempoh Umum:</strong>{' '}
-                      {activeSystem.tempohUmum}
-                    </span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            <div className="no-print flex flex-wrap items-center gap-2 shrink-0">
-              {activeSystem.portalUrl && (
-                <a
-                  href={activeSystem.portalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#0F2547] px-3 text-xs font-semibold text-white hover:bg-[#163464] whitespace-nowrap"
-                >
-                  <span>Buka Portal</span>
-                  <ExternalLink className="h-3 w-3 text-[#E5C158]" />
-                </a>
-              )}
-              {activeSystem.lampiranImej && (
-                <button
-                  type="button"
-                  onClick={() => setShowImageSection((p) => !p)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#0F2547] whitespace-nowrap"
-                >
-                  <ImageIcon className="h-3.5 w-3.5 text-[#C89B2B]" />
-                  <span>{showImageSection ? 'Sembunyi Lampiran' : 'Papar Lampiran Asal'}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => openEditSystemForm(activeSystem)}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-slate-700 hover:border-[#0F2547] whitespace-nowrap"
-              >
-                <Pencil className="h-3 w-3 text-[#C89B2B]" />
-                <span>Edit Sistem</span>
-              </button>
-            </div>
-          </div>
-
-          {activeSystem.tindakanPenting && activeSystem.tindakanPenting.length > 0 && (
-            <div className="mt-4 border-t border-slate-100 pt-4">
-              <div className="text-xs font-bold text-[#0F2547]">Tindakan Penting Bagi Guru</div>
-              <div className="mt-2.5 grid grid-cols-1 gap-3 md:grid-cols-2">
-                {activeSystem.tindakanPenting.map((note) => (
-                  <div
-                    key={note.tajuk}
-                    className="rounded-lg border border-slate-200 bg-slate-50/70 p-3.5"
-                  >
-                    <div className="text-xs font-bold text-slate-900">{note.tajuk}</div>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{note.huraian}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Filter Toolbar + Official Schedule Table */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="no-print flex flex-col gap-3 border-b border-slate-200 p-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-1 flex-wrap items-center gap-2.5">
-            <div className="relative w-full sm:w-64">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Cari sistem, komponen, tingkatan, tarikh..."
-                className="h-9 w-full rounded-lg border border-slate-200 bg-white pr-3 pl-9 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#0F2547] focus:outline-none"
-              />
-            </div>
-
-            {availableKumpulan.length > 1 && (
-              <select
-                value={kumpulanFilter}
-                onChange={(e) => setKumpulanFilter(e.target.value)}
-                className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-[#0F2547] focus:outline-none"
-                aria-label="Tapis kumpulan"
-              >
-                <option value="semua">Semua Kumpulan / Sasaran ({scopedEntries.length})</option>
-                {availableKumpulan.map((k) => (
-                  <option key={k} value={k}>
-                    {k}
-                  </option>
-                ))}
-              </select>
-            )}
-
-            <select
-              value={statusFilter}
-              onChange={(e) =>
-                setStatusFilter(e.target.value as 'semua' | PengisianCompletionStatus)
-              }
-              className="h-9 rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-800 focus:border-[#0F2547] focus:outline-none"
-              aria-label="Tapis status pengisian"
-            >
-              <option value="semua">Semua Status Pengisian</option>
-              <option value="belum-mula">Belum Mula</option>
-              <option value="sedang-diisi">Sedang Diisi</option>
-              <option value="selesai">Selesai</option>
-            </select>
-          </div>
-
-          <div className="text-xs text-slate-500 tabular-nums">
-            Memaparkan <strong className="text-slate-800">{filteredEntries.length}</strong> daripada{' '}
-            {scopedEntries.length} rekod
-          </div>
-        </div>
-
-        {filteredEntries.length === 0 ? (
-          <div className="px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-slate-900">
-              {scopedEntries.length === 0
-                ? 'Belum ada baris takwim dimasukkan untuk sistem ini.'
-                : 'Tiada baris takwim sepadan dengan carian atau penapis anda.'}
-            </p>
-            <button
-              type="button"
-              onClick={
-                scopedEntries.length === 0
-                  ? openNewEntryForm
-                  : () => {
-                      setQuery('');
-                      setKumpulanFilter('semua');
-                      setStatusFilter('semua');
-                    }
-              }
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#0F2547] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#163464]"
-            >
-              <Plus className="h-3.5 w-3.5 text-[#E5C158]" />
-              <span>
-                {scopedEntries.length === 0 ? 'Tambah Baris Takwim Pertama' : 'Set Semula Penapis'}
-              </span>
-            </button>
-          </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-600">
-                <tr>
-                  <th className="w-10 px-3 py-3 text-center">Bil</th>
-                  <th className="px-3 py-3">Kumpulan / Sasaran</th>
-                  <th className="px-3 py-3">Standard / Komponen & Tindakan Utama</th>
-                  <th className="px-3 py-3">Sesi</th>
-                  <th className="px-3 py-3 text-right">Tarikh Mula</th>
-                  <th className="px-3 py-3 text-right">Tarikh Tutup</th>
-                  <th className="px-3 py-3">Tempoh Semasa</th>
-                  <th className="px-3 py-3">Status Pengisian</th>
-                  <th className="no-print px-3 py-3 text-right">Tindakan</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {groupedBySystem
-                  ? groupedBySystem.map(({ system, items }) => (
-                      <React.Fragment key={system.id}>
-                        <tr className="bg-slate-100/80">
-                          <td colSpan={9} className="px-3 py-2.5">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div>
-                                <span className="text-xs font-bold text-[#0F2547]">
-                                  {system.nama}
-                                </span>
-                                <span className="ml-2 text-[11px] text-slate-500">
-                                  {system.kategori} · {items.length} komponen
-                                </span>
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  setSelectedSistemId(system.id);
-                                  setKumpulanFilter('semua');
-                                }}
-                                className="no-print inline-flex items-center gap-1 text-[11px] font-semibold text-[#0F2547] hover:underline"
-                              >
-                                <span>Fokus {system.kod}</span>
-                                <ArrowRight className="h-3 w-3 text-[#C89B2B]" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                        {items.map((entry, idx) => renderEntryRow(entry, idx))}
-                      </React.Fragment>
-                    ))
-                  : filteredEntries.map((entry, idx) => renderEntryRow(entry, idx))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* Senarai Semak Pantas Mengikut Peranan */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
-          <div className="flex items-start gap-2.5">
-            <ClipboardCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#C89B2B]" />
-            <div>
-              <h3 className="font-display text-base font-bold text-slate-900">
-                Senarai Semak Pantas Mengikut Peranan
-              </h3>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Ringkasan tindakan kritikal dan tarikh akhir bagi Guru Mata Pelajaran, Guru Kelas, Guru Penasihat Kokurikulum/PJPK, GBK, Semua Guru (Sistem Guru) serta Pentadbir Sekolah
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              setEditingRoleId(null);
-              setRoleDraft({
-                peranan: '',
-                tugasan: '',
-                tarikhAkhir: '',
-                sistemId: systems[0]?.id ?? 'sppb-akademik',
-              });
-              setRoleFormOpen((p) => !p);
-            }}
-            className="no-print inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-[#0F2547] whitespace-nowrap"
-          >
-            <Plus className="h-3.5 w-3.5 text-[#C89B2B]" />
-            <span>Tambah Peranan</span>
-          </button>
-        </div>
-
-        {roleFormOpen && (
-          <form
-            onSubmit={handleSaveRole}
-            className="no-print mt-4 space-y-3 rounded-lg bg-slate-50 p-4"
-          >
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
-              <div className="sm:col-span-4">
-                <label className="block text-xs font-semibold text-slate-700">Peranan</label>
-                <input
-                  type="text"
-                  required
-                  value={roleDraft.peranan}
-                  onChange={(e) => setRoleDraft({ ...roleDraft, peranan: e.target.value })}
-                  placeholder="cth: Setiausaha Peperiksaan / Guru Data"
-                  className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-                />
-              </div>
-              <div className="sm:col-span-4">
-                <label className="block text-xs font-semibold text-slate-700">Tarikh Akhir</label>
-                <input
-                  type="text"
-                  value={roleDraft.tarikhAkhir}
-                  onChange={(e) => setRoleDraft({ ...roleDraft, tarikhAkhir: e.target.value })}
-                  placeholder="cth: Sebelum 5 Dis 2026"
-                  className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-                />
-              </div>
-              <div className="sm:col-span-4">
-                <label className="block text-xs font-semibold text-slate-700">
-                  Sistem Berkaitan
-                </label>
-                <select
-                  value={roleDraft.sistemId}
-                  onChange={(e) => setRoleDraft({ ...roleDraft, sistemId: e.target.value })}
-                  className="mt-1 h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-                >
-                  {systems.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.kod} · {s.nama}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="sm:col-span-12">
-                <label className="block text-xs font-semibold text-slate-700">
-                  Ringkasan Tugasan Pengisian
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={roleDraft.tugasan}
-                  onChange={(e) => setRoleDraft({ ...roleDraft, tugasan: e.target.value })}
-                  placeholder="Nyatakan komponen pengisian dan tarikh akhir yang perlu disemak..."
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-[#0F2547] focus:outline-none"
-                />
-              </div>
-            </div>
-            <div className="flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setRoleFormOpen(false)}
-                className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700"
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#0F2547] px-3.5 py-1.5 text-xs font-semibold text-white"
-              >
-                <Check className="h-3.5 w-3.5 text-[#E5C158]" />
-                <span>Simpan</span>
-              </button>
-            </div>
-          </form>
-        )}
-
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {roleChecklist.map((role) => (
-            <div
-              key={role.id}
-              className={`rounded-lg border p-4 transition-colors ${
-                role.disemak
-                  ? 'border-emerald-200 bg-emerald-50/40'
-                  : 'border-slate-200 bg-slate-50/50'
-              }`}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <label className="flex cursor-pointer items-start gap-2.5">
-                  <input
-                    type="checkbox"
-                    checked={role.disemak}
-                    onChange={() =>
-                      setRoleChecklist((prev) =>
-                        prev.map((item) =>
-                          item.id === role.id ? { ...item, disemak: !item.disemak } : item
-                        )
-                      )
-                    }
-                    className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0F2547] focus:ring-[#0F2547]"
-                  />
-                  <div>
-                    <div
-                      className={`text-sm font-bold ${
-                        role.disemak ? 'text-emerald-900 line-through' : 'text-slate-900'
-                      }`}
-                    >
-                      {role.peranan}
-                    </div>
-                    <div className="mt-0.5 font-mono text-[11px] font-semibold text-[#C89B2B] tabular-nums">
-                      Sasaran: {role.tarikhAkhir}
-                    </div>
-                  </div>
-                </label>
-
-                <div className="no-print flex shrink-0 items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingRoleId(role.id);
-                      setRoleDraft({
-                        peranan: role.peranan,
-                        tugasan: role.tugasan,
-                        tarikhAkhir: role.tarikhAkhir,
-                        sistemId: role.sistemIds[0] ?? systems[0]?.id ?? 'sppb-akademik',
-                      });
-                      setRoleFormOpen(true);
-                    }}
-                    className="rounded p-1 text-slate-400 hover:text-[#0F2547]"
-                    title="Edit peranan"
-                  >
-                    <Pencil className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setRoleChecklist((prev) => prev.filter((item) => item.id !== role.id))
-                    }
-                    className="rounded p-1 text-slate-400 hover:text-red-600"
-                    title="Padam peranan"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-700">{role.tugasan}</p>
-
-              {role.sistemIds.length > 0 && (
-                <div className="no-print mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-2.5">
-                  {role.sistemIds.map((sid) => {
-                    const sys = systemMap.get(sid);
-                    if (!sys) return null;
-                    return (
-                      <button
-                        key={sid}
-                        type="button"
-                        onClick={() => {
-                          setDomainFilter(sys.domain);
-                          setSelectedSistemId(sid);
-                          setKumpulanFilter('semua');
-                          window.scrollTo({ top: 0, behavior: 'smooth' });
-                        }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#0F2547] hover:underline"
-                      >
-                        <span>Lihat Jadual {sys.kod}</span>
-                        <ArrowRight className="h-3 w-3 text-[#C89B2B]" />
-                      </button>
                     );
-                  })}
-                </div>
+                  }
+
+                  return (
+                    <tr key={item.id} className="transition-colors hover:bg-slate-50/80">
+                      <td className="px-5 py-3.5 whitespace-nowrap">
+                        <span className={`font-display text-xs font-bold ${sysTextClass}`}>
+                          {item.sistem}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5">
+                        <div className="font-semibold text-slate-900">{item.perkara}</div>
+                      </td>
+                      <td className="px-4 py-3.5 text-xs text-slate-600 whitespace-nowrap">
+                        {item.sasaran}
+                      </td>
+                      <td className="px-4 py-3.5 font-mono text-xs text-slate-600 tabular-nums whitespace-nowrap">
+                        {formatTarikhMY(item.tarikhMula)}
+                      </td>
+                      <td className="px-4 py-3.5 font-mono text-xs font-semibold text-slate-900 tabular-nums whitespace-nowrap">
+                        {formatTarikhMY(item.tarikhAkhir)}
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <select
+                          aria-label={`Status bagi ${item.perkara}`}
+                          value={item.status}
+                          onChange={(e) =>
+                            handleStatusChange(item.id, e.target.value as StatusPengisian)
+                          }
+                          className={`h-8 rounded-lg border px-2.5 text-xs font-semibold focus:outline-none ${
+                            item.status === 'Selesai'
+                              ? 'border-emerald-200 bg-emerald-50/70 text-emerald-800'
+                              : item.status === 'Sedang Berjalan'
+                              ? 'border-amber-200 bg-amber-50/70 text-amber-800'
+                              : 'border-slate-200 bg-white text-slate-700'
+                          }`}
+                        >
+                          <option value="Belum Mula">Belum Mula</option>
+                          <option value="Sedang Berjalan">Sedang Berjalan</option>
+                          <option value="Selesai">Selesai</option>
+                        </select>
+                      </td>
+                      <td className="px-4 py-3.5 whitespace-nowrap">
+                        <span
+                          className={`inline-flex items-center gap-1 text-xs tabular-nums ${amaran.toneClass}`}
+                        >
+                          {amaran.level === 'done' ? (
+                            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          ) : amaran.level === 'danger' || amaran.level === 'warn' ? (
+                            <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          ) : (
+                            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          )}
+                          <span>{amaran.teks}</span>
+                        </span>
+                      </td>
+                      <td className="no-print px-5 py-3.5 text-right whitespace-nowrap">
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleStartEdit(item)}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#0F2547]"
+                            title="Sunting rekod"
+                            aria-label={`Sunting ${item.perkara}`}
+                          >
+                            <Pencil className="h-3.5 w-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteTask(item.id)}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
+                            title="Padam rekod"
+                            aria-label={`Padam ${item.perkara}`}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
-            </div>
-          ))}
+            </tbody>
+          </table>
+        </div>
+
+        {/* Footer Note */}
+        <div className="flex flex-col gap-1 border-t border-slate-200 bg-slate-50/70 px-5 py-3 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <span>
+            Sumber Langsung: Google Sheets ({syncState.sheetsSynced} helaian sistem) · Kemas kini
+            dalam Google Sheets akan disegerak secara automatik.
+          </span>
+          <span className="font-mono tabular-nums whitespace-nowrap">
+            Memaparkan {filteredTasks.length} daripada {tasks.length} tugasan
+          </span>
         </div>
       </section>
-
-      {/* Official Reference Image Panel (for SK@S or any system with an attachment) */}
-      {(activeSystem?.lampiranImej || selectedSistemId === 'semua') &&
-        showImageSection &&
-        visibleSystems
-          .filter((s) => s.lampiranImej && (selectedSistemId === 'semua' || s.id === selectedSistemId))
-          .map((sys) => (
-            <section
-              key={`img-${sys.id}`}
-              className="rounded-xl border border-slate-200 bg-white p-5"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <div>
-                  <h3 className="font-display text-sm font-bold text-slate-900">
-                    {sys.lampiranTajuk ?? `Lampiran Rasmi ${sys.nama}`}
-                  </h3>
-                  <p className="text-xs text-slate-500">
-                    Sumber rujukan asal jadual pengisian {sys.kod} (klik imej untuk paparan penuh)
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setImageModalUrl({
-                      url: sys.lampiranImej!,
-                      title: sys.lampiranTajuk ?? sys.nama,
-                    })
-                  }
-                  className="no-print inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0F2547] hover:border-[#0F2547] whitespace-nowrap"
-                >
-                  <ImageIcon className="h-3.5 w-3.5 text-[#C89B2B]" />
-                  <span>Besarkan Imej</span>
-                </button>
-              </div>
-
-              <div className="mt-4">
-                {imageFailed ? (
-                  <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 px-6 py-10 text-center text-xs text-slate-500">
-                    <ImageIcon className="h-6 w-6 text-slate-400" />
-                    <p className="mt-2 font-medium text-slate-700">
-                      Lampiran imej rasmi {sys.nama}
-                    </p>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setImageModalUrl({
-                        url: sys.lampiranImej!,
-                        title: sys.lampiranTajuk ?? sys.nama,
-                      })
-                    }
-                    className="block w-full overflow-hidden rounded-lg border border-slate-200 bg-slate-50 text-left transition-opacity hover:opacity-95"
-                  >
-                    <img
-                      src={sys.lampiranImej}
-                      alt={sys.lampiranTajuk ?? 'Lampiran Takwim Pengisian SK@S 2026'}
-                      referrerPolicy="no-referrer"
-                      onError={() => setImageFailed(true)}
-                      className="mx-auto max-h-[520px] w-auto object-contain"
-                    />
-                  </button>
-                )}
-              </div>
-            </section>
-          ))}
-
-      {/* Fullscreen Image Lightbox Modal */}
-      {imageModalUrl && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6">
-          <div
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-xs"
-            onClick={() => setImageModalUrl(null)}
-            aria-hidden="true"
-          />
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label={imageModalUrl.title}
-            className="relative z-10 flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
-          >
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-              <h3 className="font-display text-sm font-bold text-slate-900">
-                {imageModalUrl.title}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setImageModalUrl(null)}
-                className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-                aria-label="Tutup paparan imej"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="overflow-auto bg-slate-950/5 p-4">
-              <img
-                src={imageModalUrl.url}
-                alt={imageModalUrl.title}
-                referrerPolicy="no-referrer"
-                className="mx-auto max-h-[75vh] w-auto rounded-lg object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

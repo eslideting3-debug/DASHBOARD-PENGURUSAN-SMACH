@@ -435,9 +435,9 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
       out.push({
         id: 'pentadbiran-takwim-sistem',
         category: 'Pengurusan & Pentadbiran · Takwim Pengisian Sistem',
-        title: 'Takwim Pengisian Sistem 2026 (SPPB · SK@S · e-Operasi · HRMIS · PBPPP · SPLKPM · SGMy)',
+        title: 'Pemantauan Pengisian Data KPM 2027 (Bersepadu · 13 Sistem)',
         subtitle:
-          '10 sistem rasmi (46 komponen), Ringkasan Takwim Sistem Guru & Senarai Semak Pantas 6 Peranan',
+          'Dipautkan terus ke Google Sheets · SPPB (idMe), PPsi, PAJSK & SEGAK, SK@S, SSDM v2, e-Operasi, HRMIS 2.0, PBPPP, SPLKPM, SGMy, APDM, e-Pangkat & EMIS (34 tugasan)',
         type: 'navigation',
         targetPillar: 'pentadbiran',
         targetSubTab: 'takwim-sistem',

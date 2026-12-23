@@ -64,7 +64,7 @@ const SUB_TAB_LABELS: Record<string, string> = {
   bertugas: 'Guru Bertugas Mingguan',
   pelan: 'Pelan Susunan Kelas',
   emis: 'Jawatankuasa Fizikal Sekolah · Maklumat EMIS',
-  'takwim-sistem': 'Takwim Pengisian Sistem (SPPB · SK@S · e-Operasi · HRMIS · PBPPP · SPLKPM · SGMy)',
+  'takwim-sistem': 'Pemantauan Pengisian Data KPM 2027 (13 Sistem Bersepadu)',
   'penjaminan-mutu': 'Dashboard Penjaminan Mutu PBS (Instrumen KPM V3)',
   pentaksiran: 'Unit Pentaksiran & Peperiksaan · Dashboard Infografik',
   'infografik-peperiksaan': 'Unit Pentaksiran & Peperiksaan · Dashboard Infografik (T1–T5)',

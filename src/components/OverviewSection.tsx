@@ -287,7 +287,7 @@ export const OverviewSection: React.FC<OverviewSectionProps> = ({
     {
       id: 'takwim-sistem',
       label: 'Takwim Pengisian Sistem',
-      meta: 'SPPB · SK@S · SGMy · e-Operasi',
+      meta: '13 Sistem KPM · 34 Tugasan (Google Sheets)',
       icon: CalendarClock,
       onClick: () => onNavigatePillar('pentadbiran', 'takwim-sistem'),
     },
